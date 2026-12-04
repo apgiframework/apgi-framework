@@ -36,7 +36,7 @@
  "fixture": "ignition-boundary",
  "rule": "B = 1 iff S_t > theta_t (EQ-2D, APGI-SCI-001 draft)",
  "band_policy": "Outside the 4-ulp band the strict classification must match exactly; inside it the result is recorded and either classification passes (§6.1). Bit-identical S_t == theta_t never ignites under the strict rule.",
- "known_conflict": "apgi.core.ignition_criterion(rng=None) uses P >= 0.5 and ignites at equality — tracked as DEV-0001.",
+ "known_conflict": "apgi.legacy_v11.ignition_criterion(rng=None) uses P >= 0.5 and ignites at equality — tracked as DEV-0001.",
  "cases": [
   {
    "id": "IB-0.6-+0ulp",

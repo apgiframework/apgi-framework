@@ -1,0 +1,37 @@
+variant_id: MV-CORE-SSOT-1
+model_version: 1.2.0
+status: registered_draft
+approval: pending (scientific authority — AUD-GOV-01; independent review B-17)
+authority: "APGI Single Source of Truth v1.2 §5–§10; apgi-lean specification 0.7.0"
+configuration: CFG-CORE (SSOT §11.1); CFG-CORE-R when delta_ref > 0
+code: apgi.core
+reference_implementation: "apgi-lean verification/python/apgi_ref.py (core_step); bit-identical on the cross-check in tests/test_ssot_v12_core.py"
+formulation: discrete_update
+equations: [EQ-ERR-1, EQ-STD-1, EQ-EMA-1, EQ-EMA-2, EQ-PREC-2, EQ-PREC-REL-1, EQ-NE-1, EQ-PREC-ACH-1, EQ-PREC-SM-1, EQ-DA-1, EQ-EXCESS-1, EQ-DRIVE-1, EQ-THEFF-1, EQ-IGN-1, EQ-IGN-2, EQ-HAZARD-1, EQ-COST-1, EQ-VAL-1, EQ-ALLO-1, EQ-REF-1, EQ-RESET-1, EQ-LEAK-1, EQ-PRED-1, EQ-STEP-1]
+integration_method: "exact exponential relaxation (EQ-LEAK-1, EQ-ALLO-1, EQ-REF-1)"
+step_size: {default: 0.01, unit: s, rule: "EQ-STEP-1: dt <= min(tau_S, tau_theta, tau_Pi)/10"}
+update_order:
+  - "1  acquire x_e, x_i"
+  - "2  signed errors with the previous predictions (EQ-ERR-1)"
+  - "3  standardize against reference statistics that exclude eps_t (EQ-STD-1)"
+  - "4  precision from the separate EMA variance; clamp (EQ-PREC-2)"
+  - "5  NE clamp; Pi_e_eff, Pi_i_eff; beta_DA (EQ-NE-1, EQ-PREC-ACH-1, EQ-PREC-SM-1, EQ-DA-1)"
+  - "6  S_inst from relative gains and excess magnitudes (EQ-DRIVE-1)"
+  - "7  theta_eff, read-out only (EQ-THEFF-1)"
+  - "8  B_t from the existing S (EQ-IGN-2)"
+  - "9  sample B(t) through the hazard (EQ-HAZARD-1)"
+  - "10 C, V; allostatic step with delta_reset*B; exact decay; floor (EQ-COST-1, EQ-VAL-1, EQ-ALLO-1)"
+  - "11 refractory r(t) (EQ-REF-1; no-op when delta_ref = 0)"
+  - "12 if B(t)=1: S <- rho_retain*S, exactly once (EQ-RESET-1)"
+  - "13 accumulate S (EQ-LEAK-1)"
+  - "14 update EMA and reference statistics; predictions (EQ-EMA-1/2, EQ-PRED-1)"
+  - "15 B_prev <- B(t); log"
+refractory_reset: {threshold: "delta_reset*B(t) inside EQ-ALLO-1 only", signal: "S <- rho_retain*S once per event", fast: "r(t) via EQ-REF-1, default off"}
+ne_path: "multiplicative read-out factor (1 + gamma_NE*g_NE) in theta_eff after the EQ-NE-1 clamp; never written back to theta; no default sign (R6)"
+boundary:
+  propensity: "B_t = 0.5 at S = theta_eff (EQ-IGN-2)"
+  hard_limit: "strict S > theta_eff (EQ-IGN-1); equality is subthreshold"
+operating_point: {OP-V12: {gamma_sig: 7.5, theta0: 0.62, r_max: 10.0}, floor: 0.0095, stimulus_free_hazard_per_s: 0.095, note: "design point (B-13); r_max is a design value until fitted"}
+theta_definition: "theta_t is a dynamic allostatic state (STA-THETA-T), distinct from its baseline theta_0 (PAR-THETA-0), from the read-out theta_eff, and from any psychophysical threshold."
+parameters: [PAR-THETA-0, PAR-TAU-THETA, PAR-ETA-THETA, PAR-THETA-FLOOR, PAR-GAMMA-SIG, PAR-R-MAX, PAR-TAU-S, PAR-BETA-SM, PAR-DELTA-RESET, PAR-RHO-RETAIN, PAR-GAMMA-NE, CON-NE-SUBDOMINANCE, PAR-TAU-REF, PAR-DELTA-REF, CON-PI-MIN, CON-PI-MAX, PAR-ALPHA-EMA, CON-EPS-STAB, CON-M0]
+fixtures: [fixtures/ssot-v1.2/golden-vectors.json]

@@ -34,19 +34,21 @@ def test_python_registry_matches_variant_files():
 
 def test_exploratory_variants_are_labelled():
     assert label_for("MV-HIERARCHICAL-EXT-1")["analysis_label"] == "exploratory"
-    assert label_for("MV-CORE-DISCRETE-1")["confirmatory_eligible"] is True
+    assert label_for("MV-CORE-SSOT-1")["confirmatory_eligible"] is True
+    assert label_for("MV-CORE-DISCRETE-1")["confirmatory_eligible"] is False  # deprecated legacy
     with pytest.raises(UnregisteredVariantError):
         require_variant("MV-NOT-REGISTERED")
 
 
-def test_parameter_mapping_converts_units_explicitly():
-    out = map_parameters({"theta_0": 0.35, "tau_theta": 20.0, "tau_S": 0.3}, step_seconds=0.06)
-    assert out["kwargs"]["lambda_theta"] == pytest.approx(0.003)
-    assert out["kwargs"]["tau_S"] == pytest.approx(5.0)
-    assert out["registry_ids"]["theta_0"] == "PAR-THETA-0"
+def test_parameter_mapping_keeps_seconds():
+    """MV-CORE-SSOT-1 and the protocols both state τ_S and τ_θ in seconds."""
+    out = map_parameters({"theta_0": 0.35, "tau_theta": 20.0, "tau_S": 0.3})
+    assert out["kwargs"] == {"theta0": 0.35, "tau_theta": 20.0, "tau_S": 0.3}
+    assert out["registry_ids"]["theta0"] == "PAR-THETA-0"
+    assert out["label"]["model_variant"] == "MV-CORE-SSOT-1"
     assert out["label"]["confirmatory_eligible"] is False  # different formulation
     with pytest.raises(ValueError):
-        map_parameters({"tau_theta": 20.0})
+        map_parameters({"tau_theta": -20.0})
 
 
 def test_unmapped_parameters_raise_or_run_labelled():

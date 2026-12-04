@@ -16,15 +16,26 @@ from apgi.clinical import (
     EnhancedClinicalInterpreter,
 )
 from apgi.core import (
+    CORE_DEFAULTS,
+    OP_V12,
     accumulate_S_t,
+    compute_pi_e_eff,
     compute_pi_i_eff,
-    compute_S_t,
-    ignition_criterion,
+    core_step,
+    drive,
+    excess,
+    hazard_probability,
     ignition_decision_strict,
     ignition_probability,
-    run_trial,
-    step_theta,
+    operating_point,
+    post_ignition_reset,
+    refractory_step,
+    run_core,
+    sample_ignition,
+    simulate,
+    theta_eff,
     theta_equilibrium,
+    threshold_step,
 )
 from apgi.integration import APGICoreIntegration, TrialRecord
 from apgi.normalizer import APGINormalizer
@@ -34,16 +45,27 @@ from apgi.normalizer import APGINormalizer
 #      from apgi.extensions.hierarchical import APGIHierarchy
 
 __all__ = [
-    # core equations (paper §4.1, App. A.1)
+    # core equations (SSOT v1.2 §7-§10; v1.1 forms live in apgi.legacy_v11)
+    "CORE_DEFAULTS",
+    "OP_V12",
     "accumulate_S_t",
+    "compute_pi_e_eff",
     "compute_pi_i_eff",
-    "compute_S_t",
-    "ignition_criterion",
+    "core_step",
+    "drive",
+    "excess",
+    "hazard_probability",
     "ignition_decision_strict",
     "ignition_probability",
-    "run_trial",
-    "step_theta",
+    "operating_point",
+    "post_ignition_reset",
+    "refractory_step",
+    "run_core",
+    "sample_ignition",
+    "simulate",
+    "theta_eff",
     "theta_equilibrium",
+    "threshold_step",
     # session integration
     "APGICoreIntegration",
     "TrialRecord",

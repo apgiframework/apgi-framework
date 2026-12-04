@@ -36,8 +36,11 @@ def _record(**fields: object) -> Mapping[str, object]:
 
 VARIANTS: Mapping[str, Mapping[str, object]] = MappingProxyType(
     {
+        "MV-CORE-SSOT-1": _record(
+            model_version="1.2.0", status="registered_draft", code="apgi.core"
+        ),
         "MV-CORE-DISCRETE-1": _record(
-            model_version="1.0.0", status="registered_draft", code="apgi.core"
+            model_version="1.0.0", status="deprecated_legacy", code="apgi.legacy_v11"
         ),
         "MV-PROTOCOL-REDUCED-1": _record(
             model_version="1.1.0",
@@ -51,7 +54,7 @@ VARIANTS: Mapping[str, Mapping[str, object]] = MappingProxyType(
             model_version="0.1.0", status="exploratory", code="apgi.extensions.liquid_network"
         ),
         "MV-SAMPLE-DOC-1": _record(
-            model_version="0.1.0",
+            model_version="0.2.0",
             status="exploratory_illustrative",
             code="apgi.datasets.make_sample_doc_groups",
         ),
@@ -63,7 +66,7 @@ def require_variant(variant_id: str, model_version: str | None = None) -> Mappin
     """Return the registry record for *variant_id* or raise.
 
     Args:
-        variant_id: Registry ID, e.g. ``"MV-CORE-DISCRETE-1"``.
+        variant_id: Registry ID, e.g. ``"MV-CORE-SSOT-1"``.
         model_version: If given, must equal the registered model version;
             a mismatch raises (explicit migration is required, S1-FIX-07.6).
 
@@ -104,18 +107,19 @@ class UnmappedParameterError(KeyError):
 
 
 # Versioned mapping MV-PROTOCOL-REDUCED-1 (protocol JSON names) ->
-# MV-CORE-DISCRETE-1 keyword arguments (S1-PR2-01). ``None`` marks a
-# parameter that is registered but has no core-model counterpart.
+# MV-CORE-SSOT-1 parameter names (S1-PR2-01). Keys are CFG-CORE keys
+# (apgi.core.CORE_DEFAULTS) or APGICoreIntegration.step inputs. ``None``
+# marks a parameter that is registered but has no core-model counterpart.
 PROTOCOL_TO_CORE_MAPPING: Mapping[str, object] = MappingProxyType(
     {
-        "mapping_version": "0.1.0",
-        "theta_0": ("theta_0", "PAR-THETA-0"),
+        "mapping_version": "0.2.0",
+        "theta_0": ("theta0", "PAR-THETA-0"),
         "gamma_sig": ("gamma_sig", "PAR-GAMMA-SIG"),
         "beta_SM": ("beta_sm", "PAR-BETA-SM"),
         "Pi_e": ("pi_e", "PAR-PI-E"),
         "Pi_i": ("pi_i_baseline", "PAR-PI-I-BASELINE"),
         "tau_S": ("tau_S", "PAR-TAU-S"),
-        "tau_theta": ("lambda_theta", "PAR-LAMBDA-THETA"),
+        "tau_theta": ("tau_theta", "PAR-TAU-THETA"),
         "eta": None,
         "rho": None,
     }
@@ -125,14 +129,12 @@ PROTOCOL_TO_CORE_MAPPING: Mapping[str, object] = MappingProxyType(
 def map_parameters(
     params: Mapping[str, float],
     *,
-    step_seconds: float | None = None,
     allow_alternative: bool = False,
 ) -> dict[str, object]:
-    """Map protocol reduced-specification parameters onto the core model.
+    """Map protocol reduced-specification parameters onto the v1.2 core model.
 
-    Unit conversions are explicit: ``tau_S`` and ``tau_theta`` are seconds in
-    the protocols, so *step_seconds* (the physical duration of one core-model
-    step) is required to convert them (τ_S → τ_S/step, τ_θ → λ_θ = step/τ_θ).
+    The protocols and MV-CORE-SSOT-1 both state τ_S and τ_θ in seconds, so
+    no unit conversion happens (the v1.1 trial-step conversion is retired).
 
     Silent substitution is impossible (S1-PR2-03): a parameter without a
     core counterpart raises :class:`UnmappedParameterError` unless
@@ -142,12 +144,10 @@ def map_parameters(
     core model is not the protocols' registered formulation.
 
     Returns:
-        dict with ``kwargs`` (core keyword arguments), ``registry_ids``,
+        dict with ``kwargs`` (core parameter names), ``registry_ids``,
         ``unmapped`` and a REP-004 ``label``.
     """
     kwargs: dict[str, float] = {}
-    key: str
-    reg_id: str
     registry_ids: dict[str, str] = {}
     unmapped: list[str] = []
     for name, value in params.items():
@@ -157,29 +157,26 @@ def map_parameters(
         if target is None:
             unmapped.append(name)
             continue
-        key, reg_id = target  # type: ignore[misc]
-        key, reg_id = str(key), str(reg_id)
+        key, reg_id = (str(x) for x in target)  # type: ignore[attr-defined]
         number = float(value)
-        if name in ("tau_S", "tau_theta"):
-            if step_seconds is None or step_seconds <= 0:
-                raise ValueError(f"{name} is in seconds; pass a positive step_seconds to convert it")
-            number = number / step_seconds if name == "tau_S" else step_seconds / number
+        if name in ("tau_S", "tau_theta") and not number > 0:
+            raise ValueError(f"{name} must be a positive number of seconds")
         kwargs[key] = number
         registry_ids[key] = reg_id
     if unmapped and not allow_alternative:
         raise UnmappedParameterError(
-            f"no MV-CORE-DISCRETE-1 counterpart for {sorted(unmapped)}; pass "
+            f"no MV-CORE-SSOT-1 counterpart for {sorted(unmapped)}; pass "
             "allow_alternative=True to run as a labelled alternative model"
         )
-    variant = "MV-PROTOCOL-REDUCED-1" if unmapped else "MV-CORE-DISCRETE-1"
+    variant = "MV-PROTOCOL-REDUCED-1" if unmapped else "MV-CORE-SSOT-1"
     label = label_for(variant)
-    # The core discrete model is a different formulation from the protocols'
-    # reduced specification (MV-PROTOCOL-REDUCED-1), so any protocol analysis
-    # run through this mapping is a registered-plan deviation (REP-004).
+    # The core model is a different formulation from the protocols' reduced
+    # specification (MV-PROTOCOL-REDUCED-1), so any protocol analysis run
+    # through this mapping is a registered-plan deviation (REP-004).
     label["confirmatory_eligible"] = False
     label["analysis_label"] = "exploratory"
     label["deviation"] = (
-        "protocol parameters evaluated with MV-CORE-DISCRETE-1, not the registered "
+        "protocol parameters evaluated with MV-CORE-SSOT-1, not the registered "
         "MV-PROTOCOL-REDUCED-1 formulation"
     )
     return {

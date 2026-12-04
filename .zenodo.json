@@ -1,10 +1,10 @@
 {
   "title": "Allostatic Precision-Gated Ignition (APGI): Simulation and Analysis Codebase",
-  "description": "Companion code and synthetic seed datasets for the APGI paper series (Papers 1–4). Implements core APGI equations (Sₜ, θₜ, Πⁱ_eff), a Liquid Neural Network extension (Paper 2), a five-level hierarchical architecture (Paper 3), parameter recovery, clinical DoC interpretation, and all figure-generation scripts. Includes the deterministic generator for nine synthetic seed datasets (sim0–sim8; regenerate with python data/generate_seeds.py) covering HEP proxy validation, ignition dynamics, parameter recovery, LNN reservoir trajectories, hierarchical prediction-error series, disorder-of-consciousness biomarkers, LNN bifurcation signatures, the metabolic crossover and the causal TMS design; data/seeds/seed_manifest.json records each file's SHA-256, seed and alignment with protocol specification v1.1.0.",
+  "description": "Companion code and synthetic seed datasets for the APGI paper series (Papers 1–4). Version 1.2.0 implements the APGI v1.2 minimal core as specified by the APGI Single Source of Truth v1.2 (registry apgi-lean specification 0.7.0): the precision-weighted excess drive, dt-invariant hazard sampling of ignition, the allostatic threshold with exact decay and read-out-only effective threshold, the optional refractory term and the canonical 15-step pipeline, checked against the 50-digit apgi-lean golden vectors. The v1.0/v1.1 equations are retained in apgi.legacy_v11 to reproduce published results. Also includes a Liquid Neural Network extension (Paper 2), a five-level hierarchical skeleton (Paper 3), parameter recovery on the v1.2 core, clinical DoC interpretation, and all figure-generation scripts. Includes the deterministic generator for nine synthetic v1.1 seed datasets (sim0–sim8; regenerate with python data/generate_seeds.py); data/seeds/seed_manifest.json records each file's SHA-256, seed and alignment with protocol specification v1.1.0.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "publication_date": "2026-10-22",
+  "publication_date": "2026-12-04",
   "version": "1.2.0",
   "language": "eng",
   "creators": [
@@ -73,6 +73,11 @@
       "relation": "references",
       "scheme": "doi",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/apgiframework/apgi-lean",
+      "relation": "references",
+      "resource_type": "software"
     }
   ],
   "notes": "To reproduce all figures from locally regenerated seeds: bash reproduce_all.sh --local. To regenerate seed datasets: python data/generate_seeds.py (the master seed is fixed in data/generate_seeds.py; python data/generate_seeds.py --verify checks them against data/checksums.sha256). Individual figure-generation scripts (figures/v1_0/protocols/pK_*.py and figures/v1_1/generate.py) each use their own fixed, documented seed and do not share MASTER_SEED."

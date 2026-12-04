@@ -6,13 +6,71 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [1.2.0] - 2026-11-05
+## [1.2.0] - 2026-12-04
+
+### APGI v1.2 — Single Source of Truth alignment (breaking)
+
+`apgi.core` now implements the APGI v1.2 minimal core exactly as the APGI Single
+Source of Truth v1.2 (SSOT) §5–§10 specifies it (registry apgi-lean specification
+0.7.0). `apgi.core.core_step` matches apgi-lean's `apgi_ref.core_step` bit for bit,
+and the 50-digit apgi-lean golden vectors are vendored in `fixtures/ssot-v1.2/`.
+Model variant `MV-CORE-SSOT-1` (model_version 1.2.0) replaces `MV-CORE-DISCRETE-1`.
+
+#### Changed (scientific contract)
+- Drive: the uncentered Πᵉ·|zᵉ| + Πⁱ_eff·|zⁱ| is replaced by the excess drive
+  Πᵉ_rel·(|zᵉ| − m₀) + Πⁱ_rel·(|zⁱ_eff| − m₀), m₀ = √(2/π) (EQ-DRIVE-1). S is now signed
+  with stimulus-free mean 0.
+- Ignition: per-step Bernoulli(P) and the deterministic P ≥ 0.5 rule are replaced by the
+  dt-invariant hazard 1 − exp(−r_max·Bₜ·dt) (EQ-HAZARD-1) and the strict hard limit
+  S > θ_eff (EQ-IGN-1). The decision uses the existing S, before accumulation (SSOT §10).
+- Threshold: the Euler target form −λ_θ(θ − θ₀) + κ_meta·C − Δ_info·I + η_NE·NE is replaced
+  by EQ-ALLO-1 (θ + η_θ[C − V] + δ_reset·B, exact decay with τ_θ = 20 s, floor θ_floor = 0).
+  NE enters only the read-out θ_eff = θ·(1 + γ_NE·g_NE) + r(t) + β_5HT − u(t) (EQ-THEFF-1),
+  never written back; γ_NE has no default sign (R6).
+- Precision: `apgi.precision.OnlinePrecisionChannel` standardizes z from a sliding reference
+  window that excludes ε_t, separate from the EMA that yields Π (EQ-STD-1, EQ-EMA-1/2);
+  α_EMA = 1 − exp(−dt/T_window); every modulation is clipped.
+- Defaults (SSOT §6): dt = 0.01 s, τ_S = 0.3 s, θ₀ = 0.35 AU, Π_min = 0.1, ε_stab = 1e-8,
+  δ_reset = 0, γ_NE = 0. `OP_V12` (γ_sig = 7.5, θ₀ = 0.62, r_max = 10 s⁻¹) is the declared
+  design operating point (B-13).
+- `APGICoreIntegration` runs the v1.2 pipeline: `step(pi_e, z_e, pi_i_baseline, z_i, ...)` and
+  `step_raw(x_e, x_i)`; each step is 10 ms; `event_rate`, `clamp_report`, `operating_point`.
+- `apgi.parameter_recovery` simulates and fits the v1.2 dynamics (hazard events, reset at
+  observed events, exact threshold decay, τ_S in seconds). AUD-EXEC-01 rerun: θ₀ r = 0.90,
+  τ_S 0.999, Πⁱ 0.999, β_SM 0.995, γ_sig 0.81 (registered target r > 0.85 not met for γ_sig).
+- `apgi.model_variants.map_parameters` maps protocol parameters onto `MV-CORE-SSOT-1` without
+  unit conversion (both use seconds); the `step_seconds` argument is removed.
+- Registries: parameter registry 0.2.0 (SSOT §6 values; λ_θ, κ_meta, Δ_info, η_NE retired),
+  equation registry 0.2.0 (SSOT equation IDs; EQ-1 … EQ-9 retired with successors),
+  symbol map 0.2.0, gate table and release manifest on `MV-CORE-SSOT-1`.
+
+#### Added
+- `apgi.core`: `drive`, `excess`, `standardize`, `ema_alpha`, `ema_update`,
+  `precision_from_variance`, `prec_rel`, `compute_pi_e_eff`, `somatic_marker`, `da_bias`,
+  `ne_clamp`, `ne_factor`, `theta_eff`, `threshold_step`, `cost`, `info_value`,
+  `hazard_probability`, `sample_ignition`, `sample_trial_window`, `refractory_step`, `urgency`,
+  `norm_gains`, `p_hit`, `p_report`, `step_rule`, `operating_point`, `core_state`, `core_step`,
+  `run_core`, `simulate`, `CORE_DEFAULTS`, `OP_V12`.
+- `tests/test_ssot_v12_core.py`: golden vectors and SSOT §24 checks TC-05, 06, 07, 09–14, 17,
+  18 and the §10.1 prohibited-form scan.
+- Deviations DEV-0010 (SSOT §12 multiscale not implemented) and DEV-0011 (SSOT §17 recovery
+  gate and TC-08 degeneracies not run here).
+
+#### Legacy
+- `apgi.legacy_v11` freezes the v1.0/v1.1 equations (`compute_S_t`, `step_theta`,
+  `ignition_criterion`, `run_trial`, …) with the v1.1 parameter recovery and hierarchy. It is
+  used only by `data/generate_seeds.py`, the v1.0 figure scripts, the v1.1 fixtures and the
+  registered Protocol 2 notebook agent. The tracked v1.1 seeds reproduce unchanged (content
+  fingerprints verified). Not SSOT v1.2 conformant; do not use for new work.
+- DEV-0001 and DEV-0009 are remediated in code and await approval.
+
+### APGI-VAL-SPEC-1.2 conformance tooling
 
 APGI-VAL-SPEC-1.2 conformance tooling for apgi-framework (A03); change record
 `docs/validation/change-records/CR-0001.md`. Nothing here is approved: every
 governance role reads "Not appointed" and the component is **not certified**.
 
-### Added
+#### Added
 - `specifications/`: parameter/state/signal registry with stable IDs, kinds, units, provenance
   category and scope layer (κ registered as uncalibrated, thermodynamic, `must_not_alias` γ_sig;
   θ₀ and θₜ separate); equation, observable and decision-rule registries (rule SHA-256);
@@ -37,7 +95,7 @@ governance role reads "Not appointed" and the component is **not certified**.
 - CI gates: protocol lock, fixtures, specification checksums, gate-table schema, scans, power,
   reproducibility record, release manifest, and a macOS ARM64 reproducibility job.
 
-### Changed
+#### Changed
 - Core equations reject NaN/±inf, negative precisions or rates, non-positive timescales and
   `rho_retain` outside [0, 1] with `ValueError`; valid clamping is unchanged and every valid input
   gives the same value as before.
@@ -54,7 +112,7 @@ governance role reads "Not appointed" and the component is **not certified**.
 - The release workflow reuses the full CI workflow before building, and attaches a release manifest.
 - The macOS ARM64 reproducibility job is opt-in (`ENABLE_MACOS_CI`) and never blocks a release.
 
-### Known open items
+#### Known open items
 - See `specifications/governance/deviations.yaml` (DEV-0001 to DEV-0009) and
   `docs/validation/task-status.yaml`.
 

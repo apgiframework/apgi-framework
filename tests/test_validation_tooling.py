@@ -143,13 +143,15 @@ def test_code_defaults_match_registry():
     from apgi import core, precision
 
     reg = {e["id"]: e for e in yaml.safe_load((ROOT / "specifications/model/parameter-registry.yaml").read_text())["entries"]}
-    pairs = {"PAR-THETA-0": core.THETA_0_DEFAULT, "PAR-LAMBDA-THETA": core.LAMBDA_THETA_DEFAULT,
-             "PAR-KAPPA-META": core.KAPPA_META_DEFAULT, "PAR-DELTA-INFO": core.DELTA_INFO_DEFAULT,
-             "PAR-ETA-NE": core.ETA_NE_DEFAULT, "PAR-GAMMA-SIG": core.GAMMA_SIG_DEFAULT,
+    pairs = {"PAR-THETA-0": core.THETA_0_DEFAULT, "PAR-TAU-THETA": core.TAU_THETA_DEFAULT,
+             "PAR-ETA-THETA": core.ETA_THETA_DEFAULT, "PAR-THETA-FLOOR": core.THETA_FLOOR,
+             "PAR-GAMMA-SIG": core.GAMMA_SIG_DEFAULT, "PAR-R-MAX": core.R_MAX_DEFAULT,
              "PAR-TAU-S": core.TAU_S_DEFAULT, "PAR-BETA-SM": core.BETA_SM_DEFAULT,
              "PAR-DELTA-RESET": core.DELTA_RESET_DEFAULT, "PAR-RHO-RETAIN": core.RHO_RETAIN_DEFAULT,
              "PAR-GAMMA-NE": core.GAMMA_NE_DEFAULT, "CON-NE-SUBDOMINANCE": core.NE_SUBDOMINANCE_LIMIT,
-             "CON-PI-MIN": core.PI_MIN, "CON-PI-MAX": core.PI_MAX,
+             "PAR-TAU-REF": core.TAU_REF_DEFAULT, "PAR-DELTA-REF": core.DELTA_REF_DEFAULT,
+             "PAR-BETA-5HT": core.BETA_5HT_DEFAULT, "PAR-BETA-DA": core.BETA_DA_DEFAULT,
+             "CON-PI-MIN": core.PI_MIN, "CON-PI-MAX": core.PI_MAX, "CON-M0": core.M0, "CON-DT": core.DT_DEFAULT,
              "PAR-ALPHA-EMA": precision.ALPHA_EMA_DEFAULT, "CON-EPS-STAB": precision.EPS_STAB_DEFAULT}
     for rid, value in pairs.items():
         assert reg[rid]["default"] == value, rid

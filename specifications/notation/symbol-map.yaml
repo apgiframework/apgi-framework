@@ -4,9 +4,88 @@
 # (alpha, beta, gamma, eta, kappa, lambda, rho, tau, theta, pi, mu, sigma) is
 # used without an entry marked `legacy_bare: true`.
 # Notation source: APGI Notation Appendix (revision pending, AUD-SPEC-CONFIRM-04).
-version: 0.1.0
+version: 0.2.0
 status: draft_unapproved
 symbols:
+  # SSOT v1.2 core (apgi.core, apgi.integration, apgi.parameter_recovery)
+  x: {symbol: "x", registry: SIG-EPS-E, note: "observed input or logistic argument (EQ-ERR-1)"}
+  x_e: {symbol: "xᵉ_t", registry: SIG-EPS-E, note: "raw exteroceptive observation"}
+  x_i: {symbol: "xⁱ_t", registry: SIG-EPS-E, note: "raw interoceptive observation"}
+  x_hat: {symbol: "x̂", registry: SIG-EPS-E, note: "generative-model prediction"}
+  eps: {symbol: "ε", registry: SIG-EPS-E}
+  eta_pred: {symbol: "η_pred", registry: SIG-EPS-E, note: "prediction learning rate (EQ-PRED-1; fitted)"}
+  mu_ref: {symbol: "μ_ref", registry: SIG-EPS-E, note: "reference mean excluding ε_t (EQ-STD-1)"}
+  sigma_ref: {symbol: "σ_ref", registry: SIG-EPS-E, note: "reference SD excluding ε_t (EQ-STD-1)"}
+  window: {symbol: "T_window", registry: PAR-ALPHA-EMA, note: "reference/EMA window in s (5 s extero, 10 s intero)"}
+  T_WINDOW_E: {symbol: "T_window,e", registry: PAR-ALPHA-EMA}
+  T_WINDOW_I: {symbol: "T_window,i", registry: PAR-ALPHA-EMA}
+  EPS_STAB: {symbol: "ε_stab", registry: CON-EPS-STAB}
+  M0: {symbol: "m_0", registry: CON-M0}
+  m0: {symbol: "m_0", registry: CON-M0}
+  DT_DEFAULT: {symbol: "dt", registry: CON-DT}
+  pi_bar: {symbol: "Π̄", registry: PAR-PI-E, note: "mean clamped precision of a channel (EQ-PREC-REL-1)"}
+  pi_eff: {symbol: "Π_eff", registry: PAR-PI-I-EFF, note: "channel-generic effective precision"}
+  pi_rel_e: {symbol: "Πᵉ_rel", registry: PAR-PI-E}
+  pi_rel_i: {symbol: "Πⁱ_rel", registry: PAR-PI-I-EFF}
+  lo: {symbol: "Π_min", registry: CON-PI-MIN, note: "clamp lower bound argument"}
+  hi: {symbol: "Π_max", registry: CON-PI-MAX, note: "clamp upper bound argument"}
+  bound: {symbol: "0.5", registry: CON-NE-SUBDOMINANCE}
+  g: {symbol: "g", registry: SIG-I, note: "guess rate (EQ-OBS-2)"}
+  lapse: {symbol: "λ_lapse", registry: SIG-I, note: "lapse rate (EQ-OBS-2)"}
+  phit: {symbol: "P(hit)", registry: PAR-R-MAX, note: "EQ-OBS-1 output"}
+  propensities: {symbol: "B_t over a window", registry: PAR-R-MAX}
+  g_ACh: {symbol: "g_ACh", registry: PAR-PI-E, note: "cholinergic gain (EQ-PREC-ACH-1)"}
+  G_ACH_DEFAULT: {symbol: "g_ACh", registry: PAR-PI-E}
+  G_NE_DEFAULT: {symbol: "g_NE", registry: PAR-GAMMA-NE}
+  gamma_V: {symbol: "γ_V", registry: SIG-M-HAT, note: "BOLD weight in M̂ (EQ-SM-1)"}
+  gamma_A: {symbol: "γ_A^M", registry: SIG-M-HAT, note: "SCR weight in M̂ (EQ-SM-1)"}
+  bold_vmpfc: {symbol: "BOLD_vmPFC(c,a)", registry: SIG-M-HAT}
+  scr: {symbol: "SCR(c,a)", registry: SIG-M-HAT}
+  beta_DA: {symbol: "β_DA", registry: PAR-BETA-DA}
+  BETA_DA_DEFAULT: {symbol: "β_DA", registry: PAR-BETA-DA}
+  beta_5HT: {symbol: "β_5HT", registry: PAR-BETA-5HT}
+  BETA_5HT_DEFAULT: {symbol: "β_5HT", registry: PAR-BETA-5HT}
+  z_i_eff: {symbol: "zⁱ_eff", registry: SIG-Z-I}
+  S: {symbol: "S_t", registry: STA-S-T}
+  B_t: {symbol: "B_t", registry: STA-S-T, note: "ignition propensity (EQ-IGN-2)"}
+  B_prev: {symbol: "B(t−1)", registry: SIG-C}
+  theta0: {symbol: "θ_0", registry: PAR-THETA-0, note: "CFG-CORE key"}
+  theta_eff_t: {symbol: "θ_eff,t", registry: STA-THETA-T}
+  theta_floor: {symbol: "θ_floor", registry: PAR-THETA-FLOOR}
+  THETA_FLOOR: {symbol: "θ_floor", registry: PAR-THETA-FLOOR}
+  THETA_BAND: {symbol: "[θ_lo, θ_hi]", registry: PAR-THETA-0}
+  TAU_THETA_DEFAULT: {symbol: "τ_θ", registry: PAR-TAU-THETA}
+  eta_theta: {symbol: "η_θ", registry: PAR-ETA-THETA}
+  ETA_THETA_DEFAULT: {symbol: "η_θ", registry: PAR-ETA-THETA}
+  V: {symbol: "V(t)", registry: SIG-I}
+  V_t: {symbol: "V(t)", registry: SIG-I}
+  c1: {symbol: "c₁", registry: SIG-C, note: "cost weight on S (EQ-COST-1; fitted)"}
+  c2: {symbol: "c₂", registry: SIG-C, note: "cost weight on B(t−1) (EQ-COST-1; fitted)"}
+  c3: {symbol: "c₃", registry: SIG-C, note: "action-cost weight (EQ-COST-1)"}
+  action: {symbol: "‖a_t‖", registry: SIG-C}
+  v1: {symbol: "v₁", registry: SIG-I, note: "information-value weight (EQ-VAL-1; fitted)"}
+  v2: {symbol: "v₂", registry: SIG-I, note: "information-value weight (EQ-VAL-1; fitted)"}
+  kappa_up: {symbol: "κ_up", registry: PAR-KAPPA-COUPLING, note: "bottom-up cascade gate in θ_eff (EQ-THEFF-1)"}
+  lower_ignited: {symbol: "1[S_{ℓ−1} > θ_{ℓ−1}]", registry: PAR-KAPPA-COUPLING}
+  r: {symbol: "r(t)", registry: PAR-DELTA-REF, note: "fast refractory term; never a correlation coefficient here"}
+  tau_ref: {symbol: "τ_ref", registry: PAR-TAU-REF}
+  TAU_REF_DEFAULT: {symbol: "τ_ref", registry: PAR-TAU-REF}
+  delta_ref: {symbol: "δ_ref", registry: PAR-DELTA-REF}
+  DELTA_REF_DEFAULT: {symbol: "δ_ref", registry: PAR-DELTA-REF}
+  r_max: {symbol: "r_max", registry: PAR-R-MAX}
+  R_MAX_DEFAULT: {symbol: "r_max", registry: PAR-R-MAX}
+  OP_V12: {symbol: "OP-V12", registry: PAR-R-MAX, note: "declared design operating point (γ_sig, θ₀, r_max)"}
+  CORE_DEFAULTS: {symbol: "CFG-CORE", registry: PAR-THETA-0, note: "CFG-CORE parameter set"}
+  u_max: {symbol: "u_max", registry: PAR-BETA-5HT, note: "urgency amplitude (EQ-URG-1, extension)"}
+  tau_u: {symbol: "τ_u", registry: PAR-BETA-5HT, note: "urgency rise time (EQ-URG-1)"}
+  t_ep: {symbol: "t_ep", registry: PAR-BETA-5HT, note: "time since episode onset (EQ-URG-1)"}
+  state: {symbol: "pipeline state", registry: STA-S-T}
+  logs: {symbol: "per-step logs", registry: STA-S-T}
+  n_steps: {symbol: "number of dt steps", registry: CON-DT}
+  DESIGN: {symbol: "recovery design", registry: PAR-RECOVERY-NOISE-SD, note: "synthetic design choices (SSOT §17)"}
+  design: {symbol: "recovery design", registry: PAR-RECOVERY-NOISE-SD}
+  PARAM_NAMES: {symbol: "recovered parameters", registry: PAR-THETA-0}
+  RECOVERY_TARGET_R: {symbol: "r > 0.85", registry: PAR-RECOVERY-NOISE-SD, note: "OSF HIGH-tier recovery target"}
   # core equations
   pi_e: {symbol: "Π_e", registry: PAR-PI-E}
   pi_i: {symbol: "Π_i", registry: PAR-PI-I-BASELINE}
@@ -62,7 +141,7 @@ symbols:
   NE_t: {symbol: "NE(t)", registry: SIG-NE}
   NE_k: {symbol: "NE_k(t)", registry: SIG-NE}
   fired: {symbol: "B(t)", registry: STA-S-T, note: "ignition indicator"}
-  dt: {symbol: "Δt", registry: PAR-TAU-S, note: "integration step (MV-CORE-DISCRETE-1 step_size)"}
+  dt: {symbol: "Δt", registry: CON-DT, note: "integration step in seconds (MV-CORE-SSOT-1; EQ-STEP-1)"}
   u: {symbol: "u(t)", registry: SIG-EPS-E, note: "input vector to the LNN reservoir"}
   # precision estimator
   alpha_ema: {symbol: "α_EMA", registry: PAR-ALPHA-EMA}

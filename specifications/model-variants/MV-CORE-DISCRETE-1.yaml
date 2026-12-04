@@ -1,8 +1,10 @@
 variant_id: MV-CORE-DISCRETE-1
 model_version: 1.0.0
-status: registered_draft
-approval: pending (scientific authority — AUD-GOV-01)
-code: apgi.core
+status: deprecated_legacy
+approval: superseded by MV-CORE-SSOT-1 (SSOT v1.2); retained only to reproduce v1.0/v1.1 published results (SSOT §3.1)
+superseded_by: MV-CORE-SSOT-1
+ssot_v1_2_status: "Non-conformant. Uses forms SSOT §10.1 prohibits: uncentered drive, per-step Bernoulli sampling firing at equality, Euler target-form threshold, trial-step timescales. Results require a versioned rerun before citation."
+code: apgi.legacy_v11
 formulation: discrete_update
 equations: [EQ-1, EQ-2, EQ-2D, EQ-3, EQ-4, EQ-5, EQ-6, EQ-7, EQ-8]
 integration_method: forward_euler
@@ -19,7 +21,7 @@ ne_path: {additive: "η_NE·NE(t) inside EQ-3 (Paper 1 reduced form)", multiplic
 boundary:
   ignition_criterion_deterministic: "P >= 0.5, i.e. fires when S_t == θ_t"
   ignition_decision_strict: "S_t > θ_t (APGI-SCI-001 draft)"
-  disposition: "DEV-0001 open; no silent change to published behaviour"
+  disposition: "DEV-0001 closed in MV-CORE-SSOT-1 (strict EQ-IGN-1); legacy behaviour frozen"
 theta_definition: "θ_t is a dynamically regulated allostatic state (STA-THETA-T), distinct from its baseline θ_0 (PAR-THETA-0) and from any psychophysical threshold (e.g. Weibull α_psy, OBS-P01-06)."
 parameters: [PAR-THETA-0, PAR-LAMBDA-THETA, PAR-KAPPA-META, PAR-DELTA-INFO, PAR-ETA-NE, PAR-GAMMA-SIG, PAR-TAU-S, PAR-BETA-SM, PAR-DELTA-RESET, PAR-RHO-RETAIN, PAR-GAMMA-NE]
 fixtures: [fixtures/core-equations.json, fixtures/threshold-dynamics.json, fixtures/ignition-boundary.json, fixtures/golden-vectors.json]

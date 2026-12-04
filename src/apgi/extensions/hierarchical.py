@@ -26,6 +26,12 @@ threshold process with 1/f-spectrum validation as an open item requiring
 dedicated protocol-level estimation (§6.4) — this module implements the
 deterministic coupled-ODE skeleton the paper specifies, not the full
 empirical OU/DFA validation pipeline.
+
+SSOT v1.2 status: Extension (SSOT §11, §12). Level contributions use the
+v1.2 excess drive (EQ-DRIVE-1), so they are signed. The five "Level n"
+units here are NOT the canonical five temporal strata (apgi.hierarchy_levels), and this module does not
+implement the SSOT §12 multiscale equations (EQ-MS-1 … EQ-MS-5, EQ-RESET-2,
+EQ-PREC-ODE-1); see DEV-0003 and DEV-0010.
 """
 
 from __future__ import annotations
@@ -33,7 +39,7 @@ from __future__ import annotations
 import numpy as np
 from numpy.typing import NDArray
 
-from apgi.core import compute_pi_i_eff, compute_S_t
+from apgi.core import compute_pi_i_eff, drive
 
 
 class HierarchicalLevel:
@@ -123,7 +129,10 @@ class HierarchicalLevel:
         pi_i_eff = compute_pi_i_eff(self.pi_i, beta_sm=0.0, M_hat=0.0)
         z_e = float(np.mean(np.abs(prediction_error)))
         z_i = float(np.mean(np.abs(self.state)))
-        S_t_contribution = compute_S_t(self.pi_e, z_e, pi_i_eff, z_i)
+        # SSOT v1.2 excess drive (EQ-DRIVE-1, Π̄ = 1): signed, centred at m₀.
+        # The level magnitudes here are not standardized errors, so this is a
+        # Paper 3 skeleton, not the SSOT §12 multiscale model (DEV-0003, DEV-0010).
+        S_t_contribution = drive(self.pi_e, z_e, pi_i_eff, z_i)
 
         return prediction_error, S_t_contribution
 

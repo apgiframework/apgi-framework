@@ -114,9 +114,15 @@ class TestMakeSampleDocGroups:
         expected_length = 3 * n_per_group * n_trials  # 3 groups
         assert total_length == expected_length
 
-    def test_s_t_values_are_non_negative(self):
-        result = datasets.make_sample_doc_groups(n_per_group=2, n_trials=5)
-        assert np.all(result["S_t"] >= 0)
+    def test_s_t_values_are_finite_and_signed(self):
+        """SSOT v1.2: S is the accumulated *excess* drive and may be negative."""
+        result = datasets.make_sample_doc_groups(n_per_group=3, n_trials=40, seed=0)
+        assert np.all(np.isfinite(result["S_t"]))
+
+    def test_controls_ignite_more_than_vs_uws(self):
+        result = datasets.make_sample_doc_groups(n_per_group=6, n_trials=400, seed=0)
+        rate = {g: result["ignition"][result["group_codes"] == c].mean() for g, c in (("VS", 0), ("C", 2))}
+        assert rate["C"] > rate["VS"]
 
     def test_reproducibility_with_seed(self):
         result1 = datasets.make_sample_doc_groups(n_per_group=2, n_trials=5, seed=42)

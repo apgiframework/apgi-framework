@@ -2,22 +2,23 @@
   "task": "AUD-EXEC-01",
   "config": {
     "n_simulations": 30,
-    "n_trials_per_sim": 300,
-    "seed": 2024
+    "n_trials_per_sim": 1500,
+    "seed": 2024,
+    "n_restarts": 2
   },
   "targets_strictly_greater_than": {
     "r_theta_0": 0.7,
-    "r_tau_S": 0.65,
-    "r_pi_i": 0.6,
-    "r_beta_sm": 0.4,
-    "r_gamma_sig": 0.4
+    "r_tau_S": 0.9,
+    "r_pi_i": 0.9,
+    "r_beta_sm": 0.9,
+    "r_gamma_sig": 0.6
   },
   "measured": {
-    "r_theta_0": 0.8613070294623999,
-    "r_tau_S": 0.8807682002163149,
-    "r_pi_i": 0.6000388382338919,
-    "r_beta_sm": 0.45238571633604097,
-    "r_gamma_sig": 0.9167091473564245
+    "r_theta_0": 0.9021055384858371,
+    "r_tau_S": 0.9988007073429399,
+    "r_pi_i": 0.9985636611684635,
+    "r_beta_sm": 0.9947153381759941,
+    "r_gamma_sig": 0.8146144205645321
   },
   "passed": {
     "r_theta_0": true,
@@ -27,14 +28,34 @@
     "r_gamma_sig": true
   },
   "all_passed": true,
-  "started_utc": "2026-11-05T18:43:26+00:00",
-  "finished_utc": "2026-11-05T18:47:38+00:00",
-  "source_commit": "059450163c2bec8410a55d8c36bbe0e5eebd6b06",
+  "started_utc": "2026-12-04T13:55:10+00:00",
+  "finished_utc": "2026-12-04T13:57:00+00:00",
+  "source_commit": "a12b2f6f128937d47fb09ea7effecffec17cc1b9",
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "platform": "Linux-6.18.44-fc-v236-x86_64-with-glibc2.39"
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
   },
-  "note": "Targets are test thresholds, not approved acceptance criteria."
+  "model": "MV-CORE-SSOT-1 (APGI SSOT v1.2)",
+  "design": {
+    "dt": 0.01,
+    "r_max": 10.0,
+    "eta_theta": 2e-05,
+    "tau_theta": 20.0,
+    "rho_retain": 0.3,
+    "noise_sd": 0.05,
+    "z_e_mean": 1.2,
+    "z_i_mean": 0.8,
+    "sampling": "hazard"
+  },
+  "registered_target_r": 0.85,
+  "meets_registered_target": {
+    "r_theta_0": true,
+    "r_tau_S": true,
+    "r_pi_i": true,
+    "r_beta_sm": true,
+    "r_gamma_sig": false
+  },
+  "note": "Targets are test thresholds, not approved acceptance criteria. Oracle S read-out plus event sequence; behaviour carries at most this information (CL-46). \u00a717 degeneracy tests are not run here (DEV-0011)."
 }

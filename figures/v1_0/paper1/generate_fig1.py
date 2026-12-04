@@ -209,7 +209,7 @@ def draw_pipeline(ax: plt.Axes) -> None:
 
 def draw_sigmoid_inset(ax: plt.Axes) -> None:
     # theta_0 within the paper's stated range [0.25, 0.85] AU (Table S1),
-    # matching THETA_0_DEFAULT (0.60) from src/apgi/core.py.
+    # matching THETA_0_DEFAULT (0.60) from src/apgi/legacy_v11 (v1.1; SSOT v1.2 series default is 0.35).
     theta = 0.6
     gamma = 5.0
     S = np.linspace(-0.4, 1.6, 300)

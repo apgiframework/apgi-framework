@@ -15,7 +15,7 @@
 
 This repository is the companion code release for the paper series above.
 Figure scripts are in `figures/` (current 1.1 series in `figures/v1_1/`, frozen 1.0 figures in `figures/v1_0/`) and `scripts/`.
-Version 1.1 protocol specifications are in `protocols/`. The OSF project is [osf.io/t5hcq](https://osf.io/t5hcq); the registration is [osf.io/yk29g](https://osf.io/yk29g) (base registration August 24, 2026; Amendment 1, October 22, 2026).
+The library implements APGI v1.2 (SSOT v1.2). Version 1.1 protocol specifications are in `protocols/`. The OSF project is [osf.io/t5hcq](https://osf.io/t5hcq); the registration is [osf.io/yk29g](https://osf.io/yk29g) (base registration August 24, 2026; Amendment 1, October 22, 2026).
 
 ### Project links
 
@@ -37,13 +37,23 @@ bash reproduce_all.sh --local
 
 ## Overview
 
-The APGI framework implements the core equations from the APGI paper series:
+`apgi.core` implements the minimal core of **APGI v1.2** exactly as the
+[APGI Single Source of Truth v1.2](#ssot-v12-conformance) (SSOT) specifies it
+(§5–§10; registry apgi-lean specification 0.7.0). Time is in seconds and one step is dt = 10 ms.
 
-| Symbol | Formula | Meaning |
+| ID | Formula | Meaning |
 | :--- | :--- | :--- |
-| Πⁱ_eff | clamp[g_NE·Πⁱ_baseline·exp(β_SM·M̂(c,a)), Π_min, Π_max] | Effective interoceptive precision (somatic-marker gain) |
-| Sₜ | leaky integral of Πᵉ_rel·\|zᵉ\|_ex + Πⁱ_rel,eff·\|zⁱ\|_ex | Accumulated precision-weighted excess surprise |
-| θₜ | dθₜ/dt = −(θₜ − θ₀)/τ_θ + c_θ·Cₜ − Δ_info·V_info,t + γ_NE^θ·NE(t) | Allostatically regulated ignition threshold |
+| EQ-PREC-SM-1 | Πⁱ_eff = clip[g_NE·Πⁱ_baseline·exp(β_SM·M̂(c,a)), Π_min, Π_max] | Effective interoceptive precision (somatic-marker gain) |
+| EQ-DRIVE-1 | S_inst = Πᵉ_rel·(\|zᵉ\| − m₀) + Πⁱ_rel·(\|zⁱ_eff\| − m₀), m₀ = √(2/π) | Precision-weighted excess drive (signed, stimulus-free mean 0) |
+| EQ-LEAK-1 | S ← (1 − λ)·S + λ·S_inst, λ = 1 − exp(−dt/τ_S) | Accumulated excess surprise (τ_S = 0.3 s) |
+| EQ-THEFF-1 | θ_eff = θ·(1 + γ_NE·g_NE) + r(t) + β_5HT − u(t) | Comparison threshold — a read-out, never written back to θ |
+| EQ-IGN-2, EQ-HAZARD-1 | Bₜ = σ(γ_sig·[Sₜ − θ_eff]); P(B = 1) = 1 − exp(−r_max·Bₜ·dt) | Propensity and dt-invariant hazard sampling |
+| EQ-ALLO-1 | θ ← max(θ_floor, θ₀ + (θ + η_θ[C − V] + δ_reset·B − θ₀)·e^(−dt/τ_θ)) | Allostatic threshold with exact decay (θ₀ = 0.35 AU, τ_θ = 20 s) |
+
+`core_step` runs the canonical 15-step pipeline of SSOT §10, and `OP_V12`
+(γ_sig = 7.5, θ₀ = 0.62 AU, r_max = 10 s⁻¹) is the declared design operating
+point for runs reported as model predictions. The v1.0/v1.1 forms live in
+`apgi.legacy_v11` and are used only to reproduce published v1.0/v1.1 results.
 
 - **Paper 1** — core APGI equations; EEG interoceptive gating, insular causal neuromodulation (tFUS/dTMS), active inference simulations, DoC biomarkers, fMRI anticipation, and iEEG ignition-dynamics protocols
 - **Paper 2** — Liquid Neural Network extension (`apgi.extensions.liquid_network`)
@@ -55,7 +65,8 @@ The APGI framework implements the core equations from the APGI paper series:
 ```text
 apgi-framework/
 ├── src/apgi/              # pip-installable library
-│   ├── core.py            # Sₜ, θₜ, Πⁱ_eff equations
+│   ├── core.py            # SSOT v1.2 minimal core and 15-step pipeline
+│   ├── legacy_v11/        # frozen v1.1 equations (reproduction of published results only)
 │   ├── normalizer.py      # APGINormalizer
 │   ├── integration.py     # APGICoreIntegration (stateful session)
 │   ├── clinical.py        # EnhancedClinicalInterpreter
@@ -115,14 +126,20 @@ pip install -e ".[lnn]"
 
 ```python
 import apgi
+from apgi.core import OP_V12
 
-# Core equations — available directly from the package
-pi_i_eff = apgi.compute_pi_i_eff(pi_i_baseline=1.0, beta_sm=0.6, M_hat=0.5)
-S_t      = apgi.compute_S_t(pi_e=1.2, z_e=0.8, pi_i_eff=pi_i_eff, z_i=0.5)
-theta_t  = apgi.theta_equilibrium(C=1.0, I_val=0.5)          # θ* where dθ/dt = 0
-theta_1  = apgi.step_theta(theta_t, C_t=1.0, I_t=0.5)        # one Euler step of Eq. 3
+# Core equations (SSOT v1.2)
+pi_i_eff = apgi.compute_pi_i_eff(pi_i_baseline=1.0, beta_sm=0.6, M_hat=0.5)   # EQ-PREC-SM-1
+S_inst   = apgi.drive(1.2, 1.6, pi_i_eff, 1.1)                                   # EQ-DRIVE-1 (Π̄ = 1)
+B_t      = apgi.ignition_probability(S_inst, OP_V12["theta0"], OP_V12["gamma_sig"])  # EQ-IGN-2
+p_event  = apgi.hazard_probability(B_t, OP_V12["r_max"], dt=0.01)               # EQ-HAZARD-1
+theta_1  = apgi.threshold_step(0.62, C=0.4, V=0.1, fired=True, theta_0=0.62,
+                               eta_theta=0.01, delta_reset=0.05)                 # EQ-ALLO-1
+print(apgi.operating_point(**OP_V12))   # γ_sig·θ₀, soft floor σ(−γ_sig·θ₀), stimulus-free rate
 
-print(f"Sₜ={S_t:.4f}  θₜ={theta_t:.4f}  ignition={apgi.ignition_criterion(S_t, theta_t)}")
+# The full pipeline from raw observations, seeded
+out = apgi.simulate(3000, params=OP_V12, seed=0)
+print(out["event_rate"], out["clamp_report"])
 ```
 
 ### Stateful session integration
@@ -134,10 +151,12 @@ import apgi
 # Built-in sample data — no Zenodo download required
 session = apgi.datasets.make_sample_session(n_trials=200, seed=0)
 
-integ = APGICoreIntegration(beta_sm=0.6, theta_0=0.60, lambda_theta=0.30, kappa_meta=0.20, delta_info=0.15, gamma_sig=5.0)
-integ.run_sequence(session["pi_e"], session["z_e"], session["pi_i"], session["z_i"],
-                   C_t=session["C_metabolic"], I_t=session["V_information"])
-print(f"Ignition rate: {integ.ignition_rate():.3f}")
+integ = APGICoreIntegration(**apgi.OP_V12, beta_sm=0.6, seed=0)   # one step = 10 ms
+integ.run_sequence(session["pi_e"], session["z_e"], session["pi_i"], session["z_i"])
+print(f"Events per second: {integ.event_rate():.3f}", integ.operating_point())
+# The sample session keeps the v1.1 input ranges, whose |z| sit mostly below m₀ = √(2/π):
+# under the v1.2 excess drive (EQ-DRIVE-1) that is a negative drive, so events are rare.
+# integ.step_raw(x_e, x_i) runs all 15 pipeline steps from raw observations
 ```
 
 ### Paper 2 / 3 extensions (not pulled in by default)
@@ -149,13 +168,15 @@ from apgi.extensions.hierarchical  import APGIHierarchy
 
 ## Notebooks
 
-Interactive walkthroughs are in `notebooks/`. The protocol notebooks follow protocol specification **v1.1.0**: they read
+Interactive walkthroughs are in `notebooks/`. The protocol notebooks follow protocol specification **v1.1.0**, which stays
+governed by the OSF registration until Amendment 2 (SSOT §3.1; DEV-0008). The Protocol 2 agent therefore keeps its
+registered v1.1 threshold through `apgi.legacy_v11`. The notebooks read
 design counts and decision thresholds directly from `protocols/*.json`, and they classify each prediction as CONFIRMED,
 FALSIFIED or INDETERMINATE (failing to confirm is not falsification). All data are synthetic.
 
 | Notebook | Content |
 | :--- | :--- |
-| `quick_start.ipynb` | Core equations, v1.1 parameter registry check, `APGICoreIntegration`, signal normalization |
+| `quick_start.ipynb` | SSOT v1.2 core equations, OP-V12, protocol parameter registry check, `APGICoreIntegration`, signal normalization |
 | `protocol0_hep_proxy_validation.ipynb` | Protocol 0 — HEP proxy validation and downstream proxy gate (Pred 0.A–0.C) |
 | `protocol1_cardiac_eeg.ipynb` | Protocol 1 — Cardiac-EEG: attention × cardiac phase, IA moderation, Weibull steepness (Pred 1.A–1.F) |
 | `protocol2_somatic_agent_sim.ipynb` | Protocol 2 — Somatic-AgentSim: seven IGT architectures under the volatility schedule (Pred 2.A–2.G) |
@@ -201,8 +222,9 @@ The per-paper 1.0 figures are in `figures/v1_0/paper1/`–`paper4/`. See [`figur
 pytest tests/ -v
 ```
 
-The full suite (379 tests, 99% line coverage of `src/apgi`, `scripts/` and `figures/`) covers core
-equations, normalizer, integration, clinical interpreter, parameter recovery, LNN, bifurcation analysis,
+The suite covers the SSOT v1.2 core against the 50-digit apgi-lean golden vectors and the SSOT §24
+conformance checks (`tests/test_ssot_v12_core.py`), the frozen v1.1 equations against their fixtures,
+normalizer, integration, clinical interpreter, parameter recovery, LNN, bifurcation analysis,
 five-level hierarchy, protocol validation, and the seed-manifest release record.
 
 ## Data
@@ -222,7 +244,10 @@ Binder builds `data/seeds/` automatically (`binder/postBuild`, all datasets exce
 
 Checksums are recorded in [`data/checksums.sha256`](data/checksums.sha256); the release record
 [`data/seeds/seed_manifest.json`](data/seeds/seed_manifest.json) adds each dataset's seed, consumers,
-generating environment and alignment with protocol specification v1.1.0.
+generating environment and alignment with protocol specification v1.1.0. The seeds are the
+v1.1.0 release record: `data/generate_seeds.py` builds them with the frozen `apgi.legacy_v11`
+equations so they stay reproducible. Under SSOT v1.2 §10.1 a result computed from them needs a
+versioned v1.2 rerun before it is cited as a model prediction.
 Full variable codebook: [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 Sample-size justifications: [`POWER_ANALYSIS.md`](POWER_ANALYSIS.md).
 
@@ -287,6 +312,22 @@ make specs          # regenerate fixtures, registries, traceability and bundle c
 
 See [`docs/validation/README.md`](docs/validation/README.md) for the full map.
 
+## SSOT v1.2 conformance
+
+| Item | Where |
+| :--- | :--- |
+| Authority | APGI Single Source of Truth v1.2 (SSOT); registry apgi-lean specification 0.7.0 |
+| Model variant | `MV-CORE-SSOT-1` model_version 1.2.0 (CFG-CORE; CFG-CORE-R with δ_ref > 0) |
+| Reference implementation | apgi-lean `verification/python/apgi_ref.py`; `apgi.core.core_step` matches it bit for bit |
+| Golden vectors | `fixtures/ssot-v1.2/golden-vectors.json` (vendored, 50-digit mpmath, sha256 in `PROVENANCE.json`) |
+| Conformance tests | `tests/test_ssot_v12_core.py` (TC-05, 06, 07, 09–14, 17, 18; §10.1 prohibited forms) |
+| Registries | `specifications/model/parameter-registry.yaml`, `equations.yaml` (SSOT equation IDs) |
+| Legacy | `apgi.legacy_v11` and `MV-CORE-DISCRETE-1` (deprecated): v1.0/v1.1 reproduction only |
+| Open gaps | DEV-0008 (protocols await OSF Amendment 2), DEV-0010 (§12 multiscale), DEV-0011 (§17 recovery gate) |
+
+A passing test or a matching golden vector is a statement about the code, never empirical evidence
+for APGI (SSOT §2.3).
+
 ## Citation
 
 ```bibtex
@@ -294,7 +335,7 @@ See [`docs/validation/README.md`](docs/validation/README.md) for the full map.
   author  = {Pesochin, Dimitry},
   title   = {Allostatic Precision-Gated Ignition (APGI): Simulation and Analysis Codebase},
   year    = {2026},
-  version = {1.1.0},
+  version = {1.2.0},
   url     = {https://github.com/apgiframework/apgi-framework},
   note    = {ORCID: 0009-0005-0328-2896. Preregistration: https://doi.org/10.17605/OSF.IO/YK29G}
 }

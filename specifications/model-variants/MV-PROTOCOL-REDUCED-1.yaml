@@ -4,10 +4,10 @@ status: registered_in_protocols_not_implemented
 code: null
 source: "protocols/protocol_*.json apgi_parameters (accumulation, threshold, precision_adaptation)"
 formulation: continuous_reduced_form
-differences_from_MV-CORE-DISCRETE-1:
-  - "Accumulation input u uses calibration-fixed relative gains and excess magnitudes |z| − sqrt(2/π), not Π·|z| (EQ-1)."
-  - "Threshold relaxation is −(θ−θ_0)/τ_θ with τ_θ in seconds (10–30 s), not −λ_θ(θ−θ_0) per trial step."
-  - "Metabolic and NE terms use c_θ and γ_NE,θ, not κ_meta and η_NE."
+differences_from_MV-CORE-SSOT-1:
+  - "Accumulation input: both use relative gains and excess magnitudes |z| − sqrt(2/π) (EQ-DRIVE-1); the protocols fix the gains at calibration, the core estimates Π online (EQ-PREC-2)."
+  - "Threshold relaxation: both use −(θ−θ_0)/τ_θ with τ_θ in seconds (10–30 s); the core applies it as the exact decay of EQ-ALLO-1."
+  - "Metabolic and NE terms use the registered c_θ and additive γ_NE,θ·NE in the threshold rate; the core uses η_θ(C − V) with δ_reset·B and the read-out NE factor of EQ-THEFF-1. CL-47 gives the exact mapping between the two (A2-E52); they agree in the stationary state and differ transiently."
   - "Precision adaptation dΠ_i/dt = η(|ε_i| − Π_i) + ρ(...) is part of the reduced model; apgi.core treats Π as an input."
-  - "θ_0 prior Normal(0.35, 0.2); apgi.core default 0.60 (post-hoc calibrated for simulation)."
+  - "θ_0 prior Normal(0.35, 0.2); apgi.core default 0.35 (SSOT series default); OP-V12 uses 0.62."
 consequence: "Outputs of apgi.core are not confirmatory evidence for protocol predictions that use this formulation. Using apgi.core in a protocol analysis is a deviation (REP-004) and must be labelled exploratory."

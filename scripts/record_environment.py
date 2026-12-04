@@ -61,21 +61,17 @@ def simd_features() -> dict:
 
 
 def run_digest(seed: int) -> str:
+    """Digest of two SSOT v1.2 runs: the session integrator and the raw 15-step pipeline."""
     session = make_sample_session(n_trials=500, seed=seed)
-    integ = APGICoreIntegration()
+    integ = APGICoreIntegration(**core.OP_V12)
     rng = np.random.default_rng(seed)
-    records = integ.run_sequence(session["pi_e"], session["z_e"], session["pi_i"], session["z_i"],
-                                 C_t=session["C_metabolic"], I_t=session["V_information"], rng=rng)
-    values = np.array([[r.S_t, r.theta_t, float(r.ignition)] for r in records], dtype=np.float64)
+    records = integ.run_sequence(session["pi_e"], session["z_e"], session["pi_i"], session["z_i"], rng=rng)
+    values = np.array([[r.S_t, r.theta_t, r.B_prop, float(r.ignition)] for r in records], dtype=np.float64)
     draws = json.loads((ROOT / "fixtures/noise-draws.json").read_text())["draws"][:200]
-    theta, S, traj = 0.8, 0.0, []
-    for u in draws:
-        class _Draw:
-            def random(self, _u=u):
-                return _u
-        out = core.run_trial(1.1, 0.7, 1.0, 0.4, 0.2, 1.0, 0.5, theta, S_prev=S, rng=_Draw())
-        S, theta = out["S_next"], out["theta_next"]
-        traj.append((out["S_t"], out["theta_next"]))
+    raw = np.random.default_rng(seed + 1).standard_normal((2, len(draws)))
+    params = {**core.OP_V12, "delta_reset": 0.05, "delta_ref": 0.2, "eta_theta": 1e-4, "v1": 0.1}
+    _, logs, _ = core.run_core(raw[0], raw[1], draws, params)
+    traj = [(lg["S_decided"], lg["theta_decided"], lg["B_prop"], lg["B"]) for lg in logs]
     digest = hashlib.sha256(values.tobytes())
     digest.update(np.array(traj, dtype=np.float64).tobytes())
     return digest.hexdigest()

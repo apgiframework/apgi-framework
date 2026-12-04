@@ -1,11 +1,13 @@
-"""AUD-EXEC-01: run the 30-simulation x 300-trial recovery case and retain evidence.
+"""AUD-EXEC-01: run the 30-simulation x 1,500-step v1.2 recovery case and retain evidence.
 
 Writes evidence/runs/AUD-EXEC-01-recovery.json with the measured recovery
 correlations, the declared targets, the seed, and the software environment.
-The targets are the thresholds asserted in
-tests/test_parameter_recovery.py::TestRunRecoverySimulation::test_recovery_criteria
-("Table 13 targets, relaxed slightly for finite-sample tolerance"); they are
-not approved acceptance criteria.
+The model is the SSOT v1.2 core (MV-CORE-SSOT-1, apgi.parameter_recovery):
+excess drive, hazard sampling, reset at observed events, exact threshold
+decay, τ_S in seconds. The targets are the regression floors asserted in
+tests/test_parameter_recovery.py::TestRunRecoverySimulation::test_recovery_criteria;
+they are not approved acceptance criteria. The registered OSF HIGH-tier
+target r > 0.85 is reported alongside (SSOT §17; DEV-0011).
 """
 
 from __future__ import annotations
@@ -25,8 +27,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from apgi.parameter_recovery import run_recovery_simulation  # noqa: E402
 
-TARGETS = {"r_theta_0": 0.70, "r_tau_S": 0.65, "r_pi_i": 0.60, "r_beta_sm": 0.40, "r_gamma_sig": 0.40}
-CONFIG = {"n_simulations": 30, "n_trials_per_sim": 300, "seed": 2024}
+TARGETS = {"r_theta_0": 0.70, "r_tau_S": 0.90, "r_pi_i": 0.90, "r_beta_sm": 0.90, "r_gamma_sig": 0.60}
+CONFIG = {"n_simulations": 30, "n_trials_per_sim": 1500, "seed": 2024, "n_restarts": 2}
 
 
 def main() -> int:
@@ -49,7 +51,11 @@ def main() -> int:
         "source_commit": commit,
         "environment": {"python": platform.python_version(), "numpy": np.__version__,
                         "scipy": scipy.__version__, "platform": platform.platform()},
-        "note": "Targets are test thresholds, not approved acceptance criteria.",
+        "model": "MV-CORE-SSOT-1 (APGI SSOT v1.2)",
+        "design": results["design"],
+        "registered_target_r": results["target_r"],
+        "meets_registered_target": {k: measured[k] > results["target_r"] for k in TARGETS},
+        "note": "Targets are test thresholds, not approved acceptance criteria. Oracle S read-out plus event sequence; behaviour carries at most this information (CL-46). §17 degeneracy tests are not run here (DEV-0011).",
     }
     out = ROOT / "evidence" / "runs" / "AUD-EXEC-01-recovery.json"
     out.parent.mkdir(parents=True, exist_ok=True)

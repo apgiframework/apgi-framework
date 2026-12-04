@@ -13,6 +13,12 @@ Run once before Zenodo deposition:
 All seeds use a fixed global RNG hierarchy so every dataset is bit-for-bit
 reproducible from this script alone.  No empirical data are required.
 
+These are the tracked v1.1.0 seed datasets. They are generated with the frozen
+v1.1 equations in apgi.legacy_v11 (core, parameter_recovery, hierarchical),
+not the SSOT v1.2 core, so the release record stays reproducible (SSOT v1.2
+§3.1). Under SSOT v1.2 §10.1 they are v1.1 artifacts: any result computed from
+them needs a versioned v1.2 rerun before it is cited as a model prediction.
+
 Dataset catalog (approximate sizes after npz compression)
 -----------------------------------------------------------
 sim0_hep_proxy.npz                  ~0.1 MB
@@ -184,7 +190,7 @@ def _save(
 def _gen_sim1_ignition_dynamics(seed: int) -> pathlib.Path:
     """10 000-trial ignition dynamics session (EP-1 cardiac EEG protocol)."""
     sys.path.insert(0, str(ROOT / "src"))
-    from apgi.core import (
+    from apgi.legacy_v11 import (
         compute_pi_i_eff,
         compute_S_t,
         ignition_criterion,
@@ -294,7 +300,7 @@ def _gen_sim1_ignition_dynamics(seed: int) -> pathlib.Path:
 def _gen_sim2_parameter_recovery(seed: int) -> pathlib.Path:
     """1 000-run MLE parameter recovery over a β × Πⁱ grid."""
     sys.path.insert(0, str(ROOT / "src"))
-    from apgi.parameter_recovery import run_recovery_simulation
+    from apgi.legacy_v11.parameter_recovery import run_recovery_simulation
 
     n_runs = 1_000
     n_trials_per_run = 200
@@ -476,7 +482,7 @@ def _gen_sim3_liquid_network(seed: int) -> pathlib.Path:
 def _gen_sim4_hierarchical(seed: int) -> pathlib.Path:
     """Five-level hierarchy prediction-error series — 50 trials × 100 seeds."""
     sys.path.insert(0, str(ROOT / "src"))
-    from apgi.extensions.hierarchical import APGIHierarchy
+    from apgi.legacy_v11.hierarchical import APGIHierarchy
 
     N_SEEDS = 100
     N_TRIALS = 50
@@ -494,7 +500,7 @@ def _gen_sim4_hierarchical(seed: int) -> pathlib.Path:
     # theta_t uses default α=0.3, β=0.7 with V drawn from uniform
     V_information_all = rng.uniform(0.1, 1.0, (N_SEEDS, N_TRIALS))
 
-    from apgi.core import theta_equilibrium as _theta_eq
+    from apgi.legacy_v11 import theta_equilibrium as _theta_eq
 
     for i, sub_seed in enumerate(sub_seeds):
         trial_rng = np.random.default_rng(int(sub_seed))
@@ -580,7 +586,7 @@ def _gen_sim5_doc_biomarker(seed: int) -> pathlib.Path:
     Uses correct compute_pi_i_eff(pi_i_baseline, beta_sm, M_hat) API.
     """
     sys.path.insert(0, str(ROOT / "src"))
-    from apgi.core import compute_pi_i_eff, compute_S_t, step_theta, theta_equilibrium
+    from apgi.legacy_v11 import compute_pi_i_eff, compute_S_t, step_theta, theta_equilibrium
 
     rng = np.random.default_rng(seed)
     BETA_SM = 0.6

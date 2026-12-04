@@ -23,7 +23,8 @@
 #                    computational gate is never thermodynamic evidence).
 #   must_not_alias   registry IDs this quantity must never be substituted for.
 #   code             fully-qualified identifiers that carry this quantity.
-registry_version: 0.1.0
+registry_version: 0.2.0
+authority: "APGI Single Source of Truth v1.2 §6 (parameter registry); apgi-lean specification 0.7.0"
 status: draft_unapproved
 notation_source: "APGI-Notation-Appendix.docx (sha256 43fd6274cc6cf5ead578251dafb31c9d31c020774a80581a9283d27cb3f48ad6, per protocols/*.json provenance) — revision pending (AUD-SPEC-CONFIRM-04)"
 entries:
@@ -39,7 +40,7 @@ entries:
     provenance: {category: assumed, source: "Math Spec §1-2", note: "Supplied per trial; no package default."}
     scope_layer: computational
     must_not_alias: [SIG-Z-E, SIG-EPS-E]
-    code: [apgi.core.compute_S_t.pi_e, apgi.core.run_trial.pi_e]
+    code: [apgi.core.drive.pi_rel_e, apgi.core.compute_pi_e_eff.pi_e, apgi.integration.APGICoreIntegration.step.pi_e]
   - id: PAR-PI-I-BASELINE
     name: baseline interoceptive precision
     symbol: "Π_i^baseline"
@@ -63,7 +64,7 @@ entries:
     provenance: {category: analytically_derived, source: "Paper 1 §4.2: Π_i^eff = Π_i^baseline·exp(β_SM·M̂)", note: "Derived quantity; clamp bounds CON-PI-MIN/CON-PI-MAX."}
     scope_layer: computational
     must_not_alias: [PAR-PI-I-BASELINE, SIG-Z-I]
-    code: [apgi.core.compute_pi_i_eff, apgi.core.compute_S_t.pi_i_eff]
+    code: [apgi.core.compute_pi_i_eff, apgi.core.drive.pi_rel_i]
   - id: SIG-Z-E
     name: exteroceptive standardized prediction error
     symbol: "z_e"
@@ -75,7 +76,7 @@ entries:
     provenance: {category: assumed, source: "Math Spec §1", note: "Supplied per trial."}
     scope_layer: computational
     must_not_alias: [PAR-PI-E]
-    code: [apgi.core.compute_S_t.z_e, apgi.precision.z_score]
+    code: [apgi.core.drive.z_e, apgi.core.standardize, apgi.precision.z_score]
   - id: SIG-Z-I
     name: interoceptive standardized prediction error
     symbol: "z_i"
@@ -87,7 +88,7 @@ entries:
     provenance: {category: assumed, source: "Math Spec §1", note: "Supplied per trial."}
     scope_layer: computational
     must_not_alias: [PAR-PI-I-EFF, PAR-PI-I-BASELINE]
-    code: [apgi.core.compute_S_t.z_i]
+    code: [apgi.core.drive.z_i_eff, apgi.core.da_bias.z_i]
   - id: SIG-EPS-E
     name: raw prediction error (any channel)
     symbol: "ε(t)"
@@ -101,50 +102,50 @@ entries:
     must_not_alias: [PAR-PI-E]
     code: [apgi.precision.OnlinePrecisionChannel.update.eps_t]
   - id: STA-S-T
-    name: accumulated precision-weighted surprise
+    name: accumulated precision-weighted excess surprise
     symbol: "S_t"
     kind: salience
     role: state
-    unit: dimensionless (same scale as θ_t)
-    domain: "[0, inf)"
+    unit: AU (signed; stimulus-free mean 0)
+    domain: finite real
     default: 0.0
-    provenance: {category: assumed, source: "Paper 1 App. A.1", note: "Initial value S_0 = 0."}
+    provenance: {category: analytically_derived, source: "SSOT v1.2 §7.6 EQ-LEAK-1", note: "Signed: the excess drive (EQ-DRIVE-1) has stimulus-free mean 0, so S may be negative."}
     scope_layer: computational
     must_not_alias: [STA-THETA-T]
-    code: [apgi.core.accumulate_S_t, apgi.core.run_trial.S_prev, apgi.integration.APGICoreIntegration._S_acc]
+    code: [apgi.core.accumulate_S_t, apgi.core.core_step]
   - id: STA-THETA-T
     name: dynamic allostatic ignition threshold
     symbol: "θ_t"
     kind: threshold
     role: state
-    unit: dimensionless (same scale as S_t)
-    domain: finite real
+    unit: AU (excess-surprise scale)
+    domain: ">= θ_floor; may leave the θ₀ band"
     default: null
-    provenance: {category: analytically_derived, source: "Paper 1 Eq. 3", note: "Dynamically regulated state; never a fixed or generic psychophysical threshold (SCI-002). Distinct from PAR-THETA-0 (S1-REG-03)."}
+    provenance: {category: analytically_derived, source: "SSOT v1.2 §8.2 EQ-ALLO-1", note: "Dynamic state; never a fixed or generic psychophysical threshold (SCI-002). Distinct from PAR-THETA-0 and from the read-out θ_eff (EQ-THEFF-1), which is never written back."}
     scope_layer: computational
     must_not_alias: [PAR-THETA-0, OBS-P01-06]
-    code: [apgi.core.step_theta.theta_t, apgi.core.ignition_probability.theta_t, apgi.core.ignition_decision_strict]
+    code: [apgi.core.threshold_step, apgi.core.theta_eff, apgi.core.ignition_decision_strict]
   - id: PAR-THETA-0
-    name: homeostatic threshold baseline
+    name: baseline threshold
     symbol: "θ_0"
     kind: threshold
     role: parameter
-    unit: dimensionless (same scale as S_t)
-    domain: "[0.25, 0.85] registered band"
-    default: 0.60
-    provenance: {category: post_hoc_calibrated, source: "src/apgi/core.py THETA_0_DEFAULT; Paper 1 Table 12/Table 3", note: "Chosen within the registered band so median simulated S_t sits near the ignition boundary; protocols register prior Normal(0.35, 0.2)."}
+    unit: AU (excess-surprise scale)
+    domain: "[0.25, 0.85] band (regime labels, not invariants)"
+    default: 0.35
+    provenance: {category: post_hoc_calibrated, source: "SSOT v1.2 §6.1 series default; src/apgi/core.py THETA_0_DEFAULT", note: "Series default 0.35 (protocol prior Normal(0.35, 0.2)). The declared design operating point OP-V12 uses 0.62 (B-13). The v1.1 simulation default 0.60 survives only in apgi.legacy_v11."}
     scope_layer: computational
     must_not_alias: [STA-THETA-T]
-    code: [apgi.core.THETA_0_DEFAULT]
+    code: [apgi.core.THETA_0_DEFAULT, apgi.core.OP_V12]
   - id: PAR-GAMMA-SIG
-    name: sigmoid steepness of the ignition criterion
+    name: sigmoid steepness of the ignition propensity
     symbol: "γ_sig"
     kind: gain
     role: parameter
     unit: "AU^-1"
-    domain: "[2, 7.5]"
+    domain: "[2, 7.5] waking band"
     default: 5.0
-    provenance: {category: assumed, source: "Paper 1 Table 12 (recommended population default)", note: "Population-fixed; distinct from Weibull shape α_psy."}
+    provenance: {category: assumed, source: "SSOT v1.2 §6.1 (fitted); placeholder default", note: "Fitted per study; 5.0 is a placeholder so the loop runs. OP-V12 uses 7.5. γ_sig = 1/τ_σ; distinct from Weibull shape α_psy."}
     scope_layer: computational
     must_not_alias: [PAR-KAPPA, OBS-P01-06]
     code: [apgi.core.GAMMA_SIG_DEFAULT]
@@ -153,12 +154,12 @@ entries:
     symbol: "τ_S"
     kind: timescale
     role: parameter
-    unit: trial_step (code); seconds in protocols (0.2–0.5 s)
-    domain: "(0, inf)"
-    default: 5.0
-    provenance: {category: assumed, source: "src/apgi/core.py TAU_S_DEFAULT (≈300 ms at ~60 ms/step)", note: "Unit conversion to seconds depends on the declared step duration; see MV-CORE-DISCRETE-1."}
+    unit: s
+    domain: "[0.2, 0.5] s"
+    default: 0.3
+    provenance: {category: assumed, source: "APGI SSOT v1.2 §6.1"}
     scope_layer: computational
-    must_not_alias: [PAR-LAMBDA-THETA]
+    must_not_alias: [PAR-TAU-THETA]
     code: [apgi.core.TAU_S_DEFAULT]
   - id: PAR-BETA-SM
     name: somatic-marker gain
@@ -196,7 +197,9 @@ entries:
     provenance: {category: assumed, source: "Paper 1 Table 12", note: "Protocol reduced specification uses -(θ-θ_0)/τ_θ; numerically equivalent only if λ_θ = dt/τ_θ in matching units (MV-PROTOCOL-REDUCED-1)."}
     scope_layer: computational
     must_not_alias: [PAR-TAU-S]
-    code: [apgi.core.LAMBDA_THETA_DEFAULT]
+    status: retired_v1_2
+    superseded_by: "SSOT v1.2 EQ-ALLO-1 (exact decay with τ_θ; η_θ(C − V); NE as θ_eff read-out factor)"
+    code: [apgi.legacy_v11.LAMBDA_THETA_DEFAULT]
   - id: PAR-KAPPA-META
     name: metabolic-cost coefficient of threshold dynamics
     symbol: "κ_meta"
@@ -208,7 +211,9 @@ entries:
     provenance: {category: assumed, source: "Paper 1 Table 12"}
     scope_layer: computational
     must_not_alias: [PAR-KAPPA, PAR-KAPPA-COUPLING]
-    code: [apgi.core.KAPPA_META_DEFAULT]
+    status: retired_v1_2
+    superseded_by: "SSOT v1.2 EQ-ALLO-1 (exact decay with τ_θ; η_θ(C − V); NE as θ_eff read-out factor)"
+    code: [apgi.legacy_v11.KAPPA_META_DEFAULT]
   - id: PAR-DELTA-INFO
     name: information-value coefficient
     symbol: "Δ_info"
@@ -220,7 +225,9 @@ entries:
     provenance: {category: assumed, source: "Paper 1 Table 12"}
     scope_layer: computational
     must_not_alias: []
-    code: [apgi.core.DELTA_INFO_DEFAULT]
+    status: retired_v1_2
+    superseded_by: "SSOT v1.2 EQ-ALLO-1 (exact decay with τ_θ; η_θ(C − V); NE as θ_eff read-out factor)"
+    code: [apgi.legacy_v11.DELTA_INFO_DEFAULT]
   - id: PAR-ETA-NE
     name: additive norepinephrine threshold coefficient
     symbol: "η_NE"
@@ -232,19 +239,21 @@ entries:
     provenance: {category: assumed, source: "Paper 1 Table 4/12 (additive reduced-form NE proxy)"}
     scope_layer: computational
     must_not_alias: [PAR-GAMMA-NE]
-    code: [apgi.core.ETA_NE_DEFAULT]
+    status: retired_v1_2
+    superseded_by: "SSOT v1.2 EQ-ALLO-1 (exact decay with τ_θ; η_θ(C − V); NE as θ_eff read-out factor)"
+    code: [apgi.legacy_v11.ETA_NE_DEFAULT]
   - id: PAR-GAMMA-NE
-    name: multiplicative NE threshold gain
+    name: signed NE threshold coupling
     symbol: "γ_NE"
     kind: gain
     role: parameter
     unit: dimensionless
-    domain: "[0, inf); γ_NE·g_NE ≤ 0.5"
-    default: 0.30
-    provenance: {category: assumed, source: "Math Spec §Norepinephrine Modulation of Threshold"}
+    domain: "real; prior symmetric about 0 (R6)"
+    default: 0.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.2, R6", note: "No default sign; 0 switches the NE threshold factor off. Enters θ_eff as θ·(1 + γ_NE·g_NE), read-out only."}
     scope_layer: computational
-    must_not_alias: [PAR-ETA-NE, PAR-GAMMA-SIG]
-    code: [apgi.core.GAMMA_NE_DEFAULT]
+    must_not_alias: [PAR-ETA-NE]
+    code: [apgi.core.GAMMA_NE_DEFAULT, apgi.core.theta_eff]
   - id: CON-NE-SUBDOMINANCE
     name: NE sub-dominance limit
     symbol: "max(γ_NE·g_NE)"
@@ -258,29 +267,29 @@ entries:
     must_not_alias: []
     code: [apgi.core.NE_SUBDOMINANCE_LIMIT]
   - id: PAR-DELTA-RESET
-    name: post-ignition threshold increment
+    name: per-event slow threshold increment
     symbol: "δ_reset"
     kind: coefficient
     role: parameter
-    unit: dimensionless (θ scale)
-    domain: "[0, inf)"
-    default: 0.20
-    provenance: {category: assumed, source: "Math Spec §Post-Ignition Reset and Refractory Period"}
+    unit: AU
+    domain: ">= 0 (fitted)"
+    default: 0.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.1 (fitted)", note: "Applied exactly once per event, inside EQ-ALLO-1 only. Trades off with c₂ (TC-08g)."}
     scope_layer: computational
-    must_not_alias: []
-    code: [apgi.core.DELTA_RESET_DEFAULT]
+    must_not_alias: [PAR-DELTA-REF]
+    code: [apgi.core.DELTA_RESET_DEFAULT, apgi.core.threshold_step]
   - id: PAR-RHO-RETAIN
-    name: post-ignition signal retention fraction
+    name: post-ignition signal retention
     symbol: "ρ_retain"
     kind: coefficient
     role: parameter
     unit: dimensionless
-    domain: "[0.1, 0.5] registered; [0, 1] accepted by code"
-    default: 0.30
-    provenance: {category: assumed, source: "Math Spec §Post-Ignition Reset and Refractory Period"}
+    domain: "admissible [0, 1]; canonical [0.1, 0.5]"
+    default: 0.3
+    provenance: {category: assumed, source: "SSOT v1.2 §6.1 (fitted); placeholder default"}
     scope_layer: computational
-    must_not_alias: [PAR-RHO-PRECISION]
-    code: [apgi.core.RHO_RETAIN_DEFAULT]
+    must_not_alias: []
+    code: [apgi.core.RHO_RETAIN_DEFAULT, apgi.core.post_ignition_reset]
   - id: SIG-C
     name: metabolic cost signal
     symbol: "C(t)"
@@ -292,7 +301,7 @@ entries:
     provenance: {category: assumed, source: "Paper 1 Eq. 3"}
     scope_layer: computational
     must_not_alias: [PAR-KAPPA]
-    code: [apgi.core.step_theta.C_t]
+    code: [apgi.core.cost, apgi.core.threshold_step.C]
   - id: SIG-I
     name: information value signal
     symbol: "I(t) / V_info"
@@ -304,7 +313,7 @@ entries:
     provenance: {category: assumed, source: "Paper 1 Eq. 3"}
     scope_layer: computational
     must_not_alias: []
-    code: [apgi.core.step_theta.I_t]
+    code: [apgi.core.info_value, apgi.core.threshold_step.V]
   - id: SIG-NE
     name: norepinephrine drive
     symbol: "NE(t)"
@@ -316,17 +325,17 @@ entries:
     provenance: {category: assumed, source: "Paper 1 Eq. 3"}
     scope_layer: computational
     must_not_alias: []
-    code: [apgi.core.step_theta.NE_t]
+    code: [apgi.legacy_v11.step_theta.NE_t]
   # ── Precision clamp and online estimator ──────────────────────────────
   - id: CON-PI-MIN
     name: precision lower clamp
     symbol: "Π_min"
     kind: bound
     role: constraint
-    unit: dimensionless
-    domain: "0.01"
-    default: 0.01
-    provenance: {category: assumed, source: "Math Spec §4.2 / Notation Appendix (numerical stability)"}
+    unit: AU
+    domain: "> 0"
+    default: 0.1
+    provenance: {category: assumed, source: "APGI SSOT v1.2 §6.1", note: "Applied after every modulation step. The v1.1 value 0.01 survives only in apgi.legacy_v11."}
     scope_layer: computational
     must_not_alias: []
     code: [apgi.core.PI_MIN]
@@ -335,37 +344,37 @@ entries:
     symbol: "Π_max"
     kind: bound
     role: constraint
-    unit: dimensionless
-    domain: "10.0"
+    unit: AU
+    domain: "> Π_min"
     default: 10.0
-    provenance: {category: assumed, source: "Math Spec §4.2 / Notation Appendix (numerical stability)"}
+    provenance: {category: assumed, source: "APGI SSOT v1.2 §6.1"}
     scope_layer: computational
     must_not_alias: []
     code: [apgi.core.PI_MAX]
   - id: PAR-ALPHA-EMA
-    name: EMA learning rate for running mean/variance
+    name: EMA update weight
     symbol: "α_EMA"
     kind: rate
     role: parameter
     unit: dimensionless
-    domain: "(0, 1)"
-    default: 0.1
-    provenance: {category: assumed, source: "Math Spec §1"}
+    domain: "(0, 1); derived α_EMA = 1 − exp(−dt/T_window)"
+    default: 0.001998001332666933
+    provenance: {category: analytically_derived, source: "SSOT v1.2 §6.1, EQ-EMA-2", note: "Derived, not fitted: the default is the exteroceptive value at dt = 0.01 s, T_window = 5 s; interoceptive uses T_window = 10 s."}
     scope_layer: computational
-    must_not_alias: [OBS-P01-06]
-    code: [apgi.precision.ALPHA_EMA_DEFAULT]
+    must_not_alias: []
+    code: [apgi.precision.ALPHA_EMA_DEFAULT, apgi.core.ema_alpha]
   - id: CON-EPS-STAB
-    name: stability constant
+    name: numerical stabilizer
     symbol: "ε_stab"
     kind: bound
     role: constraint
     unit: dimensionless
-    domain: "1e-6"
-    default: 1.0e-6
-    provenance: {category: assumed, source: "Math Spec §1 (denominators only)"}
+    domain: "> 0"
+    default: 1.0e-8
+    provenance: {category: assumed, source: "APGI SSOT v1.2 §6.1"}
     scope_layer: computational
-    must_not_alias: [SIG-EPS-E]
-    code: [apgi.precision.EPS_STAB_DEFAULT]
+    must_not_alias: []
+    code: [apgi.core.EPS_STAB, apgi.precision.EPS_STAB_DEFAULT]
   - id: PAR-RHO-PRECISION
     name: precision-adaptation coupling (protocol reduced specification)
     symbol: "ρ"
@@ -575,18 +584,17 @@ entries:
     must_not_alias: [PAR-ETA-NE, PAR-ETA-K]
     code: []
   - id: PAR-TAU-THETA
-    name: threshold recovery timescale (protocol reduced specification)
+    name: threshold mean-reversion timescale
     symbol: "τ_θ"
     kind: timescale
     role: parameter
     unit: s
     domain: "[10, 30] s"
-    default: null
-    provenance: {category: assumed, source: "protocols/*.json apgi_parameters.tau_theta"}
+    default: 20.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.1; protocols/*.json apgi_parameters.tau_theta"}
     scope_layer: computational
-    must_not_alias: [PAR-TAU-S, PAR-LAMBDA-THETA]
-    code: []
-    variant_mapping: "MV-CORE-DISCRETE-1 λ_θ = step_seconds / τ_θ (apgi.model_variants.map_parameters)"
+    must_not_alias: [PAR-TAU-S]
+    code: [apgi.core.TAU_THETA_DEFAULT, apgi.core.threshold_step]
   - id: PAR-LNN-TAU
     name: reservoir neuron time constant
     symbol: "τ_res"
@@ -612,3 +620,111 @@ entries:
     scope_layer: computational
     must_not_alias: [PAR-HIER-TIMESCALES]
     code: [apgi.hierarchy_levels.LEVELS]
+  - id: PAR-ETA-THETA
+    name: allostatic learning rate on C − V
+    symbol: "η_θ"
+    kind: rate
+    role: parameter
+    unit: "dimensionless (discrete); s^-1 (continuous)"
+    domain: ">= 0 (fitted); η_θ^disc = η_θ^cont·dt"
+    default: 0.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.1 (fitted)", note: "0 removes the allostatic drive; fitted per study."}
+    scope_layer: computational
+    must_not_alias: []
+    code: [apgi.core.ETA_THETA_DEFAULT, apgi.core.threshold_step]
+  - id: PAR-THETA-FLOOR
+    name: threshold positivity floor
+    symbol: "θ_floor"
+    kind: bound
+    role: constraint
+    unit: AU
+    domain: ">= 0"
+    default: 0.0
+    provenance: {category: assumed, source: "APGI SSOT v1.2 §6.1", note: "Every step on which the floor binds is reported (clamp_report theta_floor_fraction)."}
+    scope_layer: computational
+    must_not_alias: [PAR-THETA-0]
+    code: [apgi.core.THETA_FLOOR]
+  - id: PAR-R-MAX
+    name: maximal ignition rate in the hazard
+    symbol: "r_max"
+    kind: rate
+    role: parameter
+    unit: "s^-1"
+    domain: "> 0 (fitted)"
+    default: 1.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.1, §9.3, B-13", note: "Placeholder default so the loop runs; the declared design value is 10 s⁻¹ at OP-V12 until fitted. The former software placeholder 100 s⁻¹ may not be reported as a model prediction."}
+    scope_layer: computational
+    must_not_alias: []
+    code: [apgi.core.R_MAX_DEFAULT, apgi.core.OP_V12, apgi.core.hazard_probability]
+  - id: PAR-TAU-REF
+    name: refractory decay time
+    symbol: "τ_ref"
+    kind: timescale
+    role: parameter
+    unit: s
+    domain: "[0.2, 0.5] s"
+    default: 0.3
+    provenance: {category: assumed, source: "SSOT v1.2 §6.2, EQ-REF-1"}
+    scope_layer: computational
+    must_not_alias: [PAR-TAU-S]
+    code: [apgi.core.TAU_REF_DEFAULT, apgi.core.refractory_step]
+  - id: PAR-DELTA-REF
+    name: refractory increment per event
+    symbol: "δ_ref"
+    kind: coefficient
+    role: parameter
+    unit: AU
+    domain: "0 (off) or [0.1, 0.5] when on (provisional)"
+    default: 0.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.2, EQ-REF-1", note: "Extension, off by default (CFG-CORE); > 0 gives CFG-CORE-R."}
+    scope_layer: computational
+    must_not_alias: [PAR-DELTA-RESET]
+    code: [apgi.core.DELTA_REF_DEFAULT, apgi.core.refractory_step]
+  - id: CON-M0
+    name: stimulus-free mean of |z|
+    symbol: "m_0"
+    kind: bound
+    role: constraint
+    unit: dimensionless
+    domain: "√(2/π) exact"
+    default: 0.7978845608028654
+    provenance: {category: analytically_derived, source: "SSOT v1.2 §5.1, EQ-EXCESS-1; Lean meanAbsStdNormal_eq (CL-18)"}
+    scope_layer: computational
+    must_not_alias: []
+    code: [apgi.core.M0, apgi.core.excess]
+  - id: CON-DT
+    name: integration step
+    symbol: "dt"
+    kind: timescale
+    role: constraint
+    unit: s
+    domain: "dt <= min(τ_S, τ_θ, τ_Π)/10 (EQ-STEP-1)"
+    default: 0.01
+    provenance: {category: assumed, source: "APGI SSOT v1.2 §6.1"}
+    scope_layer: computational
+    must_not_alias: [PAR-TAU-S]
+    code: [apgi.core.DT_DEFAULT, apgi.core.step_rule]
+  - id: PAR-BETA-5HT
+    name: serotonergic additive threshold offset
+    symbol: "β_5HT"
+    kind: coefficient
+    role: parameter
+    unit: AU
+    domain: "real; sign hypothesis β_5HT > 0 (R17)"
+    default: 0.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.2, R17"}
+    scope_layer: computational
+    must_not_alias: [PAR-GAMMA-NE]
+    code: [apgi.core.BETA_5HT_DEFAULT, apgi.core.theta_eff]
+  - id: PAR-BETA-DA
+    name: dopaminergic additive bias on zⁱ
+    symbol: "β_DA"
+    kind: coefficient
+    role: parameter
+    unit: dimensionless
+    domain: real
+    default: 0.0
+    provenance: {category: assumed, source: "SSOT v1.2 §6.2, EQ-DA-1"}
+    scope_layer: computational
+    must_not_alias: []
+    code: [apgi.core.BETA_DA_DEFAULT, apgi.core.da_bias]

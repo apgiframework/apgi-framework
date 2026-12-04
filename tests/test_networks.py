@@ -93,12 +93,17 @@ class TestHierarchicalLevel:
         result = level.update(bottom, top, C_metabolic=1.0)
         assert isinstance(result, tuple) and len(result) == 2
 
-    def test_s_t_contribution_non_negative(self):
+    def test_s_t_contribution_uses_excess_drive(self):
+        """SSOT v1.2 EQ-DRIVE-1: contributions are centred at m0, so they are signed."""
+        from apgi.core import M0, drive
+
         level = HierarchicalLevel(1, 8)
-        _, s = level.update(
-            np.random.default_rng(0).standard_normal(8), np.zeros(8), 1.0
-        )
-        assert s >= 0.0
+        err = np.random.default_rng(0).standard_normal(8)
+        _, s = level.update(err, np.zeros(8), 1.0)
+        z_e = float(np.mean(np.abs(err)))
+        z_i = float(np.mean(np.abs(level.state)))
+        assert s == drive(level.pi_e, z_e, max(0.1, level.pi_i), z_i)
+        assert np.isfinite(s) and M0 > 0
 
     def test_theta_initialised_at_theta_star(self):
         level = HierarchicalLevel(1, 8, theta_star=0.55)
@@ -136,12 +141,13 @@ class TestAPGIHierarchy:
         result = hier.forward(np.zeros(32), C_metabolic=1.0)
         assert len(result["level_S_t"]) == 5
 
-    def test_s_t_total_non_negative(self):
+    def test_s_t_total_is_sum_of_levels(self):
         hier = APGIHierarchy(n_sensory=16)
         result = hier.forward(
             np.random.default_rng(1).standard_normal(16), C_metabolic=0.5
         )
-        assert result["S_t_total"] >= 0.0
+        assert result["S_t_total"] == sum(result["level_S_t"])
+        assert np.isfinite(result["S_t_total"])
 
     def test_s_t_total_equals_sum_of_levels(self):
         hier = APGIHierarchy(n_sensory=32)

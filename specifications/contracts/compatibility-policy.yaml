@@ -14,13 +14,13 @@ contracts:
     breaking_change_rule: "MAJOR bump of the protocol bundle; requires a new protocol lock and OSF amendment"
   - id: CTR-FIXTURES
     artifact: fixtures/fixture.schema.json
-    current: "generator_version 1.0.0; model_variant MV-CORE-DISCRETE-1 model_version 1.0.0"
+    current: "apgi.core: fixtures/ssot-v1.2/golden-vectors.json (apgi-lean, sha256 pinned in fixtures/ssot-v1.2/PROVENANCE.json), model_variant MV-CORE-SSOT-1 model_version 1.2.0; apgi.legacy_v11: generator_version 1.0.0, model_variant MV-CORE-DISCRETE-1 model_version 1.0.0"
     consumers_must_accept: ">=1.0.0,<2.0.0 for the same model_variant and model_version"
     breaking_change_rule: "any change to an expected value for an existing case id is MAJOR; consumers reject other model_versions (apgi.model_variants.require_variant)"
   - id: CTR-PARAMETER-REGISTRY
     artifact: specifications/model/parameter-registry.yaml
-    current: "registry_version 0.1.0 (draft)"
-    consumers_must_accept: ">=0.1.0,<0.2.0 while draft; >=1.0.0,<2.0.0 once approved"
+    current: "registry_version 0.2.0 (draft; SSOT v1.2 defaults)"
+    consumers_must_accept: ">=0.2.0,<0.3.0 while draft; >=1.0.0,<2.0.0 once approved"
     breaking_change_rule: "IDs are never reused or renamed; removing an ID is MAJOR"
   - id: CTR-GATE-TABLE
     artifact: gates/gate-table.yaml

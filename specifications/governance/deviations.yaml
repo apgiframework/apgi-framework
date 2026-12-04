@@ -5,7 +5,7 @@
 # remains OPEN. Non-waivable requirements (§10) cannot be closed by deviation.
 # CI (tests/test_governance.py) rejects entries that are expired or missing
 # mandatory fields.
-register_version: 0.1.0
+register_version: 0.2.0
 entries:
   - id: DEV-0001
     type: defect
@@ -22,6 +22,8 @@ entries:
     opened: 2026-11-05
     expiry: 2027-02-05
     linked_tasks: [APGI-SCI-001, AUD-SPEC-CONFIRM-13]
+    remediation_status: implemented_pending_approval
+    remediation_evidence: "SSOT v1.2 (§9.2 EQ-IGN-1) fixes the strict rule. apgi.core (MV-CORE-SSOT-1) has no P >= 0.5 path: ignition is sampled through the hazard (EQ-HAZARD-1) and the hard limit is ignition_decision_strict. The P >= 0.5 behaviour survives only in apgi.legacy_v11 (deprecated, v1.1 reproduction). Tests: tests/test_ssot_v12_core.py::test_tc05_boundary."
   - id: DEV-0002
     type: deviation
     requirement: REP-001
@@ -43,7 +45,7 @@ entries:
     non_waivable: false
     severity: high
     title: "Hierarchical extension levels are not the canonical L0–L4 timescale hierarchy; L3/L4 numeric bounds are draft"
-    impact: "apgi.extensions.hierarchical uses five processing levels in trial steps. The canonical hierarchy is implemented separately (apgi.hierarchy_levels) with draft L3/L4 bounds."
+    impact: "apgi.extensions.hierarchical uses five processing levels in trial steps. The canonical hierarchy is implemented separately (apgi.hierarchy_levels) with draft L3/L4 bounds. Under SSOT v1.2 the strata are sampling points on a continuous gradient (R9, EQ-GRAD-1); see DEV-0010 for the multiscale equations."
     compensating_controls: "Extension registered as exploratory variant MV-HIERARCHICAL-EXT-1 and documented as not L0–L4; boundary tests on apgi.hierarchy_levels."
     remediation: "Owner confirms L3/L4 numeric bounds and boundary closure convention; decide whether to re-parameterise the extension onto L0–L4."
     owner: Scientific authority
@@ -121,7 +123,7 @@ entries:
     non_waivable: true
     severity: critical
     title: "Registered reduced specification (MV-PROTOCOL-REDUCED-1) is not implemented; protocol bundle 1.1.0 not reconciled to Protocol v1.2"
-    impact: "apgi.core implements a different formulation; it cannot produce confirmatory protocol results. Version equivalence 1.1.0 ↔ v1.2 is unconfirmed (AUD-SPEC-CONFIRM-02)."
+    impact: "apgi.core implements MV-CORE-SSOT-1, which now shares the registered reduced form's excess drive and seconds-based τ_θ but still differs in the threshold forcing (registered c_θ and additive γ_NE,θ·NE versus η_θ(C − V), δ_reset·B and the read-out NE factor; mapping in CL-47) and in the precision-adaptation ODE. It cannot produce confirmatory protocol results. The protocols (release 1.1.0) stay governed by the OSF registration (SSOT §3.1 rank 1) until Amendment 2 (B-14) is filed; notebooks/protocol2_somatic_agent_sim.ipynb therefore keeps the registered v1.1 agent threshold via apgi.legacy_v11."
     compensating_controls: "apgi.model_variants.map_parameters and apgi.registration label any protocol analysis through the core model exploratory."
     remediation: "Approve the protocol-to-implementation map; implement or formally exclude the reduced specification in the A03 profile."
     owner: Scientific authority
@@ -145,3 +147,35 @@ entries:
     opened: 2026-11-05
     expiry: 2027-02-05
     linked_tasks: [APGI-SCI-002, AUD-EXEC-01, AUD-FIG-01]
+    remediation_status: implemented_pending_approval
+    remediation_evidence: "apgi.parameter_recovery now simulates and fits the SSOT v1.2 dynamics with the post-ignition reset (ρ_retain applied at the observed events, EQ-RESET-1), the Π clamp, hazard sampling (EQ-HAZARD-1) and the exact threshold decay (EQ-ALLO-1). δ_reset and ρ_retain are fixed design values, not recovered. AUD-EXEC-01 must be re-run (scripts/run_recovery_evidence.py)."
+  - id: DEV-0010
+    type: defect
+    requirement: SCI-003
+    non_waivable: false
+    severity: medium
+    title: "SSOT v1.2 §12 multiscale model (EQ-MS-1 … EQ-MS-5, EQ-RESET-2, EQ-PREC-ODE-1, EQ-KUR-1/2) is not implemented"
+    impact: "apgi.extensions.hierarchical is a Paper 3 skeleton: its level contributions use the v1.2 excess drive (EQ-DRIVE-1) on non-standardized level errors, its per-level thresholds use an Euler coupled ODE, and an ignition does not reset only G₁ (EQ-RESET-2). No multiscale result from this repository is a v1.2 model prediction."
+    compensating_controls: "Extension registered exploratory (MV-HIERARCHICAL-EXT-1); module docstring and variant file state the gap; the single-level core (CFG-CORE) is the only registered formulation."
+    remediation: "Port the SSOT §12 equations from apgi-lean apgi_ref.py (ms_* functions) as a CFG-FULL extension with its own fixtures, or keep the extension exploratory."
+    owner: Scientific authority
+    approver: Not appointed
+    status: open
+    opened: 2026-12-04
+    expiry: 2027-03-04
+    linked_tasks: [APGI-SCI-003]
+  - id: DEV-0011
+    type: defect
+    requirement: VAL-001
+    non_waivable: false
+    severity: high
+    title: "SSOT v1.2 §17 recovery gate and degeneracy tests (TC-08a–g) are not run in this repository"
+    impact: "apgi.parameter_recovery recovers five parameters from an oracle S read-out plus the event sequence. It does not test the structural degeneracies of SSOT §17.1 (S/θ offset, g_NE·Πⁱ·exp(β_SM·M̂) product, joint scale, c₂ × δ_reset, η_θ weights), the median range-scaled error gate, or the failed-recovery dispositions. Behavioural data carry at most this information (CL-46)."
+    compensating_controls: "apgi-lean runs the full-pipeline recovery study (verification/python/recovery_pipeline.py) and proves TC-08a/c/b/g in Lean (CL-43, CL-44, CL-45); this repository cites those results and labels its own recovery output exploratory."
+    remediation: "Port the apgi-lean recovery design (fixtures/recovery_design.json) or add TC-08 sub-tests here; adopt the §17 gate after Amendment 2."
+    owner: Scientific authority
+    approver: Not appointed
+    status: open
+    opened: 2026-12-04
+    expiry: 2027-03-04
+    linked_tasks: [AUD-EXEC-01]

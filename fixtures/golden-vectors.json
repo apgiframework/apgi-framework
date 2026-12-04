@@ -44,7 +44,7 @@
   "seeded_dynamic": 150
  },
  "total": 1000,
- "single_step_function": "apgi.core.run_trial with a stored-draw generator (u)",
+ "single_step_function": "apgi.legacy_v11.run_trial with a stored-draw generator (u)",
  "vectors": [
   {
    "id": "GV-ORD-0000",

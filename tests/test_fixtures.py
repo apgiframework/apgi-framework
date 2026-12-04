@@ -1,4 +1,8 @@
-"""Golden-fixture conformance for MV-CORE-DISCRETE-1 (TC-SCI-01, TC-SCI-02).
+"""Golden-fixture conformance for the frozen v1.1 core MV-CORE-DISCRETE-1 (apgi.legacy_v11).
+
+These fixtures guard the legacy module that reproduces v1.0/v1.1 published
+results. The SSOT v1.2 core (apgi.core) is tested in tests/test_ssot_v12_core.py.
+(TC-SCI-01, TC-SCI-02.)
 
 Expected values come from fixtures/generate_fixtures.py, which computes them
 independently in 60-digit decimal arithmetic without importing apgi.
@@ -16,7 +20,7 @@ import sys
 
 import pytest
 
-from apgi import core
+from apgi import legacy_v11 as core
 from apgi.extensions.epistemic import landauer_minimum_energy
 from apgi.model_variants import UnregisteredVariantError, require_variant
 

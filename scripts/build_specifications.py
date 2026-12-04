@@ -81,16 +81,17 @@ UNITS: dict[str, list[tuple[str, str]]] = {
                  ("dimensionless (scores)", "provisional")],
 }
 
-# Protocol-level equation mapping (maintainer draft; owner confirmation pending).
+# Protocol-level equation mapping onto the SSOT v1.2 equation IDs
+# (maintainer draft; owner confirmation pending).
 EQUATIONS: dict[str, list[str]] = {
-    "APGI-P00": ["EQ-4", "EQ-1"],
-    "APGI-P01": ["EQ-1", "EQ-2", "EQ-3", "EQ-4", "EQ-5"],
-    "APGI-P02": ["EQ-1", "EQ-2", "EQ-3", "EQ-4"],
-    "APGI-P03": ["EQ-4", "EQ-1"],
-    "APGI-P04": ["EQ-3", "EQ-1", "EQ-2"],
-    "APGI-P05": ["EQ-4", "EQ-1"],
-    "APGI-P06": ["EQ-2", "EQ-3", "EQ-5", "EQ-6"],
-    "APGI-P07": ["EQ-1", "EQ-2", "EQ-4"],
+    "APGI-P00": ["EQ-PREC-SM-1", "EQ-DRIVE-1"],
+    "APGI-P01": ["EQ-DRIVE-1", "EQ-IGN-2", "EQ-HAZARD-1", "EQ-ALLO-1", "EQ-PREC-SM-1", "EQ-LEAK-1"],
+    "APGI-P02": ["EQ-DRIVE-1", "EQ-IGN-2", "EQ-ALLO-1", "EQ-PREC-SM-1"],
+    "APGI-P03": ["EQ-PREC-SM-1", "EQ-DRIVE-1"],
+    "APGI-P04": ["EQ-ALLO-1", "EQ-DRIVE-1", "EQ-IGN-2"],
+    "APGI-P05": ["EQ-PREC-SM-1", "EQ-DRIVE-1"],
+    "APGI-P06": ["EQ-IGN-2", "EQ-ALLO-1", "EQ-LEAK-1", "EQ-RESET-1"],
+    "APGI-P07": ["EQ-DRIVE-1", "EQ-IGN-2", "EQ-PREC-SM-1"],
 }
 
 PARAM_IDS = {"theta_0": "PAR-THETA-0", "eta": "PAR-ETA-PRECISION", "tau_theta": "PAR-TAU-THETA",

@@ -2,8 +2,10 @@ cff-version: 1.2.0
 message: >
   If you use the APGI framework in published work, please cite both the software release and the companion paper (update the paper entry once the manuscript DOI is available).
 title: "Allostatic Precision-Gated Ignition (APGI): Simulation and Analysis Codebase"
+abstract: >
+  Companion code for the APGI paper series. Version 1.2.0 implements the APGI v1.2 minimal core as specified by the APGI Single Source of Truth v1.2 (registry apgi-lean specification 0.7.0), checked against the apgi-lean golden vectors; the v1.0/v1.1 equations are retained in apgi.legacy_v11 for reproducing published results.
 version: 1.2.0
-date-released: "2026-11-05"
+date-released: "2026-12-04"
 license: MIT
 repository-code: "https://github.com/apgiframework/apgi-framework"
 url: "https://osf.io/t5hcq"
@@ -14,6 +16,12 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.23551315"
     description: "Zenodo archive of the APGI manuscripts, protocols and companion documents (v1.1)"
+  - type: doi
+    value: "10.5281/zenodo.21632263"
+    description: "Zenodo concept DOI of the APGI series (all versions)"
+  - type: doi
+    value: "10.17605/OSF.IO/YK29G"
+    description: "OSF registration osf.io/yk29g (base registration and Amendment 1)"
   - type: url
     value: "https://osf.io/t5hcq"
     description: "OSF project — pre-registered protocols for the APGI paper series"

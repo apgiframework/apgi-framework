@@ -1,11 +1,16 @@
-"""Regression tests for APGI core equations — paper §4.1, Table 2."""
+"""Regression tests for the frozen v1.1 equations in apgi.legacy_v11.
+
+These guard reproducibility of v1.0/v1.1 published results only. The SSOT v1.2
+core is tested in tests/test_ssot_v12_core.py.
+"""
+
 
 import math
 
 import numpy as np
 import pytest
 
-from apgi.core import (
+from apgi.legacy_v11 import (
     DELTA_INFO_DEFAULT,
     KAPPA_META_DEFAULT,
     LAMBDA_THETA_DEFAULT,
@@ -52,13 +57,13 @@ class TestComputePiIEff:
     def test_negative_g_NE_raises(self):
         """Test apply_ne_threshold_gain with negative g_NE."""
         with pytest.raises(ValueError, match="g_NE must be non-negative"):
-            from apgi.core import apply_ne_threshold_gain
+            from apgi.legacy_v11 import apply_ne_threshold_gain
             apply_ne_threshold_gain(0.6, g_NE=-0.1, gamma_NE=0.3)
 
     def test_negative_gamma_NE_raises(self):
         """Test apply_ne_threshold_gain with negative gamma_NE."""
         with pytest.raises(ValueError, match="gamma_NE must be non-negative"):
-            from apgi.core import apply_ne_threshold_gain
+            from apgi.legacy_v11 import apply_ne_threshold_gain
             apply_ne_threshold_gain(0.6, g_NE=0.1, gamma_NE=-0.3)
 
     def test_hand_computed_value(self):

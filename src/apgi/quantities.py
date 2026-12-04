@@ -2,7 +2,7 @@
 
 Registry tasks S1-REG-02 / S1-FIX-05 (APGI-VAL-SPEC-1.2, SCI-004).
 
-The core equation Sₜ = Πᵉ·|zᵉ| + Πⁱ_eff·|zⁱ| is a sum of *precision × error*
+The core drive S_inst = Πᵉ_rel·(|zᵉ| − m₀) + Πⁱ_rel·(|zⁱ| − m₀) (EQ-DRIVE-1) is a sum of *precision × error*
 products. Two category errors recur across consumers and must be impossible
 to express silently:
 

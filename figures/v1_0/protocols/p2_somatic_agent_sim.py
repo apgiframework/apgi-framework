@@ -48,7 +48,7 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]))
 
-from apgi.core import (  # noqa: E402
+from apgi.legacy_v11 import (  # noqa: E402  (v1.0 published figure: frozen v1.1 forms)
     compute_pi_i_eff,
     compute_S_t,
     ignition_criterion,

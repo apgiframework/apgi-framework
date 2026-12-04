@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from apgi.core import compute_S_t
+from apgi.core import M0, drive
 from apgi.quantities import PEM, Precision, PredictionError, QuantityKindError, weighted_error
 
 
@@ -32,8 +32,8 @@ def test_precision_times_error_is_weighted_error():
 
 
 def test_kinded_values_flow_through_core_unchanged():
-    assert compute_S_t(Precision(1.2), PredictionError(-0.8), Precision(0.9), PredictionError(-0.5)) == \
-        pytest.approx(1.41)
+    got = drive(Precision(1.2), PredictionError(-0.8), Precision(0.9), PredictionError(-0.5))
+    assert got == pytest.approx(1.2 * (0.8 - M0) + 0.9 * (0.5 - M0))
 
 
 def test_domain_checks():

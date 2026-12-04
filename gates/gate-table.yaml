@@ -5,8 +5,8 @@
 # (generated; only cleared model-free indices, identified composites and
 # cleared parameters are exposed).
 gate_table_version: 0.1.0
-model_variant: MV-CORE-DISCRETE-1
-model_version: 1.0.0
+model_variant: MV-CORE-SSOT-1
+model_version: 1.2.0
 status: draft_unapproved
 gates:
   - field: S_t

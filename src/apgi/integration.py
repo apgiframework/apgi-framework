@@ -1,249 +1,250 @@
-"""APGICoreIntegration — stateful session-level integration of APGI computations."""
+"""APGICoreIntegration — stateful session-level integration of the SSOT v1.2 core.
+
+Each call to :meth:`APGICoreIntegration.step` is one integration timestep of
+length ``dt`` seconds (default 10 ms), not one behavioural trial. Two entry
+points share one state:
+
+* :meth:`step` takes externally estimated precisions and standardized errors
+  (Πᵉ, zᵉ, Πⁱ_baseline, zⁱ) and runs pipeline steps 5–13 of SSOT §10.
+* :meth:`step_raw` takes raw observations (xᵉ, xⁱ) and runs all 15 steps
+  through :func:`apgi.core.core_step`.
+
+Ignition is sampled through the dt-invariant hazard (EQ-HAZARD-1), decided on
+the existing S before accumulation, and θ_eff is a read-out that never
+writes back to θ (EQ-THEFF-1).
+"""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import math
+from dataclasses import dataclass, field
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import ArrayLike
 
 from apgi.core import (
     BETA_SM_DEFAULT,
-    DELTA_INFO_DEFAULT,
-    DELTA_RESET_DEFAULT,
-    ETA_NE_DEFAULT,
-    GAMMA_SIG_DEFAULT,
-    KAPPA_META_DEFAULT,
-    LAMBDA_THETA_DEFAULT,
-    RHO_RETAIN_DEFAULT,
-    TAU_S_DEFAULT,
-    THETA_0_DEFAULT,
-    accumulate_S_t,
+    CORE_DEFAULTS,
+    M0,
+    _finite,
+    clamp_report,
+    compute_pi_e_eff,
     compute_pi_i_eff,
-    compute_S_t,
-    ignition_criterion,
-    post_ignition_reset,
-    step_theta,
-    theta_equilibrium,
+    core_state,
+    core_step,
+    ignition_probability,
+    ne_clamp,
+    operating_point,
+    step_rule,
 )
 
 
-@dataclass
+@dataclass(frozen=True)
 class TrialRecord:
-    """Immutable record of a single integrated trial."""
+    """Immutable record of one integration timestep.
+
+    ``S_t`` and ``theta_t`` are the values the ignition decision used (the
+    existing state); ``theta_eff`` is the read-out comparison threshold.
+    """
 
     t: int
+    time_s: float
+    pi_e_eff: float
     pi_i_eff: float
+    S_inst: float
     S_t: float
     theta_t: float
+    theta_eff: float
+    B_prop: float
     ignition: bool
     C_t: float
-    I_t: float
+    V_t: float
+    extra: dict = field(default_factory=dict, compare=False, repr=False)
+
+
+StepRecord = TrialRecord
 
 
 class APGICoreIntegration:
-    """Stateful integrator that runs APGI trials and tracks session history.
-
-    Implements the full §4.1 equations across a trial sequence, maintaining
-    a running S_t leaky accumulator and evolving θₜ via the ODE stepper.
+    """Stateful integrator of the canonical v1.2 pipeline with session history.
 
     Parameters
     ----------
+    params : dict, optional
+        CFG-CORE parameters (see :data:`apgi.core.CORE_DEFAULTS`); keyword
+        arguments override individual entries. ``theta0``, ``gamma_sig`` and
+        ``r_max`` default to placeholders; pass ``**apgi.core.OP_V12`` for the
+        declared v1.2 design operating point.
     beta_sm : float
-        Somatic-marker gain β_SM (§4.2).
+        Somatic-marker gain β_SM (EQ-PREC-SM-1), used by :meth:`step`.
     M_hat : float
-        Fixed somatic marker estimate for the session (use 0 for neutral).
-    theta_0 : float
-        Homeostatic threshold baseline θ₀.
-    lambda_theta : float
-        Mean-reversion rate λ_θ.
-    kappa_meta : float
-        Metabolic cost coefficient κ_meta.
-    delta_info : float
-        Information value coefficient Δ_info.
-    eta_NE : float
-        Norepinephrine modulation coefficient η_NE.
-    gamma_sig : float
-        Sigmoid steepness γ_sig.
-    tau_S : float
-        Surprise accumulation timescale τ_S (trial steps).
-    theta_init : float or None
-        Initial threshold.  If None, initialized at equilibrium.
+        Session somatic-marker estimate M̂(c,a); 0 switches the marker off.
+    seed : int, optional
+        Seed for the hazard sampler when no ``rng`` is passed per step.
     """
 
-    def __init__(
-        self,
-        beta_sm: float = BETA_SM_DEFAULT,
-        M_hat: float = 0.0,
-        theta_0: float = THETA_0_DEFAULT,
-        lambda_theta: float = LAMBDA_THETA_DEFAULT,
-        kappa_meta: float = KAPPA_META_DEFAULT,
-        delta_info: float = DELTA_INFO_DEFAULT,
-        eta_NE: float = ETA_NE_DEFAULT,
-        gamma_sig: float = GAMMA_SIG_DEFAULT,
-        tau_S: float = TAU_S_DEFAULT,
-        delta_reset: float = DELTA_RESET_DEFAULT,
-        rho_retain: float = RHO_RETAIN_DEFAULT,
-        theta_init: float | None = None,
-    ) -> None:
-        self.beta_sm = beta_sm
-        self.M_hat = M_hat
-        self.theta_0 = theta_0
-        self.lambda_theta = lambda_theta
-        self.kappa_meta = kappa_meta
-        self.delta_info = delta_info
-        self.eta_NE = eta_NE
-        self.gamma_sig = gamma_sig
-        self.tau_S = tau_S
-        self.delta_reset = delta_reset
-        self.rho_retain = rho_retain
-        self._S_acc: float = 0.0
-        self._theta: float | None = theta_init
+    def __init__(self, params: dict | None = None, beta_sm: float = BETA_SM_DEFAULT,
+                 M_hat: float = 0.0, seed: int | None = None, **overrides: float) -> None:
+        merged = {**(params or {}), **overrides}
+        unknown = set(merged) - set(CORE_DEFAULTS)
+        if unknown:
+            raise KeyError(f"unknown CFG-CORE parameters: {sorted(unknown)}")
+        self.params: dict = {**CORE_DEFAULTS, **merged}
+        for name in ("dt", "tau_S", "tau_theta", "tau_ref", "gamma_sig", "r_max", "pi_bar_e", "pi_bar_i"):
+            if not self.params[name] > 0:
+                raise ValueError(f"{name} must be positive")
+        if not step_rule(self.params["dt"], self.params["tau_S"], self.params["tau_theta"]):
+            raise ValueError("EQ-STEP-1 violated: dt must be <= min(tau_S, tau_theta)/10")
+        self.beta_sm = _finite("beta_sm", beta_sm)
+        self.M_hat = _finite("M_hat", M_hat)
+        self._rng = np.random.default_rng(seed)
+        self._state: dict = core_state(self.params)
         self._records: list[TrialRecord] = []
+        self._logs: list[dict] = []
 
     # ------------------------------------------------------------------
-    # Trial execution
+    # Steps
     # ------------------------------------------------------------------
+    def _draw(self, rng: np.random.Generator | None, u: float | None) -> float:
+        if u is not None:
+            return _finite("u", u)
+        return float((rng or self._rng).random())
 
-    def step(
-        self,
-        pi_e: float,
-        z_e: float,
-        pi_i_baseline: float,
-        z_i: float,
-        C_t: float,
-        I_t: float,
-        M_hat: float | None = None,
-        NE_t: float = 0.0,
-        rng: np.random.Generator | None = None,
-    ) -> TrialRecord:
-        """Integrate one trial and update internal state.
+    def step(self, pi_e: float, z_e: float, pi_i_baseline: float, z_i: float,
+             M_hat: float | None = None, C_t: float | None = None, V_t: float | None = None,
+             rng: np.random.Generator | None = None, u: float | None = None) -> TrialRecord:
+        """One timestep from externally estimated Πᵉ, zᵉ, Πⁱ_baseline, zⁱ (SSOT §10 steps 5–13).
 
-        Args:
-            pi_e: Exteroceptive precision Πᵉ.
-            z_e: Exteroceptive prediction error.
-            pi_i_baseline: Baseline interoceptive precision Πⁱ_baseline.
-            z_i: Interoceptive prediction error.
-            C_t: Metabolic cost at this trial.
-            I_t: Information value at this trial.
-            M_hat: Per-trial somatic marker (overrides session default if given).
-            NE_t: Norepinephrine drive.
-            rng: RNG for stochastic ignition; None → deterministic (P≥0.5).
-
-        Returns:
-            TrialRecord for this trial.
+        ``C_t``/``V_t`` default to EQ-COST-1/EQ-VAL-1 with the configured
+        weights; pass them only when a protocol declares exogenous cost or
+        value series. ``u`` fixes the uniform hazard draw (testing).
+        A rejected input leaves the session state unchanged (PRO-002, INT-003).
         """
-        # Stage the whole trial in locals and commit only after every
-        # computation succeeds, so a rejected input leaves no partial state
-        # (APGI-VAL-SPEC-1.2 PRO-002 / INT-003).
-        m = M_hat if M_hat is not None else self.M_hat
-        pi_i_eff = compute_pi_i_eff(pi_i_baseline, self.beta_sm, m)
-        S_input = compute_S_t(pi_e, z_e, pi_i_eff, z_i)
-        S_acc = accumulate_S_t(self._S_acc, S_input, tau_S=self.tau_S)
+        p, s = self.params, self._state
+        pi_e, z_e = _finite("pi_e", pi_e), _finite("z_e", z_e)
+        pi_i_baseline, z_i = _finite("pi_i_baseline", pi_i_baseline), _finite("z_i", z_i)
+        m = self.M_hat if M_hat is None else _finite("M_hat", M_hat)
+        draw = self._draw(rng, u)
 
-        theta_t = self._theta
-        if theta_t is None:
-            theta_t = theta_equilibrium(
-                C_t,
-                I_t,
-                theta_0=self.theta_0,
-                lambda_theta=self.lambda_theta,
-                kappa_meta=self.kappa_meta,
-                delta_info=self.delta_info,
-            )
+        g_ne = ne_clamp(p["gamma_ne"], p["g_ne"]) if p["gamma_ne"] else p["g_ne"]
+        pi_e_eff = compute_pi_e_eff(pi_e, p["g_ach"], p["pi_min"], p["pi_max"])
+        pi_i_eff = compute_pi_i_eff(pi_i_baseline, self.beta_sm, m, g_ne, p["pi_min"], p["pi_max"])
+        z_i_eff = z_i + p["beta_da"]
+        s_inst = (pi_e_eff / p["pi_bar_e"]) * (abs(z_e) - M0) + (pi_i_eff / p["pi_bar_i"]) * (abs(z_i_eff) - M0)
+        th_eff = s["theta"] * (1.0 + p["gamma_ne"] * g_ne) + s["r"] + p["beta_5ht"] - p["u_urg"]
+        b_prop = ignition_probability(s["S"], th_eff, p["gamma_sig"])
+        B = int(draw < -math.expm1(-(p["r_max"] * b_prop * p["dt"])))
+        C = p["c1"] * s["S"] + p["c2"] * s["B_prev"] if C_t is None else _finite("C_t", C_t)
+        V = p["v1"] * abs(z_e) + p["v2"] * abs(z_i_eff) if V_t is None else _finite("V_t", V_t)
+        theta_prime = s["theta"] + p["eta_theta"] * (C - V) + p["delta_reset"] * B
+        theta_next = max(p["theta_floor"], p["theta0"] + (theta_prime - p["theta0"]) * math.exp(-(p["dt"] / p["tau_theta"])))
+        r_next = s["r"] * math.exp(-(p["dt"] / p["tau_ref"])) + p["delta_ref"] * B
+        S_next = p["rho_retain"] * s["S"] if B else s["S"]
+        lam = -math.expm1(-(p["dt"] / p["tau_S"]))
+        S_next = (1.0 - lam) * S_next + lam * s_inst
+        if not all(math.isfinite(v) for v in (S_next, theta_next, r_next)):
+            raise OverflowError("step would leave a non-finite state")
 
-        fired = ignition_criterion(S_acc, theta_t, self.gamma_sig, rng=rng)
-        theta_next = step_theta(
-            theta_t,
-            C_t,
-            I_t,
-            NE_t=NE_t,
-            fired=fired,
-            theta_0=self.theta_0,
-            lambda_theta=self.lambda_theta,
-            kappa_meta=self.kappa_meta,
-            delta_info=self.delta_info,
-            eta_NE=self.eta_NE,
-            delta_reset=self.delta_reset,
-        )
-        S_next = post_ignition_reset(S_acc, fired, rho_retain=self.rho_retain)
-        record = TrialRecord(
-            t=len(self._records),
-            pi_i_eff=pi_i_eff,
-            S_t=S_acc,
-            theta_t=theta_t,
-            ignition=fired,
-            C_t=C_t,
-            I_t=I_t,
-        )
-        # Commit.
+        log = dict(clamp_pi=pi_e_eff in (p["pi_min"], p["pi_max"]) or pi_i_eff in (p["pi_min"], p["pi_max"]),
+                   clamp_ne=g_ne != p["g_ne"], theta_floor_bound=theta_next == p["theta_floor"])
+        record = self._record(pi_e_eff, pi_i_eff, s_inst, s["S"], s["theta"], th_eff, b_prop, B, C, V)
+        # Commit only after every computation succeeded.
+        self._state = {**s, "S": S_next, "theta": theta_next, "r": r_next, "B_prev": B}
         self._records.append(record)
-        self._theta = theta_next
-        self._S_acc = S_next
+        self._logs.append(log)
         return record
 
-    def run_sequence(
-        self,
-        pi_e: NDArray,
-        z_e: NDArray,
-        pi_i: NDArray,
-        z_i: NDArray,
-        C_t: NDArray,
-        I_t: NDArray,
-        M_hat: NDArray | None = None,
-        rng: np.random.Generator | None = None,
-    ) -> list[TrialRecord]:
-        """Run a sequence of trials from equal-length arrays.
+    def step_raw(self, x_e: float, x_i: float, rng: np.random.Generator | None = None,
+                 u: float | None = None) -> TrialRecord:
+        """One timestep of the full 15-step pipeline from raw observations (:func:`apgi.core.core_step`)."""
+        draw = self._draw(rng, u)
+        new_state, log = core_step(self._state, x_e, x_i, self.params, draw)
+        record = self._record(log["pi_e_eff"], log["pi_i_eff"], log["S_inst"], log["S_decided"],
+                              log["theta_decided"], log["theta_eff"], log["B_prop"], log["B"],
+                              log["C"], log["V"], extra={k: log[k] for k in ("z_e", "z_i", "eps_e", "eps_i")})
+        self._state = new_state
+        self._records.append(record)
+        self._logs.append(log)
+        return record
 
-        Returns the list of TrialRecord objects appended in this call.
-        """
-        arrays = [pi_e, z_e, pi_i, z_i, C_t, I_t]
-        length = len(arrays[0])
-        if any(len(a) != length for a in arrays):
+    def _record(self, pi_e_eff, pi_i_eff, s_inst, S, theta, th_eff, b_prop, B, C, V, extra=None) -> TrialRecord:
+        t = len(self._records)
+        return TrialRecord(t=t, time_s=t * self.params["dt"], pi_e_eff=float(pi_e_eff),
+                           pi_i_eff=float(pi_i_eff), S_inst=float(s_inst), S_t=float(S),
+                           theta_t=float(theta), theta_eff=float(th_eff), B_prop=float(b_prop),
+                           ignition=bool(B), C_t=float(C), V_t=float(V), extra=extra or {})
+
+    # ------------------------------------------------------------------
+    # Sequences
+    # ------------------------------------------------------------------
+    def run_sequence(self, pi_e: ArrayLike, z_e: ArrayLike, pi_i: ArrayLike, z_i: ArrayLike,
+                     M_hat: ArrayLike | None = None, rng: np.random.Generator | None = None) -> list[TrialRecord]:
+        """Run :meth:`step` over equal-length arrays; returns the records appended in this call."""
+        arrays = [np.asarray(a, dtype=float) for a in (pi_e, z_e, pi_i, z_i)]
+        if M_hat is not None:
+            arrays.append(np.asarray(M_hat, dtype=float))
+        if len({len(a) for a in arrays}) != 1:
             raise ValueError("All input arrays must have the same length")
+        m = arrays[4] if M_hat is not None else None
+        return [self.step(float(arrays[0][i]), float(arrays[1][i]), float(arrays[2][i]), float(arrays[3][i]),
+                          M_hat=None if m is None else float(m[i]), rng=rng)
+                for i in range(len(arrays[0]))]
 
-        return [
-            self.step(
-                float(pi_e[i]),
-                float(z_e[i]),
-                float(pi_i[i]),
-                float(z_i[i]),
-                float(C_t[i]),
-                float(I_t[i]),
-                M_hat=float(M_hat[i]) if M_hat is not None else None,
-                rng=rng,
-            )
-            for i in range(length)
-        ]
+    def run_raw(self, x_e: ArrayLike, x_i: ArrayLike, rng: np.random.Generator | None = None) -> list[TrialRecord]:
+        """Run :meth:`step_raw` over equal-length observation arrays."""
+        xe, xi = np.asarray(x_e, dtype=float), np.asarray(x_i, dtype=float)
+        if len(xe) != len(xi):
+            raise ValueError("All input arrays must have the same length")
+        return [self.step_raw(float(a), float(b), rng=rng) for a, b in zip(xe, xi)]
 
     # ------------------------------------------------------------------
     # Session summaries
     # ------------------------------------------------------------------
-
     def ignition_rate(self) -> float:
-        """Proportion of trials in which ignition fired."""
+        """Fraction of timesteps on which B(t) = 1."""
         if not self._records:
             return float("nan")
         return sum(r.ignition for r in self._records) / len(self._records)
 
+    def event_rate(self) -> float:
+        """Ignition events per second (s⁻¹)."""
+        if not self._records:
+            return float("nan")
+        return sum(r.ignition for r in self._records) / (len(self._records) * self.params["dt"])
+
     def mean_S_t(self) -> float:
-        """Mean global integration signal across all recorded trials."""
+        """Mean accumulated excess surprise S (signed; stimulus-free mean 0)."""
         if not self._records:
             return float("nan")
         return float(np.mean([r.S_t for r in self._records]))
 
     def mean_theta(self) -> float:
-        """Mean ignition threshold across all recorded trials."""
+        """Mean threshold state θ across recorded steps."""
         if not self._records:
             return float("nan")
         return float(np.mean([r.theta_t for r in self._records]))
 
+    def clamp_report(self) -> dict:
+        """TC-10 clamp fractions over the session."""
+        return clamp_report(self._logs)
+
+    def operating_point(self) -> dict:
+        """TC-14 report: γ_sig·θ₀, the soft floor and the stimulus-free hazard (s⁻¹)."""
+        p = self.params
+        return operating_point(p["gamma_sig"], p["theta0"], p["r_max"])
+
+    @property
+    def state(self) -> dict:
+        """Copy of the current pipeline state."""
+        return {**self._state, "ref_e": list(self._state["ref_e"]), "ref_i": list(self._state["ref_i"])}
+
     @property
     def records(self) -> list[TrialRecord]:
-        """Read-only view of accumulated trial records."""
+        """Read-only view of the accumulated records."""
         return list(self._records)
 
     def reset(self) -> None:
-        """Clear session history and reset θₜ to its initial value."""
+        """Clear session history and return the state to its initial value (θ = θ₀, S = 0)."""
         self._records.clear()
-        self._theta = None
+        self._logs.clear()
+        self._state = core_state(self.params)

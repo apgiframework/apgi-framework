@@ -5,12 +5,12 @@ These functions require only numpy and the core apgi package — no external dat
 Examples
 --------
 >>> import apgi
+>>> from apgi.core import OP_V12
 >>> session = apgi.datasets.make_sample_session()
->>> integ = apgi.APGICoreIntegration()
->>> _ = integ.run_sequence(session["pi_e"], session["z_e"], session["pi_i"],
-...     session["z_i"], C_t=session["C_metabolic"], I_t=session["V_information"])
->>> print(f"ignition rate: {integ.ignition_rate():.3f}")
-ignition rate: 0.080
+>>> integ = apgi.APGICoreIntegration(**OP_V12, seed=0)
+>>> records = integ.run_sequence(session["pi_e"], session["z_e"], session["pi_i"], session["z_i"])
+>>> len(records)
+50
 """
 
 from __future__ import annotations
@@ -22,15 +22,20 @@ import numpy as np
 
 _SOURCES = {
     "make_sample_session": {
-        "model_variant": "MV-CORE-DISCRETE-1",
-        "description": "Independent uniform draws of APGI trial inputs (no model run).",
+        "model_variant": "none (inputs only)",
+        "description": (
+            "Independent uniform draws of APGI inputs (no model run). The z ranges are "
+            "the v1.1 sample ranges, mostly below m0 = sqrt(2/pi), so under the v1.2 "
+            "excess drive (EQ-DRIVE-1) they give a negative drive."
+        ),
         "analysis_label": "exploratory",
     },
     "make_sample_doc_groups": {
         "model_variant": "MV-SAMPLE-DOC-1",
         "description": (
-            "Illustrative legacy three-group DoC generator. Not the registered "
-            "four-group Protocol 7 (APGI-P07) design; no refractory reset."
+            "Illustrative three-group DoC generator on the SSOT v1.2 pipeline "
+            "(excess drive, hazard sampling, exact threshold decay). Not the registered "
+            "four-group Protocol 7 (APGI-P07) design."
         ),
         "analysis_label": "exploratory",
     },
@@ -102,35 +107,29 @@ def make_sample_doc_groups(
 ) -> dict[str, np.ndarray]:
     """Return a small illustrative DoC dataset (VS/UWS, MCS, Controls).
 
-    Model variant MV-SAMPLE-DOC-1 (exploratory, AUD-DATA-02). This legacy
-    generator is NOT the registered Protocol 7 (APGI-P07) design: Protocol 7
-    registers four groups (VS/UWS, MCS, EMCS, healthy controls) whereas this
-    example has three; the group precision values are illustrative rather
-    than registered quantities; and the simulation uses the deterministic
-    P >= 0.5 criterion without the core refractory reset (δ_reset, ρ_retain).
-    Results carry no confirmatory weight; use :func:`dataset_provenance` to
-    attach the exploratory label and checksum.
+    Model variant MV-SAMPLE-DOC-1 (exploratory, AUD-DATA-02), run on the SSOT
+    v1.2 core: each "trial" is one 10 ms step of
+    :class:`apgi.integration.APGICoreIntegration` at the declared operating
+    point OP-V12, with stimulus-evoked standardized errors
+    z ~ N(1.5, 1) (exteroceptive) and N(1.0, 1) (interoceptive), so the mean
+    excess |z| − m₀ is positive. This generator is NOT the registered
+    Protocol 7 (APGI-P07) design: Protocol 7 registers four groups (VS/UWS,
+    MCS, EMCS, healthy controls) whereas this example has three, and the group
+    precisions are illustrative, not registered quantities. Results carry no
+    confirmatory weight; use :func:`dataset_provenance` to attach the
+    exploratory label and checksum.
 
     Args:
         n_per_group: Subjects per diagnostic group.
-        n_trials: Trials per subject.
+        n_trials: Steps per subject.
         seed: RNG seed.
 
     Returns:
         dict with keys: group_labels (str), group_codes (int),
-        subject_id (int), S_t (float), ignition (bool).
+        subject_id (int), S_t (float, signed), ignition (bool).
     """
-    from apgi.core import (
-        BETA_SM_DEFAULT,
-        GAMMA_SIG_DEFAULT,
-        TAU_S_DEFAULT,
-        accumulate_S_t,
-        compute_pi_i_eff,
-        compute_S_t,
-        ignition_criterion,
-        step_theta,
-        theta_equilibrium,
-    )
+    from apgi.core import BETA_SM_DEFAULT, OP_V12
+    from apgi.integration import APGICoreIntegration
 
     rng = np.random.default_rng(seed)
 
@@ -145,28 +144,20 @@ def make_sample_doc_groups(
     sid = 0
     for group, cfg in group_cfg.items():
         for _ in range(n_per_group):
-            pi_i_s = max(0.05, rng.normal(cfg["pi_i"], cfg["pi_i"] * 0.15))
-            pi_e_s = max(0.05, rng.normal(cfg["pi_e"], cfg["pi_e"] * 0.10))
-            C = rng.uniform(0.5, 2.0, n_trials)
-            I_t = rng.uniform(0.1, 1.0, n_trials)
-            z_e = rng.uniform(0.2, 1.0, n_trials)
-            z_i = rng.uniform(0.1, 0.8, n_trials)
+            pi_i_s = max(0.1, rng.normal(cfg["pi_i"], cfg["pi_i"] * 0.15))
+            pi_e_s = max(0.1, rng.normal(cfg["pi_e"], cfg["pi_e"] * 0.10))
+            z_e = rng.normal(1.5, 1.0, n_trials)
+            z_i = rng.normal(1.0, 1.0, n_trials)
             M_hat = rng.uniform(0.0, 0.5, n_trials)
-            theta_t = theta_equilibrium(float(C.mean()), float(I_t.mean()))
-            S_acc = 0.0
+            integ = APGICoreIntegration(**OP_V12, beta_sm=BETA_SM_DEFAULT)
             for t in range(n_trials):
-                pi_i_eff = compute_pi_i_eff(
-                    pi_i_s, beta_sm=BETA_SM_DEFAULT, M_hat=float(M_hat[t])
-                )
-                s_inp = compute_S_t(pi_e_s, float(z_e[t]), pi_i_eff, float(z_i[t]))
-                S_acc = accumulate_S_t(S_acc, s_inp, tau_S=TAU_S_DEFAULT)
-                ign = ignition_criterion(S_acc, theta_t, GAMMA_SIG_DEFAULT)
-                theta_t = step_theta(theta_t, float(C[t]), float(I_t[t]))
+                rec = integ.step(pi_e_s, float(z_e[t]), pi_i_s, float(z_i[t]),
+                                 M_hat=float(M_hat[t]), rng=rng)
                 groups.append(group)
                 codes.append(cfg["code"])
                 subj_ids.append(sid)
-                S_t_all.append(S_acc)
-                ign_all.append(ign)
+                S_t_all.append(rec.S_t)
+                ign_all.append(rec.ignition)
             sid += 1
 
     return {

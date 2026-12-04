@@ -1,4 +1,8 @@
-"""Independent golden-fixture generator for the APGI core model (MV-CORE-DISCRETE-1).
+"""Independent golden-fixture generator for the v1.1 legacy core (MV-CORE-DISCRETE-1, apgi.legacy_v11).
+
+These fixtures freeze the v1.0/v1.1 published forms. The SSOT v1.2 core
+(apgi.core, MV-CORE-SSOT-1) is checked against fixtures/ssot-v1.2/.
+
 
 Expected values are computed with Python's ``decimal`` module at 60
 significant digits directly from the equations in
@@ -319,7 +323,7 @@ def ignition_boundary() -> dict:
             "band_policy": "Outside the 4-ulp band the strict classification must match exactly; "
                            "inside it the result is recorded and either classification passes "
                            "(§6.1). Bit-identical S_t == theta_t never ignites under the strict rule.",
-            "known_conflict": "apgi.core.ignition_criterion(rng=None) uses P >= 0.5 and ignites at "
+            "known_conflict": "apgi.legacy_v11.ignition_criterion(rng=None) uses P >= 0.5 and ignites at "
                               "equality — tracked as DEV-0001.",
             "cases": cases}
 
@@ -467,7 +471,7 @@ def golden_vectors(draws: list[float]) -> dict:
         counts[v["category"]] = counts.get(v["category"], 0) + 1
     counts["seeded_dynamic"] = len(trajectories)
     return {"fixture": "golden-vectors", "counts": counts, "total": len(vectors) + len(trajectories),
-            "single_step_function": "apgi.core.run_trial with a stored-draw generator (u)",
+            "single_step_function": "apgi.legacy_v11.run_trial with a stored-draw generator (u)",
             "vectors": vectors, "trajectories": trajectories}
 
 

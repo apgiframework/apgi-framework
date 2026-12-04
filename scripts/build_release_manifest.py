@@ -62,7 +62,8 @@ def build(dist: pathlib.Path | None) -> dict:
         "artifacts": artifacts,
         "dependencies": {"declared": project["dependencies"],
                          "lockfile_sha256": sha(ROOT / "environment.lock.yml")},
-        "model_variant": {"id": "MV-CORE-DISCRETE-1", "model_version": "1.0.0"},
+        "model_variant": {"id": "MV-CORE-SSOT-1", "model_version": "1.2.0", "authority": "APGI SSOT v1.2",
+                          "golden_vectors_sha256": sha(ROOT / "fixtures/ssot-v1.2/golden-vectors.json")},
         "compatibility_matrix": "releases/compatibility-matrix.yaml",
         "certification": {"status": "Not certified", "independence_level": "Self-attested", "approvers": []},
     }
