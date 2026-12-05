@@ -27,6 +27,7 @@ from apgi.core import (
     CORE_DEFAULTS,
     M0,
     _finite,
+    _resolve_params,
     clamp_report,
     compute_pi_e_eff,
     compute_pi_i_eff,
@@ -89,10 +90,7 @@ class APGICoreIntegration:
         unknown = set(merged) - set(CORE_DEFAULTS)
         if unknown:
             raise KeyError(f"unknown CFG-CORE parameters: {sorted(unknown)}")
-        self.params: dict = {**CORE_DEFAULTS, **merged}
-        for name in ("dt", "tau_S", "tau_theta", "tau_ref", "gamma_sig", "r_max", "pi_bar_e", "pi_bar_i"):
-            if not self.params[name] > 0:
-                raise ValueError(f"{name} must be positive")
+        self.params: dict = _resolve_params(merged)  # finite, positive where required (TC-13)
         if not step_rule(self.params["dt"], self.params["tau_S"], self.params["tau_theta"]):
             raise ValueError("EQ-STEP-1 violated: dt must be <= min(tau_S, tau_theta)/10")
         self.beta_sm = _finite("beta_sm", beta_sm)

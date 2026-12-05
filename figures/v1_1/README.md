@@ -19,7 +19,7 @@ The generator also works when invoked by absolute path from another directory. D
 
 - Source documents were treated as reference content only.
 - `archive/` preserves the supplied October 4 code unchanged for audit. It is **not** the new reproduction entry point. Its raster patch scripts need unavailable `src/img-*.png` originals; its font paths assume Linux, its exports assume a particular working directory, and `build.js` produces a document rather than figures.
-- The Mathematical Specification governs equations; the Notation Appendix governs symbols. Paper captions and tables govern the conceptual illustrations. Repository protocol JSON version 1.1.0 governs empirical designs and overrides older companion diagrams.
+- The Mathematical Specification governs equations; the Notation Appendix governs symbols. Paper captions and tables govern the conceptual illustrations. Repository protocol JSON (release 1.2.0, OSF Amendment 2) governs empirical designs and overrides older companion diagrams.
 - `PROVENANCE.json` records hashes and original locations of the supplied code and manuscript inputs. `manuscript_data.json` preserves the extracted manuscript captions and exact Paper 4 Table S4 contents. These original captions are source evidence, not automatically the captions of the redesigned figures.
 - `MANIFEST.json` records figure mappings, evidence labels, output checksums, protocol input checksums, and baseline figure hashes. `CAPTIONS.md` contains the revised captions. `VALIDATION.json` records the structural checks.
 - This local review does not verify an OSF filing, empirical validation, protocol readiness or unresolved prospective analysis locks.
@@ -48,6 +48,24 @@ The generator also works when invoked by absolute path from another directory. D
 | P4F2 | Supplied fractional scores disagree with current Table 8. | Manuscript coarse scores; IIT C6=N/A; APGI C3 and C4 tier ranges, not CIs; self-audit and foundational-gate caveats. |
 | P4F3 | Bundle targets and null-based falsifiers are stale. | Rebuild from all 12 exact Table S4 records; preserve equivalence rules, calibration needs and validation status. |
 | PRF1–PRF8 | Illustrative outcomes could appear to be observed findings; empirical designs have changed. | Plot protocol thresholds, trial counts, design factors, timelines and cohorts; no invented participant outcomes or inferential statistics. |
+
+## Protocol specification 1.2.0 update (2026-12-04)
+
+The series was rebuilt from the current sources against protocol release 1.2.0. PRF1 shows the
+noradrenergic Pred 0.B decision arm (atomoxetine, pupil gate; physostigmine reported). PRF2 and P1F5
+mark Pred 1.E as Severity B with Pred 1.G as the Severity-A test. PRF5 and P1F5 show Pred 4.A as the
+criterion shift Δc with the glucose / β-hydroxybutyrate gate and sequential plan. Every protocol panel
+is labeled specification 1.2.0. The rebuild also carries the 2026-10-23 editorial pass and the
+2026-11-05 generator change, which the committed exports had not yet rendered.
+
+## Reproducibility
+
+`python3 figures/reproduce.py --series v1_1` rebuilds the series in a temporary mirror and requires
+every export and generated file to match the committed bytes. Byte identity holds in the environment
+pinned by `figures/requirements-figures.lock` (Python 3.11, matplotlib 3.10.8, numpy 1.26.4,
+Pillow 13.0.0); CI job `figures-reproducible` runs the check there. Do not re-baseline the protocol
+input hashes in `MANIFEST.json` by hand: regenerate with `generate.py`, so the exports and the hashes
+change together.
 
 ## Scope and remaining limitations
 

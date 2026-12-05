@@ -90,6 +90,10 @@ class LiquidNeuralNetwork:
         )
         if self.tau.shape != (n_hidden,):
             raise ValueError(f"tau must be scalar or shape ({n_hidden},)")
+        if not (np.all(np.isfinite(self.tau)) and np.all(self.tau > 0)):
+            raise ValueError("tau must be finite and positive")
+        if not (np.isfinite(spectral_radius) and spectral_radius >= 0):
+            raise ValueError(f"spectral_radius must be finite and non-negative, got {spectral_radius!r}")
 
         # Input weights: sparse uniform in [−1, 1]
         self.W_in = rng.uniform(-1.0, 1.0, (n_hidden, n_inputs))

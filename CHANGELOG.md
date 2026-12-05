@@ -64,6 +64,47 @@ Model variant `MV-CORE-SSOT-1` (model_version 1.2.0) replaces `MV-CORE-DISCRETE-
   fingerprints verified). Not SSOT v1.2 conformant; do not use for new work.
 - DEV-0001 and DEV-0009 are remediated in code and await approval.
 
+### Conformance fixes: non-finite configuration, figures, packaging
+
+#### Fixed
+- **Non-finite configuration (TC-13).** 187 of 600 NaN/±inf configuration values were
+  accepted silently across 16 entry points (for example a NaN β_5HT suppressed every
+  ignition without an error). `apgi.core._resolve_params` now validates every CFG-CORE
+  value for `core_params`, `core_state`, `core_step`, `run_core`, `simulate` and
+  `APGICoreIntegration`, and requires timescales, γ_sig, r_max, Π̄, Π_min ≤ Π_max, the
+  reference windows and ε_stab to be positive. The clamp bounds, m₀ and the NE bound of
+  the scalar functions, `OnlinePrecisionChannel`, `APGINormalizer`, the clinical
+  thresholds, `generate_synthetic_data`, `LiquidNeuralNetwork` and `HierarchicalLevel`
+  reject non-finite values too. `tests/test_nonfinite_config.py` covers all 600 cases.
+- **Figure series stale against protocol 1.2.0.** `figures/v1_1/validate.py` failed on
+  the protocol input hashes. The panels also stated v1.1 rules: PRF1 now shows the
+  noradrenergic Pred 0.B decision arm, PRF5 and P1F5 the Pred 4.A criterion shift, PRF2
+  and P1F5 Pred 1.E at Severity B with Pred 1.G, every protocol panel specification
+  1.2.0; captions updated. The series is regenerated, not re-baselined.
+- **Figures not reproducible from the committed code.** The exports dated from
+  2026-10-15, before the 2026-10-23 editorial pass and the 2026-11-05 generator change,
+  and the environment that made them (matplotlib 3.10.8) was recorded nowhere.
+  `figures/reproduce.py` rebuilds both series in a temporary mirror: the v1.1 series must
+  match byte for byte in the environment pinned by `figures/requirements-figures.lock`;
+  all 31 frozen v1.0 scripts must be deterministic (the shared helper no longer stamps a
+  PDF creation date). The published v1.0 images are unchanged.
+- **Installed wheel lacked the protocol lock and specification bundle.** `setup.py`
+  copies protocols/, specifications/, fixtures/, traceability/, gates/, releases/ and
+  bundle/SHA256SUMS into `apgi/_bundle`; `MANIFEST.in` carries them in the sdist;
+  `default_protocols_dir()` and `default_root()` fall back to the packaged copy.
+- **`make figure-1` … `figure-8` called missing scripts.** They now run the v1.0
+  protocol scripts (Figure N = Protocol N−1); `make figures` rebuilds and validates the
+  v1.1 series; `make figures-check` runs the reproducibility gate.
+
+#### Added
+- CI jobs `figures-reproducible` (pinned environment) and `wheel` (build, install
+  outside the checkout, load protocols, verify the bundle); the v1.0 smoke step now runs
+  the determinism check over all 31 scripts. `reproduce_all.sh` uses the non-destructive
+  checker.
+
+#### Still open
+- SSOT §12 multiscale architecture (DEV-0010) and the §17 recovery gate (DEV-0011).
+
 ### Protocol specification release 1.2.0 — OSF Amendment 2 (breaking)
 
 `protocols/` now holds protocol specification release 1.2.0, byte-identical to the

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="797.716406pt" height="492.774688pt" viewBox="0 0 797.716406 492.774688" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="815.61pt" height="492.774688pt" viewBox="0 0 815.61 492.774688" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 492.774688 
-L 797.716406 492.774688 
-L 797.716406 -0 
+L 815.61 492.774688 
+L 815.61 -0 
 L 0 -0 
 z
 " style="fill: #ffffff"/>
@@ -42,7 +42,7 @@ L 250.204242 365.04
 L 250.204242 71.28 
 L 208.19097 71.28 
 z
-" clip-path="url(#p481a3395a9)" style="fill: #d55e00; opacity: 0.18; stroke: #d55e00; stroke-linejoin: miter"/>
+" clip-path="url(#p578038ee1d)" style="fill: #d55e00; opacity: 0.18; stroke: #d55e00; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 278.213091 365.04 
@@ -50,7 +50,7 @@ L 390.248485 365.04
 L 390.248485 71.28 
 L 278.213091 71.28 
 z
-" clip-path="url(#p481a3395a9)" style="fill: #0072b2; opacity: 0.12; stroke: #0072b2; stroke-linejoin: miter"/>
+" clip-path="url(#p578038ee1d)" style="fill: #0072b2; opacity: 0.12; stroke: #0072b2; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -237,7 +237,7 @@ L 417.794956 132.016305
 L 418.103208 130.914575 
 L 418.257333 130.775696 
 L 418.257333 130.775696 
-" clip-path="url(#p481a3395a9)" style="fill: none; stroke: #20262e; stroke-linecap: square"/>
+" clip-path="url(#p578038ee1d)" style="fill: none; stroke: #20262e; stroke-linecap: square"/>
    </g>
    <g id="line2d_8">
     <defs>
@@ -245,7 +245,7 @@ L 418.257333 130.775696
 L 0 -11 
 " style="stroke: #d55e00; stroke-width: 3"/>
     </defs>
-    <g clip-path="url(#p481a3395a9)">
+    <g clip-path="url(#p578038ee1d)">
      <use xlink:href="#mc65ed9e80b" x="222.195394" y="268.359494" style="fill: #d55e00; stroke: #d55e00; stroke-width: 3"/>
     </g>
    </g>
@@ -255,7 +255,7 @@ L 0 -11
 L 0 -11 
 " style="stroke: #0072b2; stroke-width: 3"/>
     </defs>
-    <g clip-path="url(#p481a3395a9)">
+    <g clip-path="url(#p578038ee1d)">
      <use xlink:href="#m1ce465b01b" x="320.226364" y="335.292152" style="fill: #0072b2; stroke: #0072b2; stroke-width: 3"/>
     </g>
    </g>
@@ -306,7 +306,7 @@ C -2.464584 4.24362 -1.257969 4.743416 0 4.743416
 z
 " style="stroke: #0072b2"/>
     </defs>
-    <g clip-path="url(#pf611506505)">
+    <g clip-path="url(#p8a2342d829)">
      <use xlink:href="#mf29d6d92eb" x="552.636966" y="126.706415" style="fill: #0072b2; stroke: #0072b2"/>
      <use xlink:href="#mf29d6d92eb" x="624.903386" y="126.706415" style="fill: #0072b2; stroke: #0072b2"/>
      <use xlink:href="#mf29d6d92eb" x="645.550934" y="126.706415" style="fill: #0072b2; stroke: #0072b2"/>
@@ -592,7 +592,7 @@ L 756.642649 262.466455
 L 762.852438 261.605333 
 L 768.497701 260.995014 
 L 768.497701 260.995014 
-" clip-path="url(#p2738343431)" style="fill: none; stroke: #7f7f7f; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pe7e608ed5a)" style="fill: none; stroke: #7f7f7f; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_31">
     <path d="M 543.251716 360.001235 
@@ -639,7 +639,7 @@ L 744.223071 259.287176
 L 760.029807 259.227962 
 L 768.497701 259.226141 
 L 768.497701 259.226141 
-" clip-path="url(#p2738343431)" style="fill: none; stroke: #e69f00; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pe7e608ed5a)" style="fill: none; stroke: #e69f00; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_32">
     <path d="M 543.251716 360.001235 
@@ -681,7 +681,7 @@ L 704.706232 259.240226
 L 722.771072 259.225935 
 L 768.497701 259.225935 
 L 768.497701 259.225935 
-" clip-path="url(#p2738343431)" style="fill: none; stroke: #0072b2; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pe7e608ed5a)" style="fill: none; stroke: #0072b2; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_33">
     <path d="M 543.251716 360.001235 
@@ -721,7 +721,7 @@ L 690.593075 259.258614
 L 696.802864 259.225968 
 L 768.497701 259.225935 
 L 768.497701 259.225935 
-" clip-path="url(#p2738343431)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pe7e608ed5a)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="patch_9">
     <path d="M 531.989417 365.04 
@@ -782,17 +782,17 @@ L 610.015667 276.40842
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="463.238906" transform="rotate(-0 10.8 463.238906)">APGI 1.1  /  PRF2  /  Prospective protocol schematic</text>
   </g>
   <g id="text_44">
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="480.518906" transform="rotate(-0 10.8 480.518906)">Protocol 1, specification 1.1.0. No observed outcomes. Curves illustrate shape only; Pred 1.E also requires interval and comparator evidence. QUEST count unresolved.</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="480.518906" transform="rotate(-0 10.8 480.518906)">Protocol 1, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Curves illustrate shape only; Pred 1.E (Severity B) also requires interval and comparator evidence. Severity-A test: Pred 1.G. QUEST count unresolved.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p481a3395a9">
+  <clipPath id="p578038ee1d">
    <rect x="110.16" y="71.28" width="322.101758" height="293.76"/>
   </clipPath>
-  <clipPath id="pf611506505">
+  <clipPath id="p8a2342d829">
    <rect x="531.989417" y="71.28" width="247.770583" height="110.85283"/>
   </clipPath>
-  <clipPath id="p2738343431">
+  <clipPath id="pe7e608ed5a">
    <rect x="531.989417" y="254.18717" width="247.770583" height="110.85283"/>
   </clipPath>
  </defs>

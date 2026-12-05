@@ -50,11 +50,11 @@ Proposed cortical implementation of precision gain. The vmPFC–VIP⁺–SST⁺ 
 
 ## P2F3
 
-Reduced sigmoid fixed-point model and precision-dependent ignition. The first plotted fold is set to 0.95 by coordinate rescaling; the second lies near 1.02. Curves on the right hold intrinsic γ_sig = 4 and vary Π within its canonical ceiling of 10; their error-referred slopes are not behavioral Weibull α_psy. The reduced-model hysteresis is not a full-reservoir validation result.
+Reduced sigmoid fixed-point model and precision-dependent ignition. The first plotted fold is set to 0.95 by coordinate rescaling; the second lies near 1.02. Curves on the right hold intrinsic γsig=4 and vary Π within its canonical ceiling of 10; their error-referred slopes are not behavioral Weibull αpsy. The reduced-model hysteresis is not a full-reservoir validation result.
 
 ## P2F4
 
-Masking trajectories and parameter sensitivity recomputed from the supplied homogeneous reduced model. The fixed reference gain places the critical ISI near 89.75 ms; increasing target precision shortens it, whereas threshold and spectral-radius changes can lengthen it. Where no crossing occurs within the search range, the value is left missing. Quantitative ISIs require empirical calibration.
+Masking trajectories and parameter sensitivity recomputed from the supplied homogeneous reduced model. The fixed reference gain places the critical ISI near 89.75 ms; increasing target precision shortens it, whereas threshold and spectral-radius changes can lengthen it. No crossing within the search range remains missing. Quantitative ISIs require empirical calibration.
 
 ## P2S1
 
@@ -70,7 +70,7 @@ Analytical spectrum from five equal-stationary-variance OU components with τ₀
 
 ## P3F3
 
-Proposed fast ACC–LC and slow PVN–HPA influences on lower-level processing. LC is a relay rather than a hierarchical stratum; rapid membrane-MR and sustained GR effects are distinguished. Effective α₃₁ and α₄₁ influences are products of nearest-neighbor κ couplings and are unrelated to the ATP/bit κ bridge.
+Proposed fast ACC–LC and slow PVN–HPA influences on lower-level processing. LC is a relay rather than a hierarchical stratum; rapid membrane-MR and sustained GR effects are distinguished. Effective α31 and α41 influences are products of nearest-neighbor κ couplings and are unrelated to the ATP/bit κ bridge.
 
 ## P3F4
 
@@ -90,7 +90,7 @@ Three epistemic currencies and the downward double-bridge chain. A computational
 
 ## P4F2
 
-Current Paper 4 Table 8 coarse audit scores. APGI C3 and C4 are means of tier scores 2, 1, 1 and their bars mark the tier range, not a confidence interval. IIT C6 is not applicable and is excluded from its denominator. Aggregate scores and the canonical 55/100 reference are displayed, but foundational gates also govern the author’s rubric. All scores are single-author provisional judgments, not independently validated rankings.
+Current Paper 4 Table 8 coarse audit scores. APGI C3 and C4 are means of tier scores 2,1,1 and their bars mark the tier range, not a confidence interval. IIT C6 is not applicable and is excluded from its denominator. Aggregate scores and the canonical 55/100 reference are displayed, but foundational gates also govern the author’s rubric. All scores are single-author provisional judgments, not independently validated rankings.
 
 ## P4F3
 
@@ -98,11 +98,11 @@ The twelve Paper 4 Table S4 prediction records, with target magnitudes, evidence
 
 ## PRF1
 
-Protocol 0 HEP proxy validation. Colored regions show registered behavioral, pharmacological and anatomical thresholds, not data. Independent replication, central EEG engagement and a responsive anatomical localizer are required; equivalence uses the ±√0.02 bounds and the registered 90% interval rule.
+Protocol 0 HEP proxy validation. Colored regions show registered behavioral, pharmacological and anatomical thresholds, not data. Under OSF Amendment 2 the pharmacological decision arm is noradrenergic (atomoxetine versus oral placebo, gated by a resting pupil increase); the physostigmine arm, with its central EEG engagement check, is reported without decision weight. Independent replication and a responsive anatomical localizer are required; equivalence uses the ±√0.02 bounds and the registered 90% interval rule.
 
 ## PRF2
 
-Protocol 1 personalized cardiac timing and psychometric design. The schematic assumes a 1,000-ms RR interval and T-wave end at 400 ms solely to illustrate the individualized windows. Six contrast levels are fixed; Weibull curves use illustrative baseline/lapse values and are not fitted participant results. Pred 1.E requires both interval and comparator evidence. The unresolved QUEST top-up count is not selected here.
+Protocol 1 personalized cardiac timing and psychometric design. The schematic assumes a 1,000-ms RR interval and T-wave end at 400 ms solely to illustrate the individualized windows. Six contrast levels are fixed; Weibull curves use illustrative baseline/lapse values and are not fitted participant results. Pred 1.E (Severity B under OSF Amendment 2) requires both interval and comparator evidence; the Severity-A test is the no-report bimodality test, Pred 1.G. The unresolved QUEST top-up count is not selected here.
 
 ## PRF3
 
@@ -114,11 +114,11 @@ Protocol 3 anticipation-versus-outcome design. The depicted foreperiod and ITI a
 
 ## PRF5
 
-Protocol 4 within-participant state-by-load comparison. Cells identify planned measurements, not outcome values. The signed proportional d′ margin requires a positive rested interoceptive baseline; P3b and arousal-adjusted analyses have their own registered conditions. Covariate adjustment does not establish metabolic-cost mediation.
+Protocol 4 within-participant state-by-load comparison. Cells identify planned measurements, not outcome values. Under OSF Amendment 2, Pred 4.A is a uniform conservative criterion shift (Δc > 0, BF₁₀ ≥ 100) in sessions that pass the glucose and β-hydroxybutyrate manipulation gate, with a sequential sampling plan; P3b and arousal-adjusted analyses keep their own registered conditions. Covariate adjustment does not establish metabolic-cost mediation.
 
 ## PRF6
 
-Protocol 5 target-specific interventions and HEP equivalence criterion. Modality-matched references and independent engagement gates govern aINS inference; resting PCI probes are separate from task trials. Pred 5.E requires the entire 95% HDI inside d ∈ [−0.15, +0.15] and BF₀₁ ≥ 6; no posterior is fabricated.
+Protocol 5 target-specific interventions and HEP equivalence criterion. Modality-matched references and independent engagement gates govern aINS inference; resting PCI probes are separate from task trials. Pred 5.E requires the entire 95% HDI inside d=[−0.15,+0.15] and BF01≥6; no posterior is fabricated.
 
 ## PRF7
 

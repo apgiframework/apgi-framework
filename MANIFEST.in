@@ -1,0 +1,10 @@
+# The source distribution carries the specification bundle so that a wheel built
+# from it (setup.py) contains apgi/_bundle as well.
+graft protocols
+graft specifications
+graft fixtures
+graft traceability
+graft gates
+graft releases
+include bundle/SHA256SUMS
+global-exclude __pycache__ *.py[cod]

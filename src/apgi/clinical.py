@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from enum import Enum
 
@@ -71,6 +72,10 @@ class EnhancedClinicalInterpreter:
             raise ValueError("window_size must be >= 1")
         self.window_size = window_size
         self.thresholds = thresholds or dict(self._DEFAULT_THRESHOLDS)
+        bad = [k for k, v in self.thresholds.items()
+               if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)]
+        if bad:
+            raise ValueError(f"thresholds must be finite real numbers: {sorted(bad)}")
 
     # ------------------------------------------------------------------
     # Core interpretation

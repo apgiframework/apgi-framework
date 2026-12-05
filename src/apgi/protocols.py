@@ -80,11 +80,14 @@ def _audit(event: str, **fields: Any) -> None:
 
 
 def default_protocols_dir() -> pathlib.Path:
-    """``$APGI_PROTOCOLS_DIR`` if set, otherwise ``<repo>/protocols``."""
+    """``$APGI_PROTOCOLS_DIR`` if set; else ``<repo>/protocols`` in a source checkout;
+    else the copy an installed wheel carries in ``apgi/_bundle/protocols`` (setup.py)."""
     env = os.environ.get("APGI_PROTOCOLS_DIR")
     if env:
         return pathlib.Path(env)
-    return pathlib.Path(__file__).resolve().parents[2] / "protocols"
+    here = pathlib.Path(__file__).resolve().parent
+    repo = here.parents[1] / "protocols"
+    return repo if (repo / "MANIFEST.json").is_file() else here / "_bundle" / "protocols"
 
 
 # ---------------------------------------------------------------------------

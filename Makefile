@@ -10,8 +10,9 @@
 #   make reproduce        — full pipeline via reproduce_all.sh (Zenodo data)
 #   make reproduce-local  — full pipeline using local seeds (no download)
 #   make reproduce-gen    — regenerate seeds then run full pipeline
-#   make figures          — generate all 8 paper figures (no-show mode)
-#   make figure-1 … figure-8  — individual figure targets
+#   make figures          — rebuild the current v1.1 figure series, then validate it
+#   make figures-check    — check every figure reproduces (temporary mirror; nothing overwritten)
+#   make figure-1 … figure-8  — v1.0 protocol figures (Figure N = Protocol N−1); overwrites published images
 #   make analysis         — run bifurcation + somatic-marker analysis scripts
 #   make seeds            — regenerate seed datasets from scratch
 #   make validate         — validate all protocol JSON files against schema
@@ -23,7 +24,7 @@
 #   make lint             — ruff style check
 #   make typecheck        — mypy type check on src/apgi
 #   make clean            — remove __pycache__ / .pyc (keeps figure outputs)
-#   make clean-outputs    — remove generated PDFs and PNGs
+#   make clean-outputs    — remove generated analysis-script PDFs and PNGs
 #   make clean-all        — clean + clean-outputs
 
 PYTHON       ?= python3
@@ -32,13 +33,12 @@ SCRIPTS_DIR   = scripts
 DATA_DIR      = data
 PROTOCOLS_DIR = protocols
 NOTEBOOKS_DIR = notebooks
-FIG_OUT       = $(FIGURES_DIR)/output
 SCRIPT_OUT    = $(SCRIPTS_DIR)/output
 
 # ─── Phony targets ────────────────────────────────────────────────────────────
 .PHONY: install install-dev \
         reproduce reproduce-local reproduce-gen \
-        figures \
+        figures figures-check \
         figure-1 figure-2 figure-3 figure-4 \
         figure-5 figure-6 figure-7 figure-8 \
         analysis seeds validate notebooks specs validate-all \
@@ -60,8 +60,9 @@ help:
 	@echo "  reproduce-local  Full pipeline using local seeds"
 	@echo "  reproduce-gen    Regenerate seeds then full pipeline"
 	@echo ""
-	@echo "  figures          Generate all 8 figures (no-show)"
-	@echo "  figure-1 … figure-8  Individual figure targets"
+	@echo "  figures          Rebuild + validate the v1.1 figure series"
+	@echo "  figures-check    Check all figures reproduce (needs figures/requirements-figures.lock)"
+	@echo "  figure-1 … figure-8  v1.0 protocol figures (overwrite published images)"
 	@echo "  analysis         Bifurcation + somatic-marker scripts"
 	@echo "  seeds            Regenerate seed datasets"
 	@echo "  validate         Validate protocol JSON files"
@@ -95,40 +96,25 @@ reproduce-gen:
 	bash reproduce_all.sh --generate
 
 # ─── Figure generation ────────────────────────────────────────────────────────
-$(FIG_OUT):
-	mkdir -p $(FIG_OUT)
+# The current series is figures/v1_1 (32 figures × PNG/PDF/SVG). Byte-identical
+# rebuilds need the environment in figures/requirements-figures.lock.
+figures:
+	cd $(FIGURES_DIR)/v1_1 && $(PYTHON) generate.py
+	$(PYTHON) $(FIGURES_DIR)/v1_1/validate.py > /dev/null && echo "v1.1 figure series: valid"
 
-figures: $(FIG_OUT)
-	@echo "Generating all figures…"
-	@for i in 1 2 3 4 5 6 7 8; do \
-	  echo "  Figure $$i…"; \
-	  $(PYTHON) $(FIGURES_DIR)/generate_figure$$i.py --no-show; \
-	done
-	@echo "Figures written to $(FIG_OUT)/"
+figures-check:
+	$(PYTHON) $(FIGURES_DIR)/reproduce.py
 
-figure-1: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure1.py --no-show
-
-figure-2: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure2.py --no-show
-
-figure-3: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure3.py --no-show
-
-figure-4: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure4.py --no-show
-
-figure-5: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure5.py --no-show
-
-figure-6: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure6.py --no-show
-
-figure-7: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure7.py --no-show
-
-figure-8: $(FIG_OUT)
-	$(PYTHON) $(FIGURES_DIR)/generate_figure8.py --no-show
+# Frozen v1.0 protocol figures, published numbering (figures/README.md).
+V10_PROTOCOLS = $(FIGURES_DIR)/v1_0/protocols
+figure-1: ; $(PYTHON) $(V10_PROTOCOLS)/p0_hep_proxy.py --no-show
+figure-2: ; $(PYTHON) $(V10_PROTOCOLS)/p1_cardiac_eeg.py --no-show
+figure-3: ; $(PYTHON) $(V10_PROTOCOLS)/p2_somatic_agent_sim.py --no-show
+figure-4: ; $(PYTHON) $(V10_PROTOCOLS)/p3_anticipation_fmri.py --no-show
+figure-5: ; $(PYTHON) $(V10_PROTOCOLS)/p4_metabolic_crossover.py --no-show
+figure-6: ; $(PYTHON) $(V10_PROTOCOLS)/p5_causal_tms.py --no-show
+figure-7: ; $(PYTHON) $(V10_PROTOCOLS)/p6_ignition_ieeg.py --no-show
+figure-8: ; $(PYTHON) $(V10_PROTOCOLS)/p7_doc_biomarker.py --no-show
 
 # ─── Analysis scripts ─────────────────────────────────────────────────────────
 $(SCRIPT_OUT):
@@ -173,8 +159,7 @@ typecheck:
 clean:
 	$(PYTHON) delete_pycache.py --yes --keep-visualizations --keep-reports
 
-clean-outputs:
-	rm -f $(FIG_OUT)/*.pdf $(FIG_OUT)/*.png
+clean-outputs:  # committed figure series are never deleted
 	rm -f $(SCRIPT_OUT)/*.pdf $(SCRIPT_OUT)/*.png
 
 clean-all: clean clean-outputs

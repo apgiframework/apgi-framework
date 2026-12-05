@@ -42,7 +42,7 @@ L 388.579958 294.192
 L 388.579958 59.184 
 L 207.606985 59.184 
 z
-" clip-path="url(#p783bbbd45f)" style="fill: #009e73; opacity: 0.18; stroke: #009e73; stroke-linejoin: miter"/>
+" clip-path="url(#pcf41b9b82b)" style="fill: #009e73; opacity: 0.18; stroke: #009e73; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 110.16 294.192 
@@ -50,7 +50,7 @@ L 165.843992 294.192
 L 165.843992 59.184 
 L 110.16 59.184 
 z
-" clip-path="url(#p783bbbd45f)" style="fill: #d55e00; opacity: 0.12; stroke: #d55e00; stroke-linejoin: miter"/>
+" clip-path="url(#pcf41b9b82b)" style="fill: #d55e00; opacity: 0.12; stroke: #d55e00; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -106,7 +106,7 @@ L 0 3.5
    <g id="line2d_5">
     <path d="M 207.606985 294.192 
 L 207.606985 59.184 
-" clip-path="url(#p783bbbd45f)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pcf41b9b82b)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
     <path d="M 110.16 294.192 
@@ -136,12 +136,12 @@ z
 " style="fill: #ffffff"/>
    </g>
    <g id="patch_7">
-    <path d="M 444.96 294.192 
+    <path d="M 429.878919 294.192 
 L 535.446486 294.192 
 L 535.446486 59.184 
-L 444.96 59.184 
+L 429.878919 59.184 
 z
-" clip-path="url(#p9a4169696e)" style="fill: #009e73; opacity: 0.18; stroke: #009e73; stroke-linejoin: miter"/>
+" clip-path="url(#pae423c55a1)" style="fill: #009e73; opacity: 0.18; stroke: #009e73; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_5">
@@ -151,7 +151,7 @@ z
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="354.473514" y="308.030594" transform="rotate(-0 354.473514 308.030594)">0</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="354.473514" y="308.030594" transform="rotate(-0 354.473514 308.030594)">0.0</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -161,7 +161,7 @@ z
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="384.635676" y="308.030594" transform="rotate(-0 384.635676 308.030594)">5</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="384.635676" y="308.030594" transform="rotate(-0 384.635676 308.030594)">0.2</text>
      </g>
     </g>
     <g id="xtick_7">
@@ -171,7 +171,7 @@ z
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="414.797838" y="308.030594" transform="rotate(-0 414.797838 308.030594)">10</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="414.797838" y="308.030594" transform="rotate(-0 414.797838 308.030594)">0.4</text>
      </g>
     </g>
     <g id="xtick_8">
@@ -181,7 +181,7 @@ z
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="444.96" y="308.030594" transform="rotate(-0 444.96 308.030594)">15</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="444.96" y="308.030594" transform="rotate(-0 444.96 308.030594)">0.6</text>
      </g>
     </g>
     <g id="xtick_9">
@@ -191,7 +191,7 @@ z
       </g>
      </g>
      <g id="text_13">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="475.122162" y="308.030594" transform="rotate(-0 475.122162 308.030594)">20</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="475.122162" y="308.030594" transform="rotate(-0 475.122162 308.030594)">0.8</text>
      </g>
     </g>
     <g id="xtick_10">
@@ -201,7 +201,7 @@ z
       </g>
      </g>
      <g id="text_14">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="505.284324" y="308.030594" transform="rotate(-0 505.284324 308.030594)">25</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="505.284324" y="308.030594" transform="rotate(-0 505.284324 308.030594)">1.0</text>
      </g>
     </g>
     <g id="xtick_11">
@@ -211,18 +211,18 @@ z
       </g>
      </g>
      <g id="text_15">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="535.446486" y="308.030594" transform="rotate(-0 535.446486 308.030594)">30</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="535.446486" y="308.030594" transform="rotate(-0 535.446486 308.030594)">1.2</text>
      </g>
     </g>
     <g id="text_16">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="444.96" y="320.740906" transform="rotate(-0 444.96 320.740906)">HEP increase versus placebo (%)</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="444.96" y="320.740906" transform="rotate(-0 444.96 320.740906)">Paired HEP effect d, atomoxetine vs oral placebo</text>
     </g>
    </g>
    <g id="matplotlib.axis_4"/>
    <g id="line2d_13">
-    <path d="M 444.96 294.192 
-L 444.96 59.184 
-" clip-path="url(#p9a4169696e)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
+    <path d="M 429.878919 294.192 
+L 429.878919 59.184 
+" clip-path="url(#pae423c55a1)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="patch_8">
     <path d="M 354.473514 294.192 
@@ -230,12 +230,14 @@ L 535.446486 294.192
 " style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_17">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="360.505946" y="99.13536" transform="rotate(-0 360.505946 99.13536)">≥15% + d ≥.50 + BF10 ≥100</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(358.997838 89.057329)">Decision arm: d ≥.50 + BF10 ≥100</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(358.997838 99.13536)">No % criterion (Amendment 2, A2.2)</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(360.505946 217.634017)">Central EEG engagement</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(360.505946 227.712049)">must be locked and verified;</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(360.505946 237.79008)">pupil change is insufficient.</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(358.997838 221.656466)">Pupil gate: resting pupil must rise</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(358.997838 231.734498)">vs oral placebo, else indeterminate.</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(358.997838 241.812529)">Physostigmine arm (≥15%, central</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(358.997838 251.89056)">EEG engagement) is reported only.</text>
    </g>
    <g id="text_19">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="444.96" y="53.184" transform="rotate(-0 444.96 53.184)">B  Pharmacological validity</text>
@@ -256,7 +258,7 @@ L 707.656619 294.192
 L 707.656619 59.184 
 L 650.7823 59.184 
 z
-" clip-path="url(#pe2979874d9)" style="fill: #e69f00; opacity: 0.25; stroke: #e69f00; stroke-linejoin: miter"/>
+" clip-path="url(#pf90ba82ceb)" style="fill: #e69f00; opacity: 0.25; stroke: #e69f00; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_5">
     <g id="xtick_12">
@@ -317,7 +319,7 @@ z
    <g id="line2d_19">
     <path d="M 739.543784 294.192 
 L 739.543784 59.184 
-" clip-path="url(#pe2979874d9)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pf90ba82ceb)" style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
     <path d="M 598.787027 294.192 
@@ -343,17 +345,17 @@ L 779.76 294.192
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="373.814906" transform="rotate(-0 10.8 373.814906)">APGI 1.1  /  PRF1  /  Prospective protocol schematic</text>
   </g>
   <g id="text_31">
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="387.638906" transform="rotate(-0 10.8 387.638906)">Protocol 0, specification 1.1.0. No observed outcomes. Colored regions are decision boundaries, not measurements.</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="387.638906" transform="rotate(-0 10.8 387.638906)">Protocol 0, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Colored regions are decision boundaries, not measurements.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p783bbbd45f">
+  <clipPath id="pcf41b9b82b">
    <rect x="110.16" y="59.184" width="180.972973" height="235.008"/>
   </clipPath>
-  <clipPath id="p9a4169696e">
+  <clipPath id="pae423c55a1">
    <rect x="354.473514" y="59.184" width="180.972973" height="235.008"/>
   </clipPath>
-  <clipPath id="pe2979874d9">
+  <clipPath id="pf90ba82ceb">
    <rect x="598.787027" y="59.184" width="180.972973" height="235.008"/>
   </clipPath>
  </defs>

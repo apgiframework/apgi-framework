@@ -39,7 +39,7 @@ Q 18.72 89.5968 18.72 92.9664
 L 18.72 234.4896 
 Q 18.72 237.8592 26.3232 237.8592 
 z
-" clip-path="url(#p7bf1e5ee27)" style="fill: #f7f9fb; stroke: #ccd5dd; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pda40993421)" style="fill: #f7f9fb; stroke: #ccd5dd; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 26.3232 399.6 
@@ -52,7 +52,7 @@ Q 18.72 278.2944 18.72 281.664
 L 18.72 396.2304 
 Q 18.72 399.6 26.3232 399.6 
 z
-" clip-path="url(#p7bf1e5ee27)" style="fill: #f7f9fb; stroke: #ccd5dd; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pda40993421)" style="fill: #f7f9fb; stroke: #ccd5dd; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 421.6896 399.6 
@@ -65,22 +65,22 @@ Q 414.0864 278.2944 414.0864 281.664
 L 414.0864 396.2304 
 Q 414.0864 399.6 421.6896 399.6 
 z
-" clip-path="url(#p7bf1e5ee27)" style="fill: #f7f9fb; stroke: #ccd5dd; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pda40993421)" style="fill: #f7f9fb; stroke: #ccd5dd; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 18.72 89.5968 
 L 779.04 89.5968 
-" clip-path="url(#p7bf1e5ee27)" style="fill: none; stroke: #0072b2; stroke-width: 3"/>
+" clip-path="url(#pda40993421)" style="fill: none; stroke: #0072b2; stroke-width: 3"/>
    </g>
    <g id="line2d_2">
     <path d="M 18.72 278.2944 
 L 383.6736 278.2944 
-" clip-path="url(#p7bf1e5ee27)" style="fill: none; stroke: #d55e00; stroke-width: 3"/>
+" clip-path="url(#pda40993421)" style="fill: none; stroke: #d55e00; stroke-width: 3"/>
    </g>
    <g id="line2d_3">
     <path d="M 414.0864 278.2944 
 L 779.04 278.2944 
-" clip-path="url(#p7bf1e5ee27)" style="fill: none; stroke: #009e73; stroke-width: 3"/>
+" clip-path="url(#pda40993421)" style="fill: none; stroke: #009e73; stroke-width: 3"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="33.9264" y="110.673637" transform="rotate(-0 33.9264 110.673637)">Event-energy accounting</text>
@@ -178,7 +178,7 @@ L 779.04 278.2944
   </g>
  </g>
  <defs>
-  <clipPath id="p7bf1e5ee27">
+  <clipPath id="pda40993421">
    <rect x="18.72" y="62.64" width="760.32" height="336.96"/>
   </clipPath>
  </defs>

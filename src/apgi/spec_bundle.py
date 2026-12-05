@@ -27,8 +27,14 @@ class BundleVerificationError(RuntimeError):
 
 
 def default_root() -> pathlib.Path:
+    """``$APGI_SPEC_ROOT`` if set; else the repository root in a source checkout;
+    else the bundle an installed wheel carries in ``apgi/_bundle`` (setup.py)."""
     env = os.environ.get("APGI_SPEC_ROOT")
-    return pathlib.Path(env) if env else pathlib.Path(__file__).resolve().parents[2]
+    if env:
+        return pathlib.Path(env)
+    here = pathlib.Path(__file__).resolve().parent
+    repo = here.parents[1]
+    return repo if (repo / "bundle" / "SHA256SUMS").is_file() else here / "_bundle"
 
 
 def bundle_files(root: pathlib.Path) -> list[str]:

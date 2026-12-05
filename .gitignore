@@ -39,3 +39,6 @@ notebooks/.ipynb_checkpoints/
 *.sublime-workspace
 .claude/
 .coverage.*
+
+# Copied into the wheel by setup.py at build time; never committed
+src/apgi/_bundle/

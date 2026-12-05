@@ -42,7 +42,7 @@ L 110.16 115.315472
 L 267.712941 115.315472 
 L 267.712941 147.070189 
 z
-" clip-path="url(#pc25b9a847c)" style="fill: #0072b2; fill-opacity: 0.85"/>
+" clip-path="url(#p8e04a710ff)" style="fill: #0072b2; fill-opacity: 0.85"/>
    </g>
    <g id="PolyCollection_2">
     <path d="M 267.712941 147.070189 
@@ -50,7 +50,7 @@ L 267.712941 115.315472
 L 385.877647 115.315472 
 L 385.877647 147.070189 
 z
-" clip-path="url(#pc25b9a847c)" style="fill: #e69f00; fill-opacity: 0.85"/>
+" clip-path="url(#p8e04a710ff)" style="fill: #e69f00; fill-opacity: 0.85"/>
    </g>
    <g id="PolyCollection_3">
     <path d="M 385.877647 147.070189 
@@ -58,7 +58,7 @@ L 385.877647 115.315472
 L 464.654118 115.315472 
 L 464.654118 147.070189 
 z
-" clip-path="url(#pc25b9a847c)" style="fill: #d55e00; fill-opacity: 0.85"/>
+" clip-path="url(#p8e04a710ff)" style="fill: #d55e00; fill-opacity: 0.85"/>
    </g>
    <g id="PolyCollection_4">
     <path d="M 464.654118 147.070189 
@@ -66,7 +66,7 @@ L 464.654118 115.315472
 L 779.76 115.315472 
 L 779.76 147.070189 
 z
-" clip-path="url(#pc25b9a847c)" style="fill: #7f7f7f; fill-opacity: 0.85"/>
+" clip-path="url(#p8e04a710ff)" style="fill: #7f7f7f; fill-opacity: 0.85"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -203,7 +203,7 @@ Q 143.64 241.295094 143.64 243.512151
 L 143.64 288.961811 
 Q 143.64 291.178868 157.032 291.178868 
 z
-" clip-path="url(#pce86c5a3dc)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p39846988a9)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 411.48 291.178868 
@@ -216,7 +216,7 @@ Q 398.088 241.295094 398.088 243.512151
 L 398.088 288.961811 
 Q 398.088 291.178868 411.48 291.178868 
 z
-" clip-path="url(#pce86c5a3dc)" style="fill: #ffffff; stroke: #d55e00; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p39846988a9)" style="fill: #ffffff; stroke: #d55e00; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 645.84 291.178868 
@@ -229,7 +229,7 @@ Q 632.448 241.295094 632.448 243.512151
 L 632.448 288.961811 
 Q 632.448 291.178868 645.84 291.178868 
 z
-" clip-path="url(#pce86c5a3dc)" style="fill: #ffffff; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p39846988a9)" style="fill: #ffffff; stroke: #7f7f7f; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_15">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #0072b2" transform="translate(191.667109 263.667761)">vmPFC</text>
@@ -246,22 +246,22 @@ z
    <g id="patch_7">
     <path d="M 279.557275 263.46566 
 Q 337.822462 263.46566 394.969615 263.46566 
-" clip-path="url(#pce86c5a3dc)" style="fill: none; stroke: #d55e00; stroke-linecap: round"/>
+" clip-path="url(#p39846988a9)" style="fill: none; stroke: #d55e00; stroke-linecap: round"/>
     <path d="M 391.769615 261.86566 
 L 394.969615 263.46566 
 L 391.769615 265.06566 
 z
-" clip-path="url(#pce86c5a3dc)" style="fill: #d55e00; stroke: #d55e00; stroke-linecap: round"/>
+" clip-path="url(#p39846988a9)" style="fill: #d55e00; stroke: #d55e00; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
     <path d="M 279.560902 288.961811 
 Q 455.004256 288.961811 629.329576 288.961811 
-" clip-path="url(#pce86c5a3dc)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-linecap: round"/>
+" clip-path="url(#p39846988a9)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-linecap: round"/>
     <path d="M 626.129576 287.361811 
 L 629.329576 288.961811 
 L 626.129576 290.561811 
 z
-" clip-path="url(#pce86c5a3dc)" style="fill: #7f7f7f; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-linecap: round"/>
+" clip-path="url(#p39846988a9)" style="fill: #7f7f7f; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-linecap: round"/>
    </g>
    <g id="text_18">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(294.986562 313.236904)">Pred 3.B: anticipation-versus-outcome pathway dissociation</text>
@@ -275,14 +275,14 @@ z
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="425.978906" transform="rotate(-0 10.8 425.978906)">APGI 1.1  /  PRF4  /  Prospective protocol schematic</text>
   </g>
   <g id="text_21">
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="441.818906" transform="rotate(-0 10.8 441.818906)">Protocol 3, specification 1.1.0. No observed outcomes. Timeline illustrates a 3 s foreperiod and 8 s ITI; post-shock ITI ≥8 s.</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="441.818906" transform="rotate(-0 10.8 441.818906)">Protocol 3, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Timeline illustrates a 3 s foreperiod and 8 s ITI; post-shock ITI ≥8 s.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pc25b9a847c">
+  <clipPath id="p8e04a710ff">
    <rect x="110.16" y="66.24" width="669.6" height="92.377358"/>
   </clipPath>
-  <clipPath id="pce86c5a3dc">
+  <clipPath id="p39846988a9">
    <rect x="110.16" y="224.66717" width="669.6" height="110.85283"/>
   </clipPath>
  </defs>

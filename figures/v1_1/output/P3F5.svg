@@ -42,7 +42,7 @@ L 304.434662 340.324364
 L 304.434662 285.976421 
 L 110.16 285.976421 
 z
-" clip-path="url(#pd563dff41e)" style="fill: #0072b2"/>
+" clip-path="url(#p035342d7ca)" style="fill: #0072b2"/>
    </g>
    <g id="patch_4">
     <path d="M 110.16 272.389435 
@@ -50,7 +50,7 @@ L 239.676441 272.389435
 L 239.676441 218.041493 
 L 110.16 218.041493 
 z
-" clip-path="url(#pd563dff41e)" style="fill: #56b4e9"/>
+" clip-path="url(#p035342d7ca)" style="fill: #56b4e9"/>
    </g>
    <g id="patch_5">
     <path d="M 110.16 204.454507 
@@ -58,7 +58,7 @@ L 304.434662 204.454507
 L 304.434662 150.106565 
 L 110.16 150.106565 
 z
-" clip-path="url(#pd563dff41e)" style="fill: #e69f00"/>
+" clip-path="url(#p035342d7ca)" style="fill: #e69f00"/>
    </g>
    <g id="patch_6">
     <path d="M 110.16 136.519579 
@@ -66,7 +66,7 @@ L 304.434662 136.519579
 L 304.434662 82.171636 
 L 110.16 82.171636 
 z
-" clip-path="url(#pd563dff41e)" style="fill: #d55e00"/>
+" clip-path="url(#p035342d7ca)" style="fill: #d55e00"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -246,7 +246,7 @@ L 551.406325 98.306182
 L 551.406325 143.482909 
 L 460.906712 143.482909 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 566.13882 98.306182 
@@ -254,7 +254,7 @@ L 656.638433 98.306182
 L 656.638433 143.482909 
 L 566.13882 143.482909 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #f0f0f0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #f0f0f0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 671.370928 98.306182 
@@ -262,7 +262,7 @@ L 761.870542 98.306182
 L 761.870542 143.482909 
 L 671.370928 143.482909 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #f0f0f0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #f0f0f0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 460.906712 162.844364 
@@ -270,7 +270,7 @@ L 551.406325 162.844364
 L 551.406325 208.021091 
 L 460.906712 208.021091 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
     <path d="M 566.13882 162.844364 
@@ -278,7 +278,7 @@ L 656.638433 162.844364
 L 656.638433 208.021091 
 L 566.13882 208.021091 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 671.370928 162.844364 
@@ -286,7 +286,7 @@ L 761.870542 162.844364
 L 761.870542 208.021091 
 L 671.370928 208.021091 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 460.906712 227.382545 
@@ -294,7 +294,7 @@ L 551.406325 227.382545
 L 551.406325 272.559273 
 L 460.906712 272.559273 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
     <path d="M 566.13882 227.382545 
@@ -302,7 +302,7 @@ L 656.638433 227.382545
 L 656.638433 272.559273 
 L 566.13882 272.559273 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
     <path d="M 671.370928 227.382545 
@@ -310,7 +310,7 @@ L 761.870542 227.382545
 L 761.870542 272.559273 
 L 671.370928 272.559273 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_19">
     <path d="M 460.906712 291.920727 
@@ -318,7 +318,7 @@ L 551.406325 291.920727
 L 551.406325 337.097455 
 L 460.906712 337.097455 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_20">
     <path d="M 566.13882 291.920727 
@@ -326,7 +326,7 @@ L 656.638433 291.920727
 L 656.638433 337.097455 
 L 566.13882 337.097455 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_21">
     <path d="M 671.370928 291.920727 
@@ -334,7 +334,7 @@ L 761.870542 291.920727
 L 761.870542 337.097455 
 L 671.370928 337.097455 
 z
-" clip-path="url(#p8d1ea50428)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p5c74b4dba6)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_9">
@@ -473,14 +473,14 @@ L 779.76 353.232
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="448.334906" transform="rotate(-0 10.8 448.334906)">APGI 1.1  /  P3F5  /  Prospective protocol schematic</text>
   </g>
   <g id="text_42">
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="465.038906" transform="rotate(-0 10.8 465.038906)">Protocol 7, specification 1.1.0. No observed outcomes. ≥300 clean heartbeats; absolute mean Cz HEP, 250–400 ms. No synthetic clinical separation is shown.</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="465.038906" transform="rotate(-0 10.8 465.038906)">Protocol 7, specification 1.2.0 (OSF Amendment 2). No observed outcomes. ≥300 clean heartbeats; absolute mean Cz HEP, 250–400 ms. No synthetic clinical separation is shown.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pd563dff41e">
+  <clipPath id="p035342d7ca">
    <rect x="110.16" y="69.264" width="233.129594" height="283.968"/>
   </clipPath>
-  <clipPath id="p8d1ea50428">
+  <clipPath id="p5c74b4dba6">
    <rect x="443.017253" y="69.264" width="336.742747" height="283.968"/>
   </clipPath>
  </defs>

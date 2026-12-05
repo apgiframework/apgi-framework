@@ -19,21 +19,30 @@ figures/
     └── archive/     # supplied October 4 code, preserved unchanged for audit (not run)
 ```
 
-## Building
+## Building and reproducing
 
 ```bash
-python3 figures/v1_1/validate.py   # check the committed 1.1 series (and the 1.0 baseline images)
-python3 figures/v1_1/generate.py   # rebuild the 1.1 series, then validate again
+# Pinned figure environment (Python 3.11); needed for byte-identical rebuilds
+pip install -r figures/requirements-figures.lock && pip install --no-deps -e .
 
-for s in figures/v1_0/protocols/p[0-7]_*.py; do python3 "$s" --no-show; done   # 1.0 protocol figures
-python3 figures/v1_0/paper1/generate_fig1.py --no-show                          # one 1.0 paper figure
+python3 figures/v1_1/validate.py   # check the committed 1.1 series (and the 1.0 baseline images)
+python3 figures/reproduce.py       # rebuild everything in a temporary mirror; nothing is overwritten
+make figures                       # rebuild the 1.1 series in place, then validate it
+make figure-1                      # one 1.0 protocol figure (Figure N = Protocol N−1), in place
 ```
 
-Run `validate.py` **before** regenerating 1.0 figures. It checks that the committed 1.0 images are
-unchanged, and the 1.0 scripts overwrite them; rebuilt images can differ in bytes across platforms.
-`bash reproduce_all.sh` and CI follow this order.
+`reproduce.py` is the reproducibility gate (CI job `figures-reproducible`, `make figures-check`,
+`bash reproduce_all.sh`):
 
-`validate.py` needs Pillow and pypdf (`pip install -e ".[dev]"`).
+- **1.1 series:** every PNG, PDF and SVG, plus `MANIFEST.json`, `CAPTIONS.md` and `index.html`, must
+  rebuild byte for byte in the pinned environment.
+- **1.0 series:** all 31 frozen scripts must run, regenerate every committed output and give identical
+  bytes on two runs. The committed 1.0 images are the published record (macOS build, 2026-07-13) and
+  stay unchanged; their typography predates the current shared helper, so they are compared by content
+  and the pixel agreement is reported, not enforced.
+
+`make figure-N` and the scripts themselves overwrite the published 1.0 images; run `validate.py`
+first if you do. `validate.py` needs Pillow and pypdf (`pip install -e ".[dev]"`).
 
 ## Version 1.0 protocol figures
 

@@ -129,7 +129,10 @@ def ensure_seed_dataset(
 def save_figure(fig: Figure, path: pathlib.Path | str, dpi: int = 300) -> None:
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=dpi, bbox_inches="tight")
+    # Fixed PDF metadata: matplotlib otherwise stamps the build time, so two runs of the
+    # same script never produce the same PDF bytes.
+    metadata = {"CreationDate": None} if path.suffix.lower() == ".pdf" else None
+    fig.savefig(path, dpi=dpi, bbox_inches="tight", metadata=metadata)
     print(f"Saved: {path}")
     # Always emit a PNG raster alongside any non-PNG (e.g. PDF) output, so every
     # figure is available in both vector (PDF) and raster (PNG) formats.

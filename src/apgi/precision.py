@@ -74,8 +74,8 @@ class OnlinePrecisionChannel:
 
     def __init__(self, dt: float = DT_DEFAULT, window: float = T_WINDOW_E,
                  eps_stab: float = EPS_STAB_DEFAULT, alpha_ema: float | None = None) -> None:
-        if not (dt > 0 and window > 0 and eps_stab > 0):
-            raise ValueError("dt, window and eps_stab must be positive")
+        if not all(math.isfinite(v) and v > 0 for v in (dt, window, eps_stab)):
+            raise ValueError("dt, window and eps_stab must be finite and positive")
         self.dt, self.window, self.eps_stab = dt, window, eps_stab
         self.alpha_ema = ema_alpha(dt, window) if alpha_ema is None else alpha_ema
         if not 0.0 < self.alpha_ema < 1.0:

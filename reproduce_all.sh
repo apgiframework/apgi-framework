@@ -10,7 +10,9 @@
 #   bash reproduce_all.sh --local      # use already-generated local seeds (verified)
 #   bash reproduce_all.sh --zenodo     # download a deposited copy (only once deposited)
 #
-# Requirements: apgi installed in the active Python environment.
+# Requirements: apgi installed in the active Python environment. Byte-identical
+# figures additionally need the pinned figure environment:
+#   pip install -r figures/requirements-figures.lock && pip install --no-deps -e .
 #   pip install -e ".[dev]"
 #   OR for exact-version reproducibility:
 #   conda env create -f environment.lock.yml && conda activate apgi && pip install -e ".[dev]"
@@ -103,13 +105,12 @@ python3 -I fixtures/generate_fixtures.py --check
 # ------------------------------------------------------------------
 echo ""
 echo "--- Step 4: figures ---"
-# Validate the committed v1.1 series first: it checks the v1.0 baseline PNGs
-# that the frozen v1.0 protocol scripts below regenerate.
+# Validate the committed v1.1 series, then rebuild every figure (v1.1 and all
+# 31 frozen v1.0 scripts) in a temporary mirror: v1.1 must match byte for byte,
+# v1.0 must be deterministic. Committed figures are never overwritten. Byte
+# identity needs figures/requirements-figures.lock (Python 3.11).
 python3 figures/v1_1/validate.py > /dev/null && echo "  v1.1 figure series: valid"
-for script in figures/v1_0/protocols/p[0-7]_*.py; do
-  echo "  $(basename "$script")…"
-  python3 "$script" --no-show
-done
+python3 figures/reproduce.py
 
 # ------------------------------------------------------------------
 # Step 5 — Bifurcation and somatic marker scripts

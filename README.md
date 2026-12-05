@@ -108,6 +108,10 @@ cd apgi-framework
 pip install -e ".[dev]"
 ```
 
+A built wheel (`python -m build`) carries the protocol lock and the specification bundle in
+`apgi/_bundle`, so `apgi.protocols.load_protocols()` and `apgi.spec_bundle.verify_bundle()` work in an
+installed package as in a checkout. `APGI_PROTOCOLS_DIR` and `APGI_SPEC_ROOT` still override both.
+
 ### Conda (HPC / clean-machine replication)
 
 ```bash
@@ -199,6 +203,18 @@ The **APGI 1.1 figure review series** is in [`figures/v1_1/`](figures/v1_1/READM
 ```bash
 python3 figures/v1_1/generate.py
 python3 figures/v1_1/validate.py
+```
+
+The series follows protocol specification 1.2.0. Every figure is checked for reproducibility by
+`python3 figures/reproduce.py` (also `make figures-check` and the CI job `figures-reproducible`): it
+rebuilds both series in a temporary mirror, requires every 1.1 export to match the committed bytes,
+and requires the 31 frozen 1.0 scripts to be deterministic. Byte-identical 1.1 rebuilds need the pinned
+figure environment:
+
+```bash
+python3.11 -m venv .venv-figures && . .venv-figures/bin/activate
+pip install -r figures/requirements-figures.lock && pip install --no-deps -e .
+python3 figures/reproduce.py
 ```
 
 Two quantitative panels (parameter recovery and sensitivity/robustness) are explicitly pending verified 1.1 analysis outputs; their current replacements describe the required analyses. The following commands reproduce the frozen **1.0** protocol figures in `figures/v1_0/`, not the 1.1 review series. Run `validate.py` first: it checks the committed 1.0 images that these scripts overwrite.

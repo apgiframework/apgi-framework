@@ -4,7 +4,7 @@ from style import *
 def build(protocols):
  def finish(fig,name,n,note=''):
   fig.subplots_adjust(top=.84,bottom=.16,wspace=.35,hspace=.65)
-  save(fig,name,'Prospective protocol schematic',f'Protocol {n}, specification 1.1.0. No observed outcomes. '+note)
+  save(fig,name,'Prospective protocol schematic',f'Protocol {n}, specification 1.2.0 (OSF Amendment 2). No observed outcomes. '+note)
  def title(fig,s):fig.suptitle(s,x=.04,ha='left',fontsize=15,weight='bold')
  def flow(ax,labels,colors=None):
   ax.set(xlim=(0,100),ylim=(0,100));ax.axis('off')
@@ -27,9 +27,9 @@ def build(protocols):
  axs[0].axvspan(0,.2,color=OI['verm'],alpha=.12);axs[0].set(xlim=(0,.65),xlabel='HEP–discrimination correlation r',title='A  Behavioral validity')
  axs[0].text(.03,.83,'Primary r > .35; p < .01\nIndependent replication N ≥30',fontsize=9)
  axs[0].text(.03,.24,'Evidence against requires the\n95% upper bound <.20 in\neach of two samples.',fontsize=9)
- axs[1].axvspan(15,30,color=OI['green'],alpha=.18);axs[1].axvline(15,color=OI['green']);axs[1].set(xlim=(0,30),xlabel='HEP increase versus placebo (%)',title='B  Pharmacological validity')
- axs[1].text(1,.83,'≥15% + d ≥.50 + BF10 ≥100',fontsize=9)
- axs[1].text(1,.24,'Central EEG engagement\nmust be locked and verified;\npupil change is insufficient.',fontsize=9)
+ axs[1].axvspan(.5,1.2,color=OI['green'],alpha=.18);axs[1].axvline(.5,color=OI['green']);axs[1].set(xlim=(0,1.2),xlabel='Paired HEP effect d, atomoxetine vs oral placebo',title='B  Pharmacological validity')
+ axs[1].text(.03,.83,'Decision arm: d ≥.50 + BF10 ≥100\nNo % criterion (Amendment 2, A2.2)',fontsize=9)
+ axs[1].text(.03,.18,'Pupil gate: resting pupil must rise\nvs oral placebo, else indeterminate.\nPhysostigmine arm (≥15%, central\nEEG engagement) is reported only.',fontsize=9)
  bound=np.sqrt(.02);axs[2].axvspan(-bound,bound,color=OI['orange'],alpha=.25)
  axs[2].set(xlim=(-.4,.5),xlabel='Within-participant HEP–aINS r',title='C  Anatomical validity')
  axs[2].axvline(.3,color=OI['green']);axs[2].text(-.38,.83,'Confirmation: r > .30',fontsize=9)
@@ -51,7 +51,7 @@ def build(protocols):
  c=np.linspace(0,1.8,400)
  for k,col in [(3,OI['gray']),(5,OI['orange']),(10,OI['blue']),(15,OI['green'])]:cx.plot(c,.05+.93*(1-np.exp(-np.log(2)*c**k)),color=col,label=f'k={k}')
  cx.set(xlabel='Linear contrast / illustrative c50',ylabel='Detection probability',title='Weibull shape k ≡ αpsy, not γsig');cx.legend(ncol=2,fontsize=8,frameon=False)
- finish(fig,'PRF2',1,'Curves illustrate shape only; Pred 1.E also requires interval and comparator evidence. QUEST count unresolved.')
+ finish(fig,'PRF2',1,'Curves illustrate shape only; Pred 1.E (Severity B) also requires interval and comparator evidence. Severity-A test: Pred 1.G. QUEST count unresolved.')
  # Same artwork for the corresponding legacy supplemental mapping.
  import shutil
  for ext in ['png','pdf','svg']:shutil.copyfile(OUT/f'PRF2.{ext}',OUT/f'P1S3.{ext}')
@@ -76,14 +76,14 @@ def build(protocols):
  RECORDS['P1S4']={**RECORDS['PRF4'],'note':'Shared Protocol 3 artwork (PRF4); replaces legacy Paper 1 Figure S4.'}
 
  fig,axs=plt.subplots(1,2,figsize=(12,5));title(fig,'Protocol 4 / State × interoceptive load crossover')
- axs[0].set(xlim=(-.6,1.6),ylim=(-.6,1.6),xticks=[0,1],xticklabels=['Rested','Depleted'],yticks=[0,1],yticklabels=['Neutral','High interoceptive'])
+ axs[0].set(xlim=(-.6,1.6),ylim=(-.6,1.6),xticks=[0,1],xticklabels=['Fed / rested','Depleted'],yticks=[0,1],yticklabels=['Neutral','High interoceptive'])
  for x in [0,1]:
   for y in [0,1]:
    axs[0].add_patch(Rectangle((x-.4,y-.4),.8,.8,fc='#E6F1F7' if y==0 else '#FBECE4',ec='white'))
-   axs[0].text(x,y,'d′ and P3b\nmeasured here',ha='center',va='center',fontsize=10)
+   axs[0].text(x,y,'c, d′ and P3b\nmeasured here',ha='center',va='center',fontsize=10)
  axs[0].set_title('Within-participant factorial contrast');axs[0].set_aspect('equal')
- flow(axs[1],[('Signed margin (Pred 4.A)',"Δ = depleted − rested\nΔd′extero − Δd′intero ≥ .15 × rested d′intero"),('Neural contrast (Pred 4.B)','Selective P3b reduction ≥1.5 μV\nRegistered interaction evidence required'),('Adjustment (Pred 4.C)','Trial pupil and block RMSSD are covariates\nAdjustment does not establish metabolic mediation')])
- finish(fig,'PRF5',4,'Enroll 64 / target 55 / minimum 48; two labs. Positive baseline d′ required for proportional margin.')
+ flow(axs[1],[('Criterion shift (Pred 4.A, A2.4)',"Δc = c(depleted) − c(fed) > 0; BF10 ≥100, p <.0167\nGlucose / β-hydroxybutyrate gate; looks at 55–90"),('Neural contrast (Pred 4.B)','Selective P3b reduction ≥1.5 μV\nRegistered interaction evidence required'),('Adjustment (Pred 4.C)','Trial pupil and block RMSSD are covariates\nAdjustment does not establish metabolic mediation')])
+ finish(fig,'PRF5',4,'Enroll 64 / target 55 / minimum 48; two labs. Pred 4.A sequential to 90 analyzable (ceiling 105).')
 
  fig,axs=plt.subplots(1,2,figsize=(12,5));title(fig,'Protocol 5 / Matched interventions and equivalence')
  flow(axs[0],[('aINS intervention','tFUS / dTMS hierarchy\nIndependent engagement gate + matched sham'),('Frontoparietal interventions','dlPFC / PPC TMS + registered reference\nUse direct dissociation contrasts'),('PCImax measurement','Separate resting pre/post probes\n≥150 clean pulses each; not task trials')])

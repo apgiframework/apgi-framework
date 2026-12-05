@@ -42,7 +42,7 @@ L 241.500812 283.745455
 L 241.500812 194.727273 
 L 152.482631 194.727273 
 z
-" clip-path="url(#p49309014af)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p9d2e8b2a92)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 152.482631 172.472727 
@@ -50,7 +50,7 @@ L 241.500812 172.472727
 L 241.500812 83.454545 
 L 152.482631 83.454545 
 z
-" clip-path="url(#p49309014af)" style="fill: #fbece4; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p9d2e8b2a92)" style="fill: #fbece4; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 263.755358 283.745455 
@@ -58,7 +58,7 @@ L 352.77354 283.745455
 L 352.77354 194.727273 
 L 263.755358 194.727273 
 z
-" clip-path="url(#p49309014af)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p9d2e8b2a92)" style="fill: #e6f1f7; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 263.755358 172.472727 
@@ -66,7 +66,7 @@ L 352.77354 172.472727
 L 352.77354 83.454545 
 L 263.755358 83.454545 
 z
-" clip-path="url(#p49309014af)" style="fill: #fbece4; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#p9d2e8b2a92)" style="fill: #fbece4; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -81,7 +81,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="196.991721" y="319.838594" transform="rotate(-0 196.991721 319.838594)">Rested</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="196.991721" y="319.838594" transform="rotate(-0 196.991721 319.838594)">Fed / rested</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -133,19 +133,19 @@ L 375.028085 306
 " style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_5">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(170.726878 236.396832)">d′ and P3b</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(164.799534 236.396832)">c, d′ and P3b</text>
     <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(159.15969 247.594645)">measured here</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(170.726878 125.124105)">d′ and P3b</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(164.799534 125.124105)">c, d′ and P3b</text>
     <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(159.15969 136.321918)">measured here</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(281.999605 236.396832)">d′ and P3b</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(276.072261 236.396832)">c, d′ and P3b</text>
     <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(270.432417 247.594645)">measured here</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(281.999605 125.124105)">d′ and P3b</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(276.072261 125.124105)">c, d′ and P3b</text>
     <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(270.432417 136.321918)">measured here</text>
    </g>
    <g id="text_9">
@@ -164,7 +164,7 @@ Q 494.82383 75.888 494.82383 78.336
 L 494.82383 131.376 
 Q 494.82383 133.824 497.673191 133.824 
 z
-" clip-path="url(#p772a5985c2)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pebb06c8d7e)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 497.673191 199.104 
@@ -177,7 +177,7 @@ Q 494.82383 141.168 494.82383 143.616
 L 494.82383 196.656 
 Q 494.82383 199.104 497.673191 199.104 
 z
-" clip-path="url(#p772a5985c2)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pebb06c8d7e)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 497.673191 264.384 
@@ -190,14 +190,14 @@ Q 494.82383 206.448 494.82383 208.896
 L 494.82383 261.936 
 Q 494.82383 264.384 497.673191 264.384 
 z
-" clip-path="url(#p772a5985c2)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pebb06c8d7e)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="503.371915" y="93.278437" transform="rotate(-0 503.371915 93.278437)">Signed margin (Pred 4.A)</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="503.371915" y="93.278437" transform="rotate(-0 503.371915 93.278437)">Criterion shift (Pred 4.A, A2.4)</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(503.371915 116.998594)">Δ = depleted − rested</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(503.371915 129.128203)">Δd′extero − Δd′intero ≥ .15 × rested d′intero</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(503.371915 116.998594)">Δc = c(depleted) − c(fed) &gt; 0; BF10 ≥100, p &lt;.0167</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(503.371915 129.212578)">Glucose / β-hydroxybutyrate gate; looks at 55–90</text>
    </g>
    <g id="text_12">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="503.371915" y="158.558437" transform="rotate(-0 503.371915 158.558437)">Neural contrast (Pred 4.B)</text>
@@ -221,14 +221,14 @@ z
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="388.718906" transform="rotate(-0 10.8 388.718906)">APGI 1.1  /  PRF5  /  Prospective protocol schematic</text>
   </g>
   <g id="text_18">
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="403.118906" transform="rotate(-0 10.8 403.118906)">Protocol 4, specification 1.1.0. No observed outcomes. Enroll 64 / target 55 / minimum 48; two labs. Positive baseline d′ required for proportional margin.</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #59636f" x="10.8" y="403.118906" transform="rotate(-0 10.8 403.118906)">Protocol 4, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Enroll 64 / target 55 / minimum 48; two labs. Pred 4.A sequential to 90 analyzable (ceiling 105).</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p49309014af">
+  <clipPath id="p9d2e8b2a92">
    <rect x="130.228085" y="61.2" width="244.8" height="244.8"/>
   </clipPath>
-  <clipPath id="p772a5985c2">
+  <clipPath id="pebb06c8d7e">
    <rect x="494.82383" y="61.2" width="284.93617" height="244.8"/>
   </clipPath>
  </defs>

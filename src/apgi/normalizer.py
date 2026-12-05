@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 from numpy.typing import NDArray
 
@@ -24,6 +26,8 @@ class APGINormalizer:
     def __init__(self, method: str = "zscore", epsilon: float = 1e-8) -> None:
         if method not in ("zscore", "minmax"):
             raise ValueError(f"method must be 'zscore' or 'minmax', got {method!r}")
+        if not (isinstance(epsilon, (int, float)) and math.isfinite(epsilon) and epsilon > 0):
+            raise ValueError(f"epsilon must be finite and positive, got {epsilon!r}")
         self.method = method
         self.epsilon = epsilon
         self._loc: float | None = None

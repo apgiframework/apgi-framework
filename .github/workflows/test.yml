@@ -75,16 +75,13 @@ jobs:
           name: validation-evidence-py${{ matrix.python-version }}
           path: evidence-ci/
 
-      # Before the smoke tests: validate.py checks the committed v1.0 baseline
-      # PNGs, which the legacy scripts below overwrite.
       - name: Validate v1.1 figure series
         run: python figures/v1_1/validate.py
 
-      - name: Figure smoke tests (frozen v1.0 protocol figures)
-        run: |
-          for script in figures/v1_0/protocols/p[0-7]_*.py; do
-            python "$script" --no-show
-          done
+      # All 31 frozen v1.0 scripts rebuild in a temporary mirror (nothing is
+      # overwritten) and must give identical bytes on two runs.
+      - name: "Gate: v1.0 figures regenerate deterministically"
+        run: python figures/reproduce.py --series v1_0
 
       - name: Validate protocol 1.2 release
         run: python scripts/validate_protocols.py
@@ -102,6 +99,53 @@ jobs:
             notebooks/protocol6_ignition_ieeg.ipynb \
             notebooks/protocol7_doc_biomarker.ipynb \
             --tb=short -q
+
+  # Every v1.1 figure must rebuild byte for byte from the committed code. Byte
+  # identity needs the pinned figure environment, not the unpinned dev install.
+  figures-reproducible:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the pinned figure environment
+        run: |
+          pip install -r figures/requirements-figures.lock
+          pip install --no-deps -e .
+
+      - name: "Gate: v1.1 figure series rebuilds byte for byte"
+        run: python figures/reproduce.py --series v1_1
+
+  # An installed wheel must carry the protocol lock and specification bundle
+  # (setup.py copies them into apgi/_bundle); tested outside the checkout.
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build sdist and wheel (wheel built from the sdist)
+        run: pip install build && python -m build
+
+      - name: "Gate: installed wheel loads the protocols and verifies the bundle"
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install dist/*.whl
+          cd /tmp && /tmp/wheel-env/bin/python -c "
+          from apgi.protocols import load_protocols
+          from apgi.spec_bundle import verify_bundle
+          protocols = load_protocols()
+          assert sum(len(d['sub_predictions']) for d in protocols.values()) == 41
+          print('protocols:', len(protocols), '| bundle:', verify_bundle())
+          "
 
   # REP-002: same-seed repeat runs and fixture parity on the second declared
   # platform (macOS ARM64). Linux x86-64 runs in the job above.

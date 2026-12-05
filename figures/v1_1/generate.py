@@ -81,8 +81,8 @@ card(ax,52,0,48,36,'Landauer: erasure consistency floor','Full reset: ~13–27 b
 save(fig,'P1F3','Derivation schematic','Paper 1 §4.6; Paper 4 Fig 1. Standard-state ATP conversion; κ and whole-event erasure ratio are distinct.')
 runpy.run_path(str(ROOT/'f_p1f4.py'))
 rows=[['Tier 3\nComputational','Protocols 2–3',wrap('Human model comparison; anticipation and precision-gain pathway',32),wrap('Prediction-specific model evidence; a single nonsignificant test is not framework falsification.',48)],
- ['Tier 2\nInformation-\ntheoretic','Protocol 1',wrap('Cardiac gating and behavioral Weibull shape k; distinct from intrinsic sigmoid gain.',32),wrap('Pred 1.E: 95% interval lower ≥10 AND ΔAIC >10; opposing or intermediate outcomes remain indeterminate.',48)],
- ['Tier 1\nThermodynamic','Protocol 4;\nmatched calibration',wrap('State × load interactions; κ remains uncalibrated.',32),wrap('Signed 15% d′ margin and registered evidence; covariate adjustment is not metabolic mediation.',48)]]
+ ['Tier 2\nInformation-\ntheoretic','Protocol 1',wrap('Cardiac gating and behavioral Weibull shape k; distinct from intrinsic sigmoid gain.',32),wrap('Pred 1.E (Severity B): 95% interval lower ≥10 AND ΔAIC >10; Severity-A test is Pred 1.G, no-report bimodality.',48)],
+ ['Tier 1\nThermodynamic','Protocol 4;\nmatched calibration',wrap('Metabolic-state criterion shift; κ remains uncalibrated.',32),wrap('Pred 4.A: Δc > 0 with BF₁₀ ≥100 after the glucose / β-hydroxybutyrate gate; covariate adjustment is not metabolic mediation.',48)]]
 table('Epistemic tiers and their tests',['Tier','Design','Quantity','Decision context'],rows,[.13,.17,.30,.40],'P1F5',note='Protocol 0 gates HEP-dependent claims. Full interval rules and unresolved locks remain in protocols/*.json.')
 
 for name,title,items in [

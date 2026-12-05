@@ -145,6 +145,32 @@ def _non_negative(name: str, value: float) -> float:
     return number
 
 
+#: CFG-CORE parameters that must be strictly positive: timescales, the sigmoid
+#: steepness, the hazard rate, the precision normalizers and clamp, the
+#: numerical stabilizer (SSOT §6.1).
+_POSITIVE_PARAMS = ("dt", "tau_S", "tau_theta", "tau_ref", "gamma_sig", "r_max",
+                    "pi_bar_e", "pi_bar_i", "pi_min", "pi_max", "T_e", "T_i", "eps_stab")
+
+
+def _resolve_params(params: dict | None) -> dict:
+    """Merge *params* over :data:`CORE_DEFAULTS` and reject NaN/±inf (TC-13).
+
+    Every numeric CFG-CORE value must be a finite real number, and the
+    quantities in ``_POSITIVE_PARAMS`` must be positive, so a non-finite or
+    impossible configuration fails before any step runs instead of producing
+    results (for example a NaN β_5HT that silently suppresses every ignition).
+    """
+    p = {**CORE_DEFAULTS, **(params or {})}
+    for name in CORE_DEFAULTS:
+        p[name] = _finite(f"params[{name!r}]", p[name])
+    for name in _POSITIVE_PARAMS:
+        if not p[name] > 0:
+            raise ValueError(f"params[{name!r}] must be positive, got {p[name]!r}")
+    if p["pi_min"] > p["pi_max"]:
+        raise ValueError("params['pi_min'] must not exceed params['pi_max']")
+    return p
+
+
 def _positive(name: str, value: float) -> float:
     number = _finite(name, value)
     if number <= 0:
@@ -197,7 +223,7 @@ def ema_update(mu: float, sigma2: float, eps: float, alpha_ema: float) -> tuple[
 
 def prec_clamp(x: float, lo: float = PI_MIN, hi: float = PI_MAX) -> float:
     """Hard precision clamp [Π_min, Π_max], applied after every modulation step."""
-    return max(lo, min(hi, _finite("precision", x)))
+    return max(_finite("lo", lo), min(_finite("hi", hi), _finite("precision", x)))
 
 
 def precision_from_variance(sigma2: float, eps_stab: float = EPS_STAB,
@@ -220,6 +246,7 @@ def ne_clamp(gamma_NE: float, g_NE: float, bound: float = NE_SUBDOMINANCE_LIMIT)
     Applied once per step before either NE pathway reads g_NE.
     """
     gamma_NE, g_NE = _finite("gamma_NE", gamma_NE), _non_negative("g_NE", g_NE)
+    bound = _non_negative("bound", bound)
     return g_NE if abs(gamma_NE) * g_NE <= bound else bound / abs(gamma_NE)
 
 
@@ -263,7 +290,7 @@ def da_bias(z_i: float, beta_DA: float = BETA_DA_DEFAULT) -> float:
 # ---------------------------------------------------------------------------
 def excess(z: float, m0: float = M0) -> float:
     """EQ-EXCESS-1: |z|_ex = |z| − m₀ (stimulus-free mean 0 for standard-normal z)."""
-    return abs(_finite("z", z)) - m0
+    return abs(_finite("z", z)) - _finite("m0", m0)
 
 
 def drive(pi_rel_e: float, z_e: float, pi_rel_i: float, z_i_eff: float, m0: float = M0) -> float:
@@ -485,12 +512,12 @@ def core_params(**overrides: float) -> dict:
     unknown = set(overrides) - set(CORE_DEFAULTS)
     if unknown:
         raise KeyError(f"unknown CFG-CORE parameters: {sorted(unknown)}")
-    return {**CORE_DEFAULTS, **overrides}
+    return _resolve_params(overrides)
 
 
 def core_state(params: dict | None = None) -> dict:
     """Initial state: μ(0) = 0, Σ(0) = 1 (EQ-EMA-1/2), θ = θ₀, S = 0, r = 0, empty reference windows."""
-    p = {**CORE_DEFAULTS, **(params or {})}
+    p = _resolve_params(params)
     return dict(S=0.0, theta=float(p["theta0"]), r=0.0, B_prev=0, xhat_e=0.0, xhat_i=0.0,
                 mu_e=0.0, s2_e=1.0, mu_i=0.0, s2_i=1.0, ref_e=[], ref_i=[])
 
@@ -514,7 +541,7 @@ def core_step(state: dict, x_e: float, x_i: float, params: dict | None = None,
     which integrates errors up to t − 1 (SSOT §10).
     """
     x_e, x_i, u = _finite("x_e", x_e), _finite("x_i", x_i), _finite("u", u)
-    p = {**CORE_DEFAULTS, **(params or {})}
+    p = _resolve_params(params)
     if not step_rule(p["dt"], p["tau_S"], p["tau_theta"]):
         raise ValueError("EQ-STEP-1 violated: dt must be <= min(tau_S, tau_theta)/10")
     try:
@@ -624,8 +651,8 @@ def simulate(n_steps: int, params: dict | None = None, seed: int = 0,
     xe = rng.standard_normal(n_steps) if x_e is None else np.asarray(x_e, dtype=float)
     xi = rng.standard_normal(n_steps) if x_i is None else np.asarray(x_i, dtype=float)
     draws = rng.random(n_steps)
-    _, logs, report = run_core(xe, xi, draws, params)
-    p = {**CORE_DEFAULTS, **(params or {})}
+    p = _resolve_params(params)
+    _, logs, report = run_core(xe, xi, draws, p)
     B = np.array([lg["B"] for lg in logs], dtype=int)
     return {
         "S": np.array([lg["S_decided"] for lg in logs]),

@@ -121,6 +121,13 @@ def generate_synthetic_data(
         dict with keys: pi_e, z_e, z_i, C_t, V_t, M_hat, S_t_observed,
         theta_t_series, ignition (all of length *n_trials*).
     """
+    true = {"theta_0_true": theta_0_true, "tau_S_true": tau_S_true, "pi_i_true": pi_i_true,
+            "beta_sm_true": beta_sm_true, "gamma_sig_true": gamma_sig_true, "noise_sd": noise_sd}
+    for name, value in true.items():  # TC-13: no silent NaN/±inf generating parameters
+        if isinstance(value, bool) or not isinstance(value, (int, float, np.floating)) or not math.isfinite(value):
+            raise ValueError(f"{name} must be a finite real number, got {value!r}")
+    if not (tau_S_true > 0 and gamma_sig_true > 0 and pi_i_true >= 0 and noise_sd >= 0):
+        raise ValueError("tau_S_true and gamma_sig_true must be positive; pi_i_true and noise_sd non-negative")
     d = {**DESIGN, **(design or {}), "noise_sd": noise_sd}
     rng = np.random.default_rng(seed)
     data = {

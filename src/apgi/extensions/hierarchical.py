@@ -88,6 +88,14 @@ class HierarchicalLevel:
         beta_k: float = 0.1,
         eta_k: float = 0.05,
     ) -> None:
+        values = {"pi_e": pi_e, "pi_i": pi_i, "theta_star": theta_star, "tau_int": tau_int,
+                  "tau_theta": tau_theta, "tau_ign": tau_ign, "kappa_coupling": kappa_coupling,
+                  "beta_k": beta_k, "eta_k": eta_k}
+        bad = [k for k, v in values.items() if not np.isfinite(v)]
+        if bad:
+            raise ValueError(f"HierarchicalLevel parameters must be finite: {bad}")
+        if not (tau_int > 0 and tau_theta > 0 and tau_ign > 0):
+            raise ValueError("tau_int, tau_theta and tau_ign must be positive")
         self.level_id = level_id
         self.n_units = n_units
         self.pi_e = pi_e
