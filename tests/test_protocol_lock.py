@@ -40,7 +40,7 @@ def _rehash(folder: pathlib.Path) -> None:
 
 def test_untouched_set_verifies_and_loads():
     lock = verify_lock(ROOT / "protocols")
-    assert lock["release"] == "1.1.0"
+    assert lock["release"] == "1.2.0"
     protocols = load_protocols(ROOT / "protocols")
     assert tuple(protocols) == EXPECTED_PROTOCOL_IDS
 
@@ -99,7 +99,7 @@ def test_malformed_or_incomplete_definitions_rejected_atomically(protocol_copy, 
 def test_incompatible_version_rejected(protocol_copy):
     path = protocol_copy / "protocol_2_somatic_agent_sim.json"
     data = json.loads(path.read_text())
-    data["version"] = "1.2.0"
+    data["version"] = "1.1.0"
     path.write_text(json.dumps(data))
     _rehash(protocol_copy)
     with pytest.raises(ProtocolValidationError):

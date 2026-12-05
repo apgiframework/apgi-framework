@@ -122,8 +122,8 @@ entries:
     requirement: PRO-001
     non_waivable: true
     severity: critical
-    title: "Registered reduced specification (MV-PROTOCOL-REDUCED-1) is not implemented; protocol bundle 1.1.0 not reconciled to Protocol v1.2"
-    impact: "apgi.core implements MV-CORE-SSOT-1, which now shares the registered reduced form's excess drive and seconds-based τ_θ but still differs in the threshold forcing (registered c_θ and additive γ_NE,θ·NE versus η_θ(C − V), δ_reset·B and the read-out NE factor; mapping in CL-47) and in the precision-adaptation ODE. It cannot produce confirmatory protocol results. The protocols (release 1.1.0) stay governed by the OSF registration (SSOT §3.1 rank 1) until Amendment 2 (B-14) is filed; notebooks/protocol2_somatic_agent_sim.ipynb therefore keeps the registered v1.1 agent threshold via apgi.legacy_v11."
+    title: "Registered reduced specification (MV-PROTOCOL-REDUCED-1) is not implemented; protocol bundle 1.2.0 awaits the OSF Amendment 2 DOI"
+    impact: "apgi.core implements MV-CORE-SSOT-1, which now shares the registered reduced form's excess drive and seconds-based τ_θ but still differs in the threshold forcing (registered c_θ and additive γ_NE,θ·NE versus η_θ(C − V), δ_reset·B and the read-out NE factor; mapping in CL-47) and in the precision-adaptation ODE. It cannot produce confirmatory protocol results. The protocols are release 1.2.0 (2026-12-04): Amendment 2 keeps the registered §1.5 forms for fitting and maps them to the core (A2-E35, A2-E41, A2-E52; CL-47), so notebooks/protocol2_somatic_agent_sim.ipynb keeps the registered agent threshold via apgi.legacy_v11. Until Amendment 2 is filed (B-14), the registered Amendment 1 wording governs every changed rule."
     compensating_controls: "apgi.model_variants.map_parameters and apgi.registration label any protocol analysis through the core model exploratory."
     remediation: "Approve the protocol-to-implementation map; implement or formally exclude the reduced specification in the A03 profile."
     owner: Scientific authority

@@ -163,7 +163,7 @@ def test_every_prediction_traces_to_equation_code_protocol_evidence():
     evidence = {e["id"] for e in yaml.safe_load((ROOT / "traceability/evidence-map.yaml").read_text())["evidence"]}
     claims = {c["id"] for c in yaml.safe_load((ROOT / "specifications/claims/claim-register.yaml").read_text())["claims"]}
     rules = {r["id"] for r in yaml.safe_load((ROOT / "specifications/model/decision-rule-registry.yaml").read_text())["entries"]}
-    assert len(preds) == 40
+    assert len(preds) == 41  # OSF Table 19 (40) + Amendment 2 Pred 1.G
     for p in preds:
         assert p["equations"] and p["code"] and p["protocol_file"]
         assert p["evidence"] in evidence and p["claim"] in claims and p["decision_rule"] in rules

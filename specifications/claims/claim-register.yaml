@@ -139,7 +139,10 @@ claims:
   protocol_id: APGI-P00
   prediction_id: PRED-P00-0A
 - id: CLM-0102
-  statement: Physostigmine (ACh) increases HEP amplitude
+  statement: 'HEP amplitude rises under the channel-consistent noradrenergic manipulation of Πⁱ_eff (atomoxetine
+    vs oral placebo). Pred 0.B keeps its channel-specific meaning: HEP indexes Πⁱ when HEP rises under
+    the noradrenergic manipulation. The physostigmine arm stays and is reported as a test of HEP sensitivity
+    to cholinergic gain.'
   source: protocols/protocol_0_hep_proxy_validation.json Pred 0.B; APGI Paper 1
   epistemic_tier: computational
   status: speculative
@@ -204,6 +207,16 @@ claims:
   status_basis: registered secondary prediction; no empirical result in this repository
   protocol_id: APGI-P01
   prediction_id: PRED-P01-1F
+- id: CLM-0117
+  statement: 'Bimodality of late sustained activity around threshold, with no task (Sergent et al., 2021):
+    on task-irrelevant visual targets at each participant''s c₅₀, the per-trial late-window output of
+    a seen-versus-unseen decoder is bimodal. Severity-A neural steepness test (new code; A2.3).'
+  source: protocols/protocol_1_cardiac_eeg.json Pred 1.G; APGI Paper 1
+  epistemic_tier: computational
+  status: speculative
+  status_basis: registered confirmatory prediction; no empirical result in this repository
+  protocol_id: APGI-P01
+  prediction_id: PRED-P01-1G
 - id: CLM-0121
   statement: Full APGI agents converge within 50–80 trials (matching human IGT)
   source: protocols/protocol_2_somatic_agent_sim.json Pred 2.A; APGI Paper 1
@@ -298,8 +311,10 @@ claims:
   protocol_id: APGI-P03
   prediction_id: PRED-P03-3D
 - id: CLM-0141
-  statement: Metabolic depletion selectively elevates θₜ for high-interoceptive-load stimuli, reducing
-    d′ disproportionately compared to neutral exteroceptive stimuli.
+  statement: 'Under metabolic depletion the decision criterion shifts conservatively and uniformly across
+    stimulus types. A State × Load interaction counts for APGI only through a written channel-specific
+    term (re-registered in Amendment 2 A2.4: the registered selective d′ prediction is a pattern the core
+    equations cannot produce).'
   source: protocols/protocol_4_metabolic_crossover.json Pred 4.A; APGI Paper 1
   epistemic_tier: computational
   status: speculative
@@ -422,9 +437,8 @@ claims:
   protocol_id: APGI-P07
   prediction_id: PRED-P07-7A
 - id: CLM-0172
-  statement: HEP amplitude discriminates MCS from VS/UWS at group level; and HEP–PCI double dissociation
-    from DMN connectivity confirms that the dual biomarker captures mechanisms (interoceptive precision,
-    global ignition) beyond standard DMN-based consciousness markers
+  statement: HEP–PCI double dissociation from DMN connectivity confirms that the dual biomarker captures
+    mechanisms (interoceptive precision, global ignition) beyond standard DMN-based consciousness markers
   source: protocols/protocol_7_doc_biomarker.json Pred 7.B; APGI Paper 3
   epistemic_tier: computational
   status: speculative

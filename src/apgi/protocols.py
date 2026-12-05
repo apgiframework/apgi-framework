@@ -48,7 +48,7 @@ __all__ = [
     "canonical_json",
 ]
 
-EXPECTED_RELEASE = "1.1.0"
+EXPECTED_RELEASE = "1.2.0"
 EXPECTED_PROTOCOL_IDS = tuple(f"APGI-P0{n}" for n in range(8))
 LOCK_ANCHOR: Mapping[str, Any] = MappingProxyType(
     {"type": "OpenTimestamps", "proof": None, "status": "pending (DEV-0002)"}

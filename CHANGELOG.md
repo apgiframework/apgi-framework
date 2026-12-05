@@ -64,6 +64,50 @@ Model variant `MV-CORE-SSOT-1` (model_version 1.2.0) replaces `MV-CORE-DISCRETE-
   fingerprints verified). Not SSOT v1.2 conformant; do not use for new work.
 - DEV-0001 and DEV-0009 are remediated in code and await approval.
 
+### Protocol specification release 1.2.0 — OSF Amendment 2 (breaking)
+
+`protocols/` now holds protocol specification release 1.2.0, byte-identical to the
+APGI-Protocols-JSON 1.2.0 build (MANIFEST.json release 1.2.0, prepared 2026-12-03).
+It carries OSF Amendment 2 (prepared 2026-11-30; filing on osf.io/yk29g planned for
+2026-12-04). Every file records `filing_status: pending` and `doi: null`; until the
+filing, the registered Amendment 1 wording governs every changed rule.
+
+#### Changed
+- 41 predictions: OSF Table 19's 40 plus **Pred 1.G** (Severity A, no-report neural
+  bifurcation). Pred 1.E moves to Severity B. Every prediction carries its Table 15
+  severity tier.
+- **Pred 0.B** decides on the noradrenergic arm (atomoxetine vs oral placebo, pupil
+  manipulation gate); the physostigmine arm is reported (A2.2, R4).
+- **Pred 4.A** is a uniform conservative criterion shift Δc with a glucose and
+  β-hydroxybutyrate manipulation gate and a sequential Bayes plan (A2.4, R8).
+- **Pred 2.C** decides on the median within-seed Kendall τ; the ≥ 75 % leading
+  fraction is a summary (A2-E21, A2-E22). Pred 5.A, 5.B and 6.C rules corrected.
+- Registered forms carry the A2-E35, A2-E41 and A2-E52 mapping notes to the SSOT v1.2
+  core; A2-E52 is proved in apgi-lean (claim CL-47).
+- `apgi.protocols.EXPECTED_RELEASE` and `scripts/validate_protocols.py` accept release
+  1.2.0 only. The validator is the Amendment 2 build's: it also checks the amendment
+  record, the filed-DOI rule, the `amended_by` basis of every changed field, the
+  mapping notes and the 41-prediction count.
+- Registries, traceability and `bundle/SHA256SUMS` regenerated: Pred 1.G is traced
+  (PRED-P01-1G, CLM-0117); every decision-rule hash changes; new observables for the
+  atomoxetine arm, the pupil gate, the cardiac control, the 1.G decoder output,
+  criterion c and the metabolic gate (Protocol 4 observable IDs shift by one).
+- Notebooks follow specification 1.2.0. Protocol 0 simulates the noradrenergic decision
+  arm through g_NE in EQ-PREC-SM-1 and reports the cholinergic arm; Protocol 4
+  simulates the criterion shift with its sequential plan, generated from a scalar θ
+  (SSOT §16.1), which leaves the selective 4.B and 4.C interactions unsupported (R8);
+  Protocol 2 applies the amended 2.C rule.
+
+#### Added
+- `scripts/set_amendment_doi.py` records the filed Amendment 2 DOI in every protocol
+  file and regenerates MANIFEST.json and VALIDATION.json.
+- Amendment 2 guard tests (pending amendment without DOI, filed amendment with DOI,
+  Pred 1.G membership, required severity, mapping notes).
+
+#### Unchanged
+- The synthetic seed datasets stay the v1.1.0 release record
+  (`data/seeds/seed_manifest.json`, protocol specification 1.1.0).
+
 ### APGI-VAL-SPEC-1.2 conformance tooling
 
 APGI-VAL-SPEC-1.2 conformance tooling for apgi-framework (A03); change record

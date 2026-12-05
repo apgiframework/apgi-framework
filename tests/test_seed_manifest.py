@@ -29,11 +29,14 @@ def _checksums() -> dict[str, str]:
     return out
 
 
-def test_manifest_release_matches_protocols(manifest):
+def test_manifest_is_frozen_v11_record(manifest):
+    # The seeds are the v1.1.0 release record, generated with apgi.legacy_v11 against
+    # protocol specification 1.1.0. The live protocols are 1.2.0 (OSF Amendment 2), so a
+    # result computed from the seeds needs a versioned v1.2 rerun before citation (SSOT §10.1).
     assert manifest["release"] == "1.1.0"
     assert manifest["protocol_specification"] == "1.1.0"
     for f in sorted((ROOT / "protocols").glob("protocol_*.json")):
-        assert json.loads(f.read_text())["version"] == manifest["protocol_specification"]
+        assert json.loads(f.read_text())["version"] == "1.2.0"
 
 
 def test_manifest_covers_every_registered_dataset(manifest):

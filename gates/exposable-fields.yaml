@@ -18,7 +18,7 @@ fields:
 - field: OBS-P00-04
   registry_id: OBS-P00-04
   exposure_class: model_free_index
-  label: Drug-placebo HEP percentage change and paired effect size
+  label: Physostigmine-saline HEP percentage change and paired effect size (cholinergic-gain test, reported)
 - field: OBS-P00-05
   registry_id: OBS-P00-05
   exposure_class: model_free_index
@@ -27,6 +27,18 @@ fields:
   registry_id: OBS-P00-06
   exposure_class: model_free_index
   label: Within-participant aINS BOLD–HEP slope and pooled association
+- field: OBS-P00-07
+  registry_id: OBS-P00-07
+  exposure_class: model_free_index
+  label: Atomoxetine-oral placebo paired HEP effect size d and BF₁₀ (Pred 0.B decision arm)
+- field: OBS-P00-08
+  registry_id: OBS-P00-08
+  exposure_class: model_free_index
+  label: Resting pupil diameter change vs oral placebo before the HEP task (atomoxetine manipulation gate)
+- field: OBS-P00-09
+  registry_id: OBS-P00-09
+  exposure_class: model_free_index
+  label: R- and T-wave amplitude and mean heart rate per condition (registered cardiac control b)
 - field: OBS-P01-01
   registry_id: OBS-P01-01
   exposure_class: model_free_index
@@ -55,6 +67,11 @@ fields:
   registry_id: OBS-P01-07
   exposure_class: model_free_index
   label: VAN 150–250 ms, secondary
+- field: OBS-P01-08
+  registry_id: OBS-P01-08
+  exposure_class: model_free_index
+  label: Per-trial late-window (250–500 ms) seen-versus-unseen decoder output in the no-report block;
+    per-participant bimodality class (Pred 1.G)
 - field: OBS-P02-01
   registry_id: OBS-P02-01
   exposure_class: model_free_index
@@ -106,23 +123,33 @@ fields:
 - field: OBS-P04-01
   registry_id: OBS-P04-01
   exposure_class: model_free_index
-  label: Signal x State x Load coefficient indexing d-prime interaction
+  label: Criterion c (response-bias term of the trial-level probit GLMM) and Δc = c(depleted) − c(fed)
+    (Pred 4.A, A2.4)
 - field: OBS-P04-02
   registry_id: OBS-P04-02
   exposure_class: model_free_index
-  label: Signed delta_dprime_extero-minus-intero
+  label: Signal x State x Load coefficient indexing d-prime interaction
 - field: OBS-P04-03
   registry_id: OBS-P04-03
   exposure_class: model_free_index
-  label: State x Load interaction on P3b, 250–500 ms
+  label: Signed delta_dprime_extero-minus-intero (v1.1 Pred 4.A margin; descriptive in v1.2)
 - field: OBS-P04-04
   registry_id: OBS-P04-04
   exposure_class: model_free_index
-  label: Interaction attenuation after arousal covariates
+  label: State x Load interaction on P3b, 250–500 ms
 - field: OBS-P04-05
   registry_id: OBS-P04-05
   exposure_class: model_free_index
+  label: Interaction attenuation after arousal covariates
+- field: OBS-P04-06
+  registry_id: OBS-P04-06
+  exposure_class: model_free_index
   label: Exploratory vigilance-timescale measures, pending mechanistic recovery model
+- field: OBS-P04-07
+  registry_id: OBS-P04-07
+  exposure_class: model_free_index
+  label: Capillary glucose and β-hydroxybutyrate at session onset and end (manipulation gate; β-hydroxybutyrate
+    covariate)
 - field: OBS-P05-01
   registry_id: OBS-P05-01
   exposure_class: model_free_index

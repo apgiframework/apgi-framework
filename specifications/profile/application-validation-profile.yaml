@@ -11,7 +11,7 @@ component: {id: A03, name: apgi-framework, repository: "github.com/apgiframework
 release_owner: "Not appointed (repository maintainer acts as Solo Developer)"
 supported_versions:
   package: "apgi-framework 1.2.x (pyproject.toml)"
-  protocol_bundle: "1.1.0 (protocols/MANIFEST.json) — governed by the OSF registration until Amendment 2; reconciliation with the SSOT v1.2 core open (DEV-0008)"
+  protocol_bundle: "1.2.0 (protocols/MANIFEST.json) — carries OSF Amendment 2 (filing pending, B-14); registered reduced form not implemented (DEV-0008)"
   model_variant: "MV-CORE-SSOT-1 model_version 1.2.0 (APGI SSOT v1.2); MV-CORE-DISCRETE-1 1.0.0 deprecated (apgi.legacy_v11)"
   fixtures: "fixtures/ssot-v1.2 (apgi-lean golden vectors) for apgi.core; fixtures/ generator 1.0.0 (provisional) for apgi.legacy_v11"
 declared_protocol_definitions:

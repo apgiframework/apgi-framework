@@ -15,7 +15,7 @@
 
 This repository is the companion code release for the paper series above.
 Figure scripts are in `figures/` (current 1.1 series in `figures/v1_1/`, frozen 1.0 figures in `figures/v1_0/`) and `scripts/`.
-The library implements APGI v1.2 (SSOT v1.2). Version 1.1 protocol specifications are in `protocols/`. The OSF project is [osf.io/t5hcq](https://osf.io/t5hcq); the registration is [osf.io/yk29g](https://osf.io/yk29g) (base registration August 24, 2026; Amendment 1, October 22, 2026).
+The library implements APGI v1.2 (SSOT v1.2). The protocol specifications in `protocols/` are release 1.2.0, which carries OSF Amendment 2 (filing pending; see below). The OSF project is [osf.io/t5hcq](https://osf.io/t5hcq); the registration is [osf.io/yk29g](https://osf.io/yk29g) (base registration August 24, 2026; Amendment 1, October 22, 2026).
 
 ### Project links
 
@@ -168,9 +168,11 @@ from apgi.extensions.hierarchical  import APGIHierarchy
 
 ## Notebooks
 
-Interactive walkthroughs are in `notebooks/`. The protocol notebooks follow protocol specification **v1.1.0**, which stays
-governed by the OSF registration until Amendment 2 (SSOT §3.1; DEV-0008). The Protocol 2 agent therefore keeps its
-registered v1.1 threshold through `apgi.legacy_v11`. The notebooks read
+Interactive walkthroughs are in `notebooks/`. The protocol notebooks follow protocol specification **v1.2.0**
+(OSF Amendment 2). Amendment 2 keeps the registered §1.5 forms for fitting and maps them to the SSOT v1.2 core
+(A2-E35, A2-E41, A2-E52), so the Protocol 2 agent keeps its registered threshold through `apgi.legacy_v11` (DEV-0008).
+The Protocol 0 notebook simulates the noradrenergic Pred 0.B decision arm and reports the physostigmine arm; the
+Protocol 4 notebook simulates the re-registered Pred 4.A criterion shift with its sequential plan. The notebooks read
 design counts and decision thresholds directly from `protocols/*.json`, and they classify each prediction as CONFIRMED,
 FALSIFIED or INDETERMINATE (failing to confirm is not falsification). All data are synthetic.
 
@@ -268,12 +270,12 @@ close(fid)
 
 ## Experimental protocols
 
-The eight protocol specifications use version `1.1.0` (protocol release version). They contain 40 prediction records. Source conflicts and pending analysis locks are documented in `protocols/CHANGELOG.md`; JSON validation does not establish empirical validation or study readiness.
+The eight protocol specifications use version `1.2.0` (protocol release version), built from release 1.1.0 by OSF Amendment 2 (prepared 30 November 2026; filing on osf.io/yk29g planned for 4 December 2026). They contain 41 prediction records: OSF Table 19's 40 plus Pred 1.G. Every changed field keeps its 1.1.0 text under `v1_1_text` and names its basis under `amended_by`; `protocols/AMENDMENT-2-TRACE.json` lists each edit. Until the filing, `filing_status` is `pending`, `doi` is `null`, and the registered Amendment 1 wording governs every changed rule. After the filing, record the DOI with `python scripts/set_amendment_doi.py protocols --doi <DOI> --filed <YYYY-MM-DD>` and rerun `make specs`. Source conflicts and pending analysis locks are documented in `protocols/CHANGELOG.md`; JSON validation does not establish empirical validation or study readiness.
 
 | File | Paradigm | Predictions |
 | :--- | :--- | :--- |
 | `protocol_0_hep_proxy_validation.json` | HEP proxy validation | 0.A–C |
-| `protocol_1_cardiac_eeg.json` | Cardiac EEG | 1.A–F |
+| `protocol_1_cardiac_eeg.json` | Cardiac EEG | 1.A–G |
 | `protocol_2_somatic_agent_sim.json` | Somatic agent simulation | 2.A–G |
 | `protocol_3_anticipation_fmri.json` | Anticipation fMRI | 3.A–D |
 | `protocol_4_metabolic_crossover.json` | Metabolic crossover | 4.A–C |
@@ -323,7 +325,7 @@ See [`docs/validation/README.md`](docs/validation/README.md) for the full map.
 | Conformance tests | `tests/test_ssot_v12_core.py` (TC-05, 06, 07, 09–14, 17, 18; §10.1 prohibited forms) |
 | Registries | `specifications/model/parameter-registry.yaml`, `equations.yaml` (SSOT equation IDs) |
 | Legacy | `apgi.legacy_v11` and `MV-CORE-DISCRETE-1` (deprecated): v1.0/v1.1 reproduction only |
-| Open gaps | DEV-0008 (protocols await OSF Amendment 2), DEV-0010 (§12 multiscale), DEV-0011 (§17 recovery gate) |
+| Open gaps | DEV-0008 (registered reduced form not implemented; Amendment 2 DOI pending), DEV-0010 (§12 multiscale), DEV-0011 (§17 recovery gate) |
 
 A passing test or a matching golden vector is a statement about the code, never empirical evidence
 for APGI (SSOT §2.3).
