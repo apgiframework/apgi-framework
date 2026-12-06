@@ -17,12 +17,12 @@ CHECKSUMS = ROOT / "data" / "checksums.sha256"
 
 @pytest.fixture(scope="module")
 def manifest() -> dict:
-    return json.loads(MANIFEST.read_text())
+    return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
 
 def _checksums() -> dict[str, str]:
     out = {}
-    for line in CHECKSUMS.read_text().splitlines():
+    for line in CHECKSUMS.read_text(encoding="utf-8").splitlines():
         if line.strip() and not line.startswith("#"):
             digest, name = line.split(maxsplit=1)
             out[name.strip()] = digest
@@ -36,7 +36,7 @@ def test_manifest_is_frozen_v11_record(manifest):
     assert manifest["release"] == "1.1.0"
     assert manifest["protocol_specification"] == "1.1.0"
     for f in sorted((ROOT / "protocols").glob("protocol_*.json")):
-        assert json.loads(f.read_text())["version"] == "1.2.0"
+        assert json.loads(f.read_text(encoding="utf-8"))["version"] == "1.2.0"
 
 
 def test_manifest_covers_every_registered_dataset(manifest):

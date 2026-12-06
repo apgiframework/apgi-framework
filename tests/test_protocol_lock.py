@@ -32,7 +32,7 @@ def protocol_copy(tmp_path):
 def _rehash(folder: pathlib.Path) -> None:
     import hashlib
 
-    manifest = json.loads((folder / "MANIFEST.json").read_text())
+    manifest = json.loads((folder / "MANIFEST.json").read_text(encoding="utf-8"))
     for entry in manifest["files"]:
         entry["sha256"] = hashlib.sha256((folder / entry["path"]).read_bytes()).hexdigest()
     (folder / "MANIFEST.json").write_text(json.dumps(manifest, indent=2))
@@ -67,7 +67,7 @@ def test_missing_extra_or_wrong_release_refused(protocol_copy, mutation):
     elif mutation == "extra":
         shutil.copy(protocol_copy / "protocol_1_cardiac_eeg.json", protocol_copy / "protocol_8_extra.json")
     else:
-        manifest = json.loads((protocol_copy / "MANIFEST.json").read_text())
+        manifest = json.loads((protocol_copy / "MANIFEST.json").read_text(encoding="utf-8"))
         manifest["release"] = "9.9.9"
         (protocol_copy / "MANIFEST.json").write_text(json.dumps(manifest))
     with pytest.raises(ProtocolLockError):
@@ -76,7 +76,7 @@ def test_missing_extra_or_wrong_release_refused(protocol_copy, mutation):
 
 def test_schema_change_is_covered_by_lock(protocol_copy):
     schema = protocol_copy / "schemas" / "protocol.schema.json"
-    schema.write_text(schema.read_text() + " ")
+    schema.write_text(schema.read_text(encoding="utf-8") + " ")
     with pytest.raises(ProtocolLockError):
         load_protocols(protocol_copy)
 
@@ -98,7 +98,7 @@ def test_malformed_or_incomplete_definitions_rejected_atomically(protocol_copy, 
 
 def test_incompatible_version_rejected(protocol_copy):
     path = protocol_copy / "protocol_2_somatic_agent_sim.json"
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     data["version"] = "1.1.0"
     path.write_text(json.dumps(data))
     _rehash(protocol_copy)
@@ -118,7 +118,7 @@ def test_loaded_definitions_are_immutable():
 def test_decision_rule_hash_matches_registry():
     import yaml
 
-    registry = yaml.safe_load((ROOT / "specifications/model/decision-rule-registry.yaml").read_text())
+    registry = yaml.safe_load((ROOT / "specifications/model/decision-rule-registry.yaml").read_text(encoding="utf-8"))
     proto = load_protocol("APGI-P01", ROOT / "protocols")
     entry = next(e for e in registry["entries"] if e["id"] == "DR-P01-1A")
     assert decision_rule_hash(proto, "Pred 1.A") == entry["rule_sha256"]

@@ -20,7 +20,7 @@ MANDATORY = {"id", "requirement", "severity", "impact", "compensating_controls",
 
 
 def test_profile_covers_every_requirement_with_rationale_for_exclusions():
-    profile = yaml.safe_load((ROOT / "specifications/profile/application-validation-profile.yaml").read_text())
+    profile = yaml.safe_load((ROOT / "specifications/profile/application-validation-profile.yaml").read_text(encoding="utf-8"))
     applicability = profile["applicability"]
     assert sorted(applicability) == sorted(REQUIREMENTS)
     for req, entry in applicability.items():
@@ -32,9 +32,9 @@ def test_profile_covers_every_requirement_with_rationale_for_exclusions():
 
 
 def test_unfilled_roles_never_appear_as_approvals():
-    roles = yaml.safe_load((GOV / "roles.yaml").read_text())
+    roles = yaml.safe_load((GOV / "roles.yaml").read_text(encoding="utf-8"))
     assert roles["independence_level"] in {"Self-attested", "Independently reviewed"}
-    deviations = yaml.safe_load((GOV / "deviations.yaml").read_text())["entries"]
+    deviations = yaml.safe_load((GOV / "deviations.yaml").read_text(encoding="utf-8"))["entries"]
     for d in deviations:
         assert MANDATORY <= set(d), d["id"]
         if d["approver"] == "Not appointed":
@@ -43,6 +43,6 @@ def test_unfilled_roles_never_appear_as_approvals():
 
 def test_no_expired_open_deviation():
     today = dt.date.today()
-    for d in yaml.safe_load((GOV / "deviations.yaml").read_text())["entries"]:
+    for d in yaml.safe_load((GOV / "deviations.yaml").read_text(encoding="utf-8"))["entries"]:
         expiry = d["expiry"] if isinstance(d["expiry"], dt.date) else dt.date.fromisoformat(d["expiry"])
         assert d["status"] != "open" or expiry >= today, f"{d['id']} expired on {expiry}"

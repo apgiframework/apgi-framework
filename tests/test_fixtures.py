@@ -263,7 +263,7 @@ def test_noise_draws_identical_for_every_consumer():
 
     body = load("noise-draws.json")
     digest = hashlib.sha256(json.dumps(body["draws"]).encode()).hexdigest()
-    index = json.loads((FIX / "INDEX.json").read_text())
+    index = json.loads((FIX / "INDEX.json").read_text(encoding="utf-8"))
     assert body["count"] == len(body["draws"]) == 4000
     assert all(0.0 <= x < 1.0 for x in body["draws"])
     assert index["files"]["noise-draws.json"]

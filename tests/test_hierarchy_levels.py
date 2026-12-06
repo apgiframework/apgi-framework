@@ -36,7 +36,7 @@ def test_invalid_timescales_raise(bad):
 
 
 def test_code_matches_specification_yaml():
-    spec = yaml.safe_load((ROOT / "specifications/model/temporal-hierarchy.yaml").read_text())
+    spec = yaml.safe_load((ROOT / "specifications/model/temporal-hierarchy.yaml").read_text(encoding="utf-8"))
     assert [lv["id"] for lv in spec["levels"]] == [lv.id for lv in LEVELS] == ["L0", "L1", "L2", "L3", "L4"]
     for lv in spec["levels"]:
         assert level_bounds(lv["id"]) == pytest.approx((lv["lower_s"], lv["upper_s"]))
@@ -48,5 +48,5 @@ def test_legacy_hierarchy_is_not_labelled_canonical():
     """The exploratory processing hierarchy must not claim L0–L4 labels."""
     import re
 
-    source = (ROOT / "src/apgi/extensions/hierarchical.py").read_text()
+    source = (ROOT / "src/apgi/extensions/hierarchical.py").read_text(encoding="utf-8")
     assert not re.search(r"\bL[0-5]\b", source)

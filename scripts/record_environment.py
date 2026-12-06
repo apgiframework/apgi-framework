@@ -67,7 +67,7 @@ def run_digest(seed: int) -> str:
     rng = np.random.default_rng(seed)
     records = integ.run_sequence(session["pi_e"], session["z_e"], session["pi_i"], session["z_i"], rng=rng)
     values = np.array([[r.S_t, r.theta_t, r.B_prop, float(r.ignition)] for r in records], dtype=np.float64)
-    draws = json.loads((ROOT / "fixtures/noise-draws.json").read_text())["draws"][:200]
+    draws = json.loads((ROOT / "fixtures/noise-draws.json").read_text(encoding="utf-8"))["draws"][:200]
     raw = np.random.default_rng(seed + 1).standard_normal((2, len(draws)))
     params = {**core.OP_V12, "delta_reset": 0.05, "delta_ref": 0.2, "eta_theta": 1e-4, "v1": 0.1}
     _, logs, _ = core.run_core(raw[0], raw[1], draws, params)

@@ -24,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def test_python_registry_matches_variant_files():
-    files = {p.stem: yaml.safe_load(p.read_text()) for p in (ROOT / "specifications/model-variants").glob("MV-*.yaml")}
+    files = {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in (ROOT / "specifications/model-variants").glob("MV-*.yaml")}
     assert set(files) == set(VARIANTS)
     for vid, body in files.items():
         assert body["variant_id"] == vid
