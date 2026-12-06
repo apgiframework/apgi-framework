@@ -22,3 +22,5 @@ entries:
   - {id: EV-024, requirement: [INT-003], test: TC-INT-01, evidence: "tests/test_int003_failure_propagation.py", result: pass}
   - {id: EV-030, requirement: [REL-003], test: TC-REG-01, evidence: "docs/validation/change-records/CR-0001.md", result: "recorded; approver Not appointed"}
   - {id: EV-040, requirement: [], test: AUD-EXEC-01, evidence: "evidence/runs/AUD-EXEC-01-recovery.json; evidence/runs/AUD-EXEC-01-recovery.log", result: "all five targets met (r_pi_i 0.6000 marginal)"}
+  - {id: EV-041, requirement: [SCI-003], test: "tests/test_multiscale.py", evidence: "fixtures/ssot-v1.2/multiscale-vectors.json (apgi-lean dd662cc); specifications/model-variants/MV-MULTISCALE-EXT-1.yaml", result: "pass; 113 apgi-lean vectors and a Level-1-reset trajectory; DEV-0010 remediated, pending approval"}
+  - {id: EV-042, requirement: [VAL-001], test: "AUD-EXEC-01 §17 gate; tests/test_recovery_gate.py (TC-08a–g)", evidence: "evidence/runs/AUD-EXEC-01-recovery-gate.json; specifications/recovery/", result: "15 verdicts equal apgi-lean (5 pass, 10 fail with author dispositions); DEV-0011 remediated, pending approval"}

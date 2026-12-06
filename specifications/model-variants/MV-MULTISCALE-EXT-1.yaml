@@ -1,0 +1,15 @@
+variant_id: MV-MULTISCALE-EXT-1
+model_version: 1.2.0
+status: exploratory
+code: apgi.extensions.multiscale
+source: "APGI SSOT v1.2 §12 (CFG-FULL extension); equations ported from apgi-lean verification/python/apgi_ref.py at dd662cc"
+formulation: discrete_update (exact-exponential level integrators, hazard sampling)
+equations: [EQ-GEO-1, EQ-GRAD-1, EQ-PSI-1, EQ-MS-1, EQ-MS-2, EQ-MS-3, EQ-MS-4, EQ-MS-5, EQ-RESET-2, EQ-PREC-ODE-1, EQ-PSI-SMALL-1, EQ-LOOP-1, EQ-KUR-1, EQ-KUR-2]
+fixtures: fixtures/ssot-v1.2/multiscale-vectors.json
+differences_from_MV-CORE-SSOT-1:
+  - "Four ignition levels ℓ = 1..4 with exact-exponential integrators G_ℓ (EQ-MS-5); S is integrate-then-weight (EQ-MS-3)."
+  - "An ignition scales G₁ only (EQ-RESET-2); G₂…G₄ survive the reset."
+  - "Level precision is fixed or salience-driven (EQ-PREC-ODE-1); the inverse-variance estimator of the core is never combined with the ODE (§12.5, §10.1)."
+  - "With Ψ on, the comparison uses the compressed read-out S_c = log(1 + max(S, 0)) (§12.6)."
+  - "Level-2 to Level-4 timescales are theoretical commitments without direct measurement (§12.1); results are exploratory and are not model predictions until fitted."
+closes: "DEV-0010 remediation (pending approval)"

@@ -341,7 +341,10 @@ See [`docs/validation/README.md`](docs/validation/README.md) for the full map.
 | Conformance tests | `tests/test_ssot_v12_core.py` (TC-05, 06, 07, 09–14, 17, 18; §10.1 prohibited forms) |
 | Registries | `specifications/model/parameter-registry.yaml`, `equations.yaml` (SSOT equation IDs) |
 | Legacy | `apgi.legacy_v11` and `MV-CORE-DISCRETE-1` (deprecated): v1.0/v1.1 reproduction only |
-| Open gaps | DEV-0008 (registered reduced form not implemented; Amendment 2 DOI pending), DEV-0010 (§12 multiscale), DEV-0011 (§17 recovery gate) |
+| θ floor | θ_floor = 0 is enforced: `core_params`, `core_step`, `APGICoreIntegration` and `threshold_step` refuse a positive floor (SSOT §8.2, §10.1) |
+| Multiscale (§12) | `apgi.extensions.multiscale`, `MV-MULTISCALE-EXT-1` (exploratory); 113 apgi-lean vectors in `fixtures/ssot-v1.2/multiscale-vectors.json`; `tests/test_multiscale.py` |
+| Recovery gate (§17, TC-08) | `apgi.recovery_gate`, `scripts/run_recovery_gate.py` → `evidence/runs/AUD-EXEC-01-recovery-gate.json`; dispositions in `specifications/recovery/`; `tests/test_recovery_gate.py` |
+| Open gaps | DEV-0008 (registered reduced form not implemented; Amendment 2 DOI pending); DEV-0010 and DEV-0011 remediated in code, awaiting an appointed approver |
 
 A passing test or a matching golden vector is a statement about the code, never empirical evidence
 for APGI (SSOT §2.3).

@@ -1,0 +1,93 @@
+# SSOT v1.2 §17 failed-recovery dispositions (DEV-0011). Copied verbatim from apgi-lean; decided by the author
+# (task 71a, 2026-11-27). tests/test_recovery_gate.py checks every failing quantity in
+# evidence/runs/AUD-EXEC-01-recovery-gate.json against exactly one record here.
+source:
+  repository: https://github.com/apgiframework/apgi-lean
+  path: specification/parameters.json#recovery_dispositions
+  commit: dd662cc5d7cbdb91909a54c8346617c157b3a978
+  copied: '2026-12-05'
+  edited: false
+rule: 'SSOT §17: a quantity that fails recovery receives, before data collection, exactly one disposition: fixed
+  from external measurement, constrained by a stated informative prior, or redesignated as requiring auxiliary measurement;
+  it is never retained as freely fitted. Decided by the author (task 71a, 2026-11-27). The dispositions are proposed
+  readings pending the OSF amendment (B-14).'
+allowed:
+- fixed_from_external_measurement
+- informative_prior
+- requires_auxiliary_measurement
+reporting_rule: 'η_θ is not reported on its own: it enters EQ-ALLO-1 only through η_θ·c₁, η_θ·c₂, η_θ·v₁, η_θ·v₂
+  (CL-45, Apgi.traj_scaleAllo), so only these products are reported, and only k_V = η_θ·v₁, which passes the gate,
+  may be interpreted.'
+records:
+- id: RD-TAU-THETA
+  quantity: τ_θ
+  parameters:
+  - tau_theta
+  recovered_as:
+  - - allo_fast
+    - tau_theta
+  - - allo_blocks
+    - tau_theta
+  - - allo_c2v2
+    - tau_theta
+  disposition: requires_auxiliary_measurement
+  basis: Fails the SSOT §17 gate in the full-pipeline recovery study (verification/reports/recovery-pipeline.json,
+    task 62b) under every-step event observation, which bounds what behavior identifies (CL-46).
+  owner: Uxod
+  decision_date: '2026-11-27'
+- id: RD-K-C1
+  quantity: η_θ·c₁
+  parameters:
+  - eta_theta
+  - c_1
+  recovered_as:
+  - - allo_fast
+    - k_C
+  - - allo_blocks
+    - k_C
+  disposition: requires_auxiliary_measurement
+  basis: Fails the SSOT §17 gate in the full-pipeline recovery study (verification/reports/recovery-pipeline.json,
+    task 62b) under every-step event observation, which bounds what behavior identifies (CL-46).
+  owner: Uxod
+  decision_date: '2026-11-27'
+- id: RD-K-C2
+  quantity: η_θ·c₂
+  parameters:
+  - eta_theta
+  - c_2
+  recovered_as:
+  - - allo_c2v2
+    - k_C2
+  disposition: requires_auxiliary_measurement
+  basis: Fails the SSOT §17 gate in the full-pipeline recovery study (verification/reports/recovery-pipeline.json,
+    task 62b) under every-step event observation, which bounds what behavior identifies (CL-46).
+  owner: Uxod
+  decision_date: '2026-11-27'
+- id: RD-K-V2
+  quantity: η_θ·v₂
+  parameters:
+  - eta_theta
+  - v_2
+  recovered_as:
+  - - allo_c2v2
+    - k_V2
+  disposition: requires_auxiliary_measurement
+  basis: Fails the SSOT §17 gate in the full-pipeline recovery study (verification/reports/recovery-pipeline.json,
+    task 62b) under every-step event observation, which bounds what behavior identifies (CL-46).
+  owner: Uxod
+  decision_date: '2026-11-27'
+- id: RD-C2-RESET
+  quantity: 'c₂ / δ_reset pair (η_θ·c₂·B(t−1) and δ_reset·B(t): the same per-event increment one step apart, F18)'
+  parameters:
+  - c_2
+  - delta_reset
+  recovered_as:
+  - - c2_reset
+    - k_C2
+  - - c2_reset
+    - delta_reset
+  disposition: requires_auxiliary_measurement
+  basis: Fails the SSOT §17 gate in the full-pipeline recovery study (verification/reports/recovery-pipeline.json,
+    task 62b) under every-step event observation, which bounds what behavior identifies (CL-46).
+  owner: Uxod
+  decision_date: '2026-11-27'

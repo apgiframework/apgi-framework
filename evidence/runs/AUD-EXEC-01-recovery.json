@@ -57,5 +57,5 @@
     "r_beta_sm": true,
     "r_gamma_sig": false
   },
-  "note": "Targets are test thresholds, not approved acceptance criteria. Oracle S read-out plus event sequence; behaviour carries at most this information (CL-46). \u00a717 degeneracy tests are not run here (DEV-0011)."
+  "note": "Targets are test thresholds, not approved acceptance criteria. Oracle S read-out plus event sequence; behaviour carries at most this information (CL-46). \u00a717 gate and TC-08 degeneracies: evidence/runs/AUD-EXEC-01-recovery-gate.json (DEV-0011)."
 }

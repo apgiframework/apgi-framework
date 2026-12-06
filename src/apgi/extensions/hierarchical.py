@@ -29,9 +29,9 @@ empirical OU/DFA validation pipeline.
 
 SSOT v1.2 status: Extension (SSOT §11, §12). Level contributions use the
 v1.2 excess drive (EQ-DRIVE-1), so they are signed. The five "Level n"
-units here are NOT the canonical five temporal strata (apgi.hierarchy_levels), and this module does not
-implement the SSOT §12 multiscale equations (EQ-MS-1 … EQ-MS-5, EQ-RESET-2,
-EQ-PREC-ODE-1); see DEV-0003 and DEV-0010.
+units here are NOT the canonical five temporal strata (apgi.hierarchy_levels), and this module is not
+the SSOT §12 multiscale model; that model is apgi.extensions.multiscale (MV-MULTISCALE-EXT-1, DEV-0010).
+See DEV-0003.
 """
 
 from __future__ import annotations

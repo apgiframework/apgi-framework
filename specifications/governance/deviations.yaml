@@ -164,6 +164,8 @@ entries:
     opened: 2026-12-04
     expiry: 2027-03-04
     linked_tasks: [APGI-SCI-003]
+    remediation_status: implemented_pending_approval
+    remediation_evidence: "apgi.extensions.multiscale (MV-MULTISCALE-EXT-1) implements EQ-GEO-1, EQ-GRAD-1, EQ-PSI-1, EQ-MS-1…5, EQ-RESET-2, EQ-PREC-ODE-1 (clamped), EQ-PSI-SMALL-1, EQ-LOOP-1 and EQ-KUR-1/2, plus a multiscale simulator (G₁-only reset, compressed read-out with Ψ, ODE precision never combined with EQ-PREC-2). tests/test_multiscale.py checks 113 vectors in 17 families generated from apgi-lean apgi_ref.py at dd662cc (fixtures/ssot-v1.2/multiscale-vectors.json, generator make_multiscale_vectors.py) and replays an apgi-lean Level-1-reset trajectory event for event. The variant stays exploratory: L2–L4 timescales are unmeasured (§12.1)."
   - id: DEV-0011
     type: defect
     requirement: VAL-001
@@ -179,3 +181,5 @@ entries:
     opened: 2026-12-04
     expiry: 2027-03-04
     linked_tasks: [AUD-EXEC-01]
+    remediation_status: implemented_pending_approval
+    remediation_evidence: "apgi.recovery_gate ports the apgi-lean full-pipeline recovery study onto apgi.core (vectorized simulator reproduces core_step step for step; exact event likelihood). scripts/run_recovery_gate.py runs specifications/recovery/recovery-design.json (copied verbatim from apgi-lean) and writes evidence/runs/AUD-EXEC-01-recovery-gate.json: all 15 gate verdicts equal the reviewed apgi-lean record and every statistic agrees with apgi-lean verification/reports/recovery-pipeline.json to < 1e-9. The §17 gate (r > 0.85 and median range-scaled error < 0.20) is applied per quantity; the 10 failing quantities each carry exactly one author disposition (specifications/recovery/recovery-dispositions.yaml, task 71a). tests/test_recovery_gate.py adds TC-08a/c (CL-43), TC-08b (CL-44) and TC-08g (CL-45, c₂ × δ_reset) as exact invariance tests and checks the report against code and design hashes. The gate itself is a proposed reading until Amendment 2 (B-14)."

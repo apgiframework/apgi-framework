@@ -12,6 +12,7 @@ variant. Every variant declares its status:
 | `MV-PROTOCOL-REDUCED-1` | registered in protocol definitions; **not implemented** in `src/apgi` | — |
 | `MV-HIERARCHICAL-EXT-1` | exploratory | `apgi.extensions.hierarchical` |
 | `MV-LNN-EXT-1` | exploratory | `apgi.extensions.liquid_network` |
+| `MV-MULTISCALE-EXT-1` | exploratory; SSOT v1.2 §12 (CFG-FULL), checked against apgi-lean vectors | `apgi.extensions.multiscale` |
 | `MV-SAMPLE-DOC-1` | exploratory / illustrative (three-group generator on the v1.2 core) | `apgi.datasets.make_sample_doc_groups` |
 
 `apgi.model_variants.require_variant()` raises `UnregisteredVariantError`

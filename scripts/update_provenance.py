@@ -8,7 +8,10 @@ For each protocol_*.json it replaces the four source entries with the
 current FINAL file names and their SHA-256. Nothing else in the JSON changes
 (key order, 2-space indent, UTF-8 and the trailing newline are preserved).
 """
-import hashlib, json, pathlib, sys
+import hashlib
+import json
+import pathlib
+import sys
 
 SOURCES = [  # old name in JSON -> current file in FINAL
     ("OSF-Preregistration.docx",        "APGI-OSF-Preregistration.docx"),

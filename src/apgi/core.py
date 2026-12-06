@@ -150,6 +150,9 @@ def _non_negative(name: str, value: float) -> float:
 #: numerical stabilizer (SSOT §6.1).
 _POSITIVE_PARAMS = ("dt", "tau_S", "tau_theta", "tau_ref", "gamma_sig", "r_max",
                     "pi_bar_e", "pi_bar_i", "pi_min", "pi_max", "T_e", "T_i", "eps_stab")
+#: Sign constraints of SSOT §6 (η_θ, δ_reset, δ_ref, cost and value weights, gains, urgency).
+_NON_NEGATIVE_PARAMS = ("eta_theta", "delta_reset", "delta_ref", "c1", "c2", "v1", "v2",
+                        "g_ach", "g_ne", "u_urg", "eta_pred_e", "eta_pred_i")
 
 
 def _resolve_params(params: dict | None) -> dict:
@@ -168,6 +171,22 @@ def _resolve_params(params: dict | None) -> dict:
             raise ValueError(f"params[{name!r}] must be positive, got {p[name]!r}")
     if p["pi_min"] > p["pi_max"]:
         raise ValueError("params['pi_min'] must not exceed params['pi_max']")
+    if p["theta_floor"] != THETA_FLOOR:
+        # SSOT §8.2: θ_floor = 0. §10.1 prohibits clipping θ to a floor above 0; a study that
+        # declares another floor is a separate model variant, not CFG-CORE.
+        raise ValueError(f"params['theta_floor'] must be {THETA_FLOOR} in CFG-CORE (SSOT §8.2, §10.1), "
+                         f"got {p['theta_floor']!r}")
+    if not p["theta0"] > p["theta_floor"]:
+        raise ValueError(f"params['theta0'] must exceed theta_floor, got {p['theta0']!r}")
+    for name in _NON_NEGATIVE_PARAMS:
+        if p[name] < 0:
+            raise ValueError(f"params[{name!r}] must be non-negative, got {p[name]!r}")
+    for name in ("rho_retain", "kappa_up"):
+        if not 0.0 <= p[name] <= 1.0:
+            raise ValueError(f"params[{name!r}] must lie in [0, 1], got {p[name]!r}")
+    for ch in ("e", "i"):
+        if not p[f"eta_pred_{ch}"] * p["pi_max"] < 2.0:
+            raise ValueError(f"EQ-PRED-1 violated: eta_pred_{ch}·pi_max must be < 2")
     return p
 
 
@@ -368,7 +387,11 @@ def threshold_step(theta_t: float, C: float, V: float, fired: bool | int,
     theta_prime = (_finite("theta_t", theta_t) + _non_negative("eta_theta", eta_theta) * (_finite("C", C) - _finite("V", V))
                    + _non_negative("delta_reset", delta_reset) * int(bool(fired)))
     decayed = _finite("theta_0", theta_0) + (theta_prime - theta_0) * math.exp(-(_positive("dt", dt) / _positive("tau_theta", tau_theta)))
-    return max(_finite("theta_floor", theta_floor), decayed)
+    floor = _finite("theta_floor", theta_floor)
+    if floor > THETA_FLOOR:
+        raise ValueError("SSOT §10.1: a θ floor above θ_floor = 0 is a prohibited shortcut, got "
+                         f"{theta_floor!r}")
+    return max(floor, decayed)
 
 
 def theta_equilibrium(C: float, V: float, theta_0: float = THETA_0_DEFAULT,

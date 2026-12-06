@@ -1,0 +1,610 @@
+{
+ "task": "AUD-EXEC-01 (§17 gate, TC-08d–g)",
+ "design_status": "Synthetic recovery-study design for SSOT §17 and TC-08d–g (task 62b). Every value in this file is a study-design choice and NOT a registered APGI value, except the entries listed under 'registered_values_used', which are copied from specification/parameters.json and checked against it by test_recovery_pipeline.py. The generating ranges of the composite gains k_C = η_θ·c₁, k_V = η_θ·v₁, k_C2 = η_θ·c₂, k_V2 = η_θ·v₂ and of δ_reset in the c2_reset block (per step at this dt) were chosen so that θ moves by O(0.1 AU); they are not estimates of anything. r_max is unregistered (B-13) and fixed here at 5/s.",
+ "observation": "Every-step ignition events B(t) with known inputs (oracle observation). A behavioral report is a parameter-free garbling of B, so this bounds what behavior can identify from above.",
+ "design_sha256": "1660f524af397154bb2fa9261e8a8317afa8c2a228e5f6fc568431444dc9d9b4",
+ "source_sha256": "6c99fe85ab43d54c22da4b38815374c83c5c2615047f08765fe1409f3eb1cb66",
+ "gate": {
+  "r_HIGH": 0.85,
+  "err_gate": 0.2
+ },
+ "blocks": {
+  "allo_fast": {
+   "block": "allo_fast",
+   "tc": "TC-08e, TC-08g",
+   "question": "Are τ_θ, k_C = η_θ·c₁ and k_V = η_θ·v₁ recovered from events when the stimulus changes fast relative to τ_θ?",
+   "input": "fast",
+   "subjects": 30,
+   "mean_events": 453.5,
+   "grid": {
+    "tau_theta": [
+     10.0,
+     30.0,
+     9
+    ],
+    "k_C": [
+     -0.0004,
+     0.0004,
+     9
+    ],
+    "k_V": [
+     0.0,
+     0.0004,
+     9
+    ]
+   },
+   "parameters": {
+    "tau_theta": {
+     "pearson_r": 0.753095488,
+     "median_range_scaled_error": 0.138591802,
+     "posterior_sd_over_prior_sd": 0.708194056,
+     "sbc": {
+      "chi2": 8.0,
+      "df": 9,
+      "p": 0.535013768,
+      "counts": [
+       1,
+       3,
+       6,
+       3,
+       4,
+       3,
+       3,
+       3,
+       0,
+       4
+      ]
+     }
+    },
+    "k_C": {
+     "pearson_r": 0.302829769,
+     "median_range_scaled_error": 0.22614937,
+     "posterior_sd_over_prior_sd": 0.990448648,
+     "sbc": {
+      "chi2": 10.666666667,
+      "df": 9,
+      "p": 0.298768374,
+      "counts": [
+       3,
+       2,
+       2,
+       5,
+       0,
+       7,
+       3,
+       2,
+       3,
+       3
+      ]
+     }
+    },
+    "k_V": {
+     "pearson_r": 0.904097756,
+     "median_range_scaled_error": 0.088518186,
+     "posterior_sd_over_prior_sd": 0.368809998,
+     "sbc": {
+      "chi2": 4.0,
+      "df": 9,
+      "p": 0.911526481,
+      "counts": [
+       3,
+       5,
+       2,
+       4,
+       2,
+       4,
+       2,
+       2,
+       2,
+       4
+      ]
+     }
+    }
+   },
+   "posterior_correlation_median": {
+    "tau_theta~k_C": -0.018190238,
+    "tau_theta~k_V": -0.789280989,
+    "k_C~k_V": -0.036757547
+   },
+   "profile_flat_fraction": {
+    "tau_theta": 0.748148148,
+    "k_C": 1.0,
+    "k_V": 0.462962963
+   },
+   "out_of_sample": {
+    "sessions": 8,
+    "null": {
+     "k_C": 0.0,
+     "k_V": 0.0
+    },
+    "mean_pred_minus_null_nats": 69.505003584,
+    "mean_truth_minus_pred_nats": 0.219177212
+   }
+  },
+  "allo_blocks": {
+   "block": "allo_blocks",
+   "tc": "TC-08e, TC-08g",
+   "question": "Does a slow block design (40 s on, 40 s off) separate adaptation (k) from recovery (τ_θ)?",
+   "input": "blocks",
+   "subjects": 30,
+   "mean_events": 368.266666667,
+   "grid": {
+    "tau_theta": [
+     10.0,
+     30.0,
+     9
+    ],
+    "k_C": [
+     -0.0004,
+     0.0004,
+     9
+    ],
+    "k_V": [
+     0.0,
+     0.0004,
+     9
+    ]
+   },
+   "parameters": {
+    "tau_theta": {
+     "pearson_r": 0.480254836,
+     "median_range_scaled_error": 0.200110205,
+     "posterior_sd_over_prior_sd": 0.864233971,
+     "sbc": {
+      "chi2": 8.0,
+      "df": 9,
+      "p": 0.535013768,
+      "counts": [
+       4,
+       2,
+       2,
+       3,
+       5,
+       1,
+       6,
+       3,
+       1,
+       3
+      ]
+     }
+    },
+    "k_C": {
+     "pearson_r": 0.360529878,
+     "median_range_scaled_error": 0.19620467,
+     "posterior_sd_over_prior_sd": 0.990638568,
+     "sbc": {
+      "chi2": 7.333333333,
+      "df": 9,
+      "p": 0.603648848,
+      "counts": [
+       1,
+       1,
+       2,
+       4,
+       5,
+       5,
+       2,
+       4,
+       4,
+       2
+      ]
+     }
+    },
+    "k_V": {
+     "pearson_r": 0.916707248,
+     "median_range_scaled_error": 0.083879919,
+     "posterior_sd_over_prior_sd": 0.391571581,
+     "sbc": {
+      "chi2": 6.666666667,
+      "df": 9,
+      "p": 0.673167617,
+      "counts": [
+       0,
+       5,
+       3,
+       5,
+       3,
+       2,
+       3,
+       2,
+       4,
+       3
+      ]
+     }
+    }
+   },
+   "posterior_correlation_median": {
+    "tau_theta~k_C": -0.013953187,
+    "tau_theta~k_V": -0.786174107,
+    "k_C~k_V": -0.030372669
+   },
+   "profile_flat_fraction": {
+    "tau_theta": 0.911111111,
+    "k_C": 1.0,
+    "k_V": 0.525925926
+   },
+   "out_of_sample": {
+    "sessions": 8,
+    "null": {
+     "k_C": 0.0,
+     "k_V": 0.0
+    },
+    "mean_pred_minus_null_nats": 34.632290438,
+    "mean_truth_minus_pred_nats": 0.016527784
+   }
+  },
+  "ne": {
+   "block": "ne",
+   "tc": "TC-08d",
+   "question": "Are g_NE and γ_NE separately recovered when both NE pathways are active (EQ-NE-1 clamp included)?",
+   "input": "fast",
+   "subjects": 30,
+   "mean_events": 266.633333333,
+   "grid": {
+    "gamma_ne": [
+     -0.4,
+     0.4,
+     9
+    ],
+    "g_ne": [
+     0.5,
+     1.5,
+     9
+    ]
+   },
+   "parameters": {
+    "gamma_ne": {
+     "pearson_r": 0.976406151,
+     "median_range_scaled_error": 0.047742356,
+     "posterior_sd_over_prior_sd": 0.212213887,
+     "sbc": {
+      "chi2": 4.0,
+      "df": 9,
+      "p": 0.911526481,
+      "counts": [
+       3,
+       3,
+       3,
+       1,
+       3,
+       1,
+       4,
+       4,
+       4,
+       4
+      ]
+     }
+    },
+    "g_ne": {
+     "pearson_r": 0.907142589,
+     "median_range_scaled_error": 0.105088064,
+     "posterior_sd_over_prior_sd": 0.38051425,
+     "sbc": {
+      "chi2": 8.0,
+      "df": 9,
+      "p": 0.535013768,
+      "counts": [
+       6,
+       4,
+       3,
+       1,
+       3,
+       1,
+       4,
+       1,
+       3,
+       4
+      ]
+     }
+    }
+   },
+   "posterior_correlation_median": {
+    "gamma_ne~g_ne": 0.202148294
+   },
+   "profile_flat_fraction": {
+    "gamma_ne": 0.251851852,
+    "g_ne": 0.422222222
+   },
+   "out_of_sample": {
+    "sessions": 8,
+    "null": {
+     "gamma_ne": 0.0,
+     "g_ne": 1.0
+    },
+    "mean_pred_minus_null_nats": 29.580808702,
+    "mean_truth_minus_pred_nats": 0.582989211
+   }
+  },
+  "sig": {
+   "block": "sig",
+   "tc": "TC-08f",
+   "question": "How much does a free precision scale Π̄ (both channels) cost the recovery of γ_sig, against Π̄ fixed numerically as §17 requires?",
+   "input": "fast",
+   "subjects": 30,
+   "mean_events": 295.7,
+   "grid": {
+    "gamma_sig": [
+     2.0,
+     7.5,
+     12
+    ],
+    "log_pi_scale": [
+     -0.693147181,
+     0.693147181,
+     9
+    ]
+   },
+   "parameters": {
+    "gamma_sig": {
+     "pearson_r": 0.985443859,
+     "median_range_scaled_error": 0.020524551,
+     "posterior_sd_over_prior_sd": 0.122637872,
+     "sbc": {
+      "chi2": 10.0,
+      "df": 9,
+      "p": 0.350263438,
+      "counts": [
+       6,
+       4,
+       2,
+       1,
+       2,
+       2,
+       1,
+       6,
+       3,
+       3
+      ]
+     },
+     "with_log_pi_scale_known": {
+      "pearson_r": 0.987843795,
+      "median_range_scaled_error": 0.018504882,
+      "posterior_sd_over_prior_sd": 0.113812055
+     }
+    },
+    "log_pi_scale": {
+     "pearson_r": 0.932375717,
+     "median_range_scaled_error": 0.062355516,
+     "posterior_sd_over_prior_sd": 0.263277703,
+     "sbc": {
+      "chi2": 6.0,
+      "df": 9,
+      "p": 0.741311561,
+      "counts": [
+       5,
+       5,
+       4,
+       2,
+       4,
+       3,
+       2,
+       2,
+       1,
+       2
+      ]
+     }
+    }
+   },
+   "posterior_correlation_median": {
+    "gamma_sig~log_pi_scale": 0.184714978
+   },
+   "profile_flat_fraction": {
+    "gamma_sig": 0.152777778,
+    "log_pi_scale": 0.314814815
+   }
+  },
+  "allo_c2v2": {
+   "block": "allo_c2v2",
+   "tc": "TC-08g",
+   "question": "Are k_C2 = η_θ·c₂ (event cost) and k_V2 = η_θ·v₂ (interoceptive value) recovered from events, with τ_θ free and δ_reset known?",
+   "input": "fast",
+   "subjects": 30,
+   "mean_events": 339.466666667,
+   "grid": {
+    "tau_theta": [
+     10.0,
+     30.0,
+     9
+    ],
+    "k_C2": [
+     -0.005,
+     0.005,
+     9
+    ],
+    "k_V2": [
+     0.0,
+     0.0002,
+     9
+    ]
+   },
+   "parameters": {
+    "tau_theta": {
+     "pearson_r": 0.592043948,
+     "median_range_scaled_error": 0.18035391,
+     "posterior_sd_over_prior_sd": 0.896497736,
+     "sbc": {
+      "chi2": 2.666666667,
+      "df": 9,
+      "p": 0.975245708,
+      "counts": [
+       2,
+       4,
+       3,
+       2,
+       3,
+       3,
+       5,
+       3,
+       3,
+       2
+      ]
+     }
+    },
+    "k_C2": {
+     "pearson_r": 0.803273826,
+     "median_range_scaled_error": 0.157304413,
+     "posterior_sd_over_prior_sd": 0.551148689,
+     "sbc": {
+      "chi2": 9.333333333,
+      "df": 9,
+      "p": 0.407200702,
+      "counts": [
+       3,
+       1,
+       5,
+       1,
+       3,
+       2,
+       5,
+       2,
+       2,
+       6
+      ]
+     }
+    },
+    "k_V2": {
+     "pearson_r": 0.579955937,
+     "median_range_scaled_error": 0.252843681,
+     "posterior_sd_over_prior_sd": 0.795356873,
+     "sbc": {
+      "chi2": 6.666666667,
+      "df": 9,
+      "p": 0.673167617,
+      "counts": [
+       3,
+       2,
+       2,
+       3,
+       3,
+       1,
+       3,
+       2,
+       6,
+       5
+      ]
+     }
+    }
+   },
+   "posterior_correlation_median": {
+    "tau_theta~k_C2": 0.242205615,
+    "tau_theta~k_V2": -0.027090482,
+    "k_C2~k_V2": 0.694990072
+   },
+   "profile_flat_fraction": {
+    "tau_theta": 0.944444444,
+    "k_C2": 0.722222222,
+    "k_V2": 0.911111111
+   },
+   "out_of_sample": {
+    "sessions": 8,
+    "null": {
+     "k_C2": 0.0,
+     "k_V2": 0.0
+    },
+    "mean_pred_minus_null_nats": 81.115685339,
+    "mean_truth_minus_pred_nats": 0.528962098
+   }
+  },
+  "c2_reset": {
+   "block": "c2_reset",
+   "tc": "TC-08g",
+   "question": "Are k_C2 = η_θ·c₂·B(t−1) and δ_reset·B(t) separable? Both raise θ by a fixed amount per event, one step apart.",
+   "input": "fast",
+   "subjects": 30,
+   "mean_events": 208.466666667,
+   "grid": {
+    "k_C2": [
+     0.0,
+     0.005,
+     9
+    ],
+    "delta_reset": [
+     0.0,
+     0.005,
+     9
+    ]
+   },
+   "parameters": {
+    "k_C2": {
+     "pearson_r": 0.570086736,
+     "median_range_scaled_error": 0.21809104,
+     "posterior_sd_over_prior_sd": 0.762603237,
+     "sbc": {
+      "chi2": 6.0,
+      "df": 9,
+      "p": 0.741311561,
+      "counts": [
+       2,
+       2,
+       1,
+       3,
+       5,
+       2,
+       4,
+       2,
+       4,
+       5
+      ]
+     }
+    },
+    "delta_reset": {
+     "pearson_r": 0.792809618,
+     "median_range_scaled_error": 0.153398308,
+     "posterior_sd_over_prior_sd": 0.762436995,
+     "sbc": {
+      "chi2": 11.333333333,
+      "df": 9,
+      "p": 0.252888317,
+      "counts": [
+       5,
+       2,
+       3,
+       4,
+       2,
+       7,
+       0,
+       2,
+       2,
+       3
+      ]
+     }
+    }
+   },
+   "posterior_correlation_median": {
+    "k_C2~delta_reset": -0.594299313
+   },
+   "profile_flat_fraction": {
+    "k_C2": 0.892592593,
+    "delta_reset": 0.892592593
+   },
+   "out_of_sample": {
+    "sessions": 8,
+    "null": {
+     "k_C2": 0.0,
+     "delta_reset": 0.0
+    },
+    "mean_pred_minus_null_nats": 9.737811908,
+    "mean_truth_minus_pred_nats": 0.472129323
+   }
+  }
+ },
+ "verdicts": {
+  "allo_fast/tau_theta": false,
+  "allo_fast/k_C": false,
+  "allo_fast/k_V": true,
+  "allo_blocks/tau_theta": false,
+  "allo_blocks/k_C": false,
+  "allo_blocks/k_V": true,
+  "ne/gamma_ne": true,
+  "ne/g_ne": true,
+  "sig/gamma_sig": true,
+  "sig/log_pi_scale": true,
+  "allo_c2v2/tau_theta": false,
+  "allo_c2v2/k_C2": false,
+  "allo_c2v2/k_V2": false,
+  "c2_reset/k_C2": false,
+  "c2_reset/delta_reset": false
+ },
+ "dispositions_check": [],
+ "note": "Targets and gate are SSOT §17 readings (r > 0.85 registered target; median range-scaled error < 0.20 proposed, pending amendment). Oracle every-step event observation bounds what behaviour identifies (CL-46). Recovery failure is never falsification; failing quantities carry the author's dispositions and are not freely fitted."
+}

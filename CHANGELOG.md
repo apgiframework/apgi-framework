@@ -6,6 +6,35 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Unreleased]
+
+### SSOT v1.2 §12 and §17 in this repository (DEV-0010, DEV-0011)
+
+#### Added
+- `apgi.extensions.multiscale` (`MV-MULTISCALE-EXT-1`, exploratory): EQ-GEO-1, EQ-GRAD-1,
+  EQ-PSI-1, EQ-MS-1 … EQ-MS-5, EQ-RESET-2 (G₁-only reset), EQ-PREC-ODE-1 (clamped; never combined
+  with EQ-PREC-2), EQ-PSI-SMALL-1, EQ-LOOP-1, EQ-KUR-1/2, the compressed read-out with Ψ, and
+  `simulate_multiscale`. Checked against 113 vectors generated from apgi-lean `apgi_ref.py` at
+  dd662cc (`fixtures/ssot-v1.2/multiscale-vectors.json`), including an event-for-event replay of
+  an apgi-lean Level-1-reset trajectory.
+- `apgi.recovery_gate` and `scripts/run_recovery_gate.py`: the apgi-lean full-pipeline recovery
+  study (TC-08d–g) ported onto `apgi.core`, the §17 gate (r > 0.85 and median range-scaled error
+  < 0.20) and the failed-recovery disposition check. `evidence/runs/AUD-EXEC-01-recovery-gate.json`
+  reproduces the apgi-lean report to < 1e-9 and its 15 verdicts; the 10 failing quantities carry
+  the author's dispositions (`specifications/recovery/recovery-dispositions.yaml`).
+- TC-08a/c (CL-43), TC-08b (CL-44) and TC-08g (CL-45; c₂ × δ_reset) as exact invariance tests.
+
+#### Fixed
+- θ_floor: the canonical model accepted any finite floor. `core_params`, `core_step`,
+  `APGICoreIntegration`, `simulate` and `threshold_step` now refuse a floor above 0 (SSOT §10.1
+  prohibited shortcut); CFG-CORE requires θ_floor = 0 exactly (§8.2).
+- CFG-CORE domain checks: θ₀ > θ_floor; ρ_retain, κ_up ∈ [0, 1]; η_θ, δ_reset, δ_ref, c₁, c₂, v₁,
+  v₂, g_ACh, g_NE, u_urg, η_pred ≥ 0; η_pred·Π_max < 2 (EQ-PRED-1).
+
+#### Governance
+- DEV-0010 and DEV-0011: `remediation_status: implemented_pending_approval`. They stay open until
+  an approver is appointed (tests/test_governance.py forbids closing without one).
+
 ## [1.2.0] - 2026-12-04
 
 ### APGI v1.2 — Single Source of Truth alignment (breaking)

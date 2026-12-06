@@ -55,7 +55,7 @@ def main() -> int:
         "design": results["design"],
         "registered_target_r": results["target_r"],
         "meets_registered_target": {k: measured[k] > results["target_r"] for k in TARGETS},
-        "note": "Targets are test thresholds, not approved acceptance criteria. Oracle S read-out plus event sequence; behaviour carries at most this information (CL-46). §17 degeneracy tests are not run here (DEV-0011).",
+        "note": "Targets are test thresholds, not approved acceptance criteria. Oracle S read-out plus event sequence; behaviour carries at most this information (CL-46). §17 gate and TC-08 degeneracies: evidence/runs/AUD-EXEC-01-recovery-gate.json (DEV-0011).",
     }
     out = ROOT / "evidence" / "runs" / "AUD-EXEC-01-recovery.json"
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -42,7 +42,7 @@ SCRIPT_OUT    = $(SCRIPTS_DIR)/output
         figure-1 figure-2 figure-3 figure-4 \
         figure-5 figure-6 figure-7 figure-8 \
         analysis seeds validate notebooks specs validate-all \
-        test test-fast lint typecheck \
+        test test-fast recovery-gate lint typecheck \
         clean clean-outputs clean-all \
         help
 
@@ -70,6 +70,7 @@ help:
 	@echo ""
 	@echo "  test             Full pytest suite with coverage"
 	@echo "  test-fast        pytest without coverage"
+	@echo "  recovery-gate    SSOT §17 recovery study -> evidence/runs/AUD-EXEC-01-recovery-gate.json"
 	@echo "  lint             ruff style check"
 	@echo "  typecheck        mypy type check"
 	@echo ""
@@ -147,6 +148,10 @@ test:
 
 test-fast:
 	$(PYTHON) -m pytest tests/ -v --no-cov
+
+# SSOT §17 recovery study (TC-08d–g, DEV-0011); about 3 min on two cores
+recovery-gate:
+	$(PYTHON) scripts/run_recovery_gate.py --jobs 2
 
 # ─── Code quality ─────────────────────────────────────────────────────────────
 lint:

@@ -7,9 +7,10 @@ raise; returning normally is a silent acceptance.
 
 import inspect
 
-import apgi.core as core
 import numpy as np
 import pytest
+
+import apgi.core as core
 from apgi import parameter_recovery as pr
 from apgi.clinical import EnhancedClinicalInterpreter
 from apgi.extensions.hierarchical import HierarchicalLevel

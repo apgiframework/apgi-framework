@@ -53,6 +53,9 @@ VARIANTS: Mapping[str, Mapping[str, object]] = MappingProxyType(
         "MV-LNN-EXT-1": _record(
             model_version="0.1.0", status="exploratory", code="apgi.extensions.liquid_network"
         ),
+        "MV-MULTISCALE-EXT-1": _record(
+            model_version="1.2.0", status="exploratory", code="apgi.extensions.multiscale"
+        ),
         "MV-SAMPLE-DOC-1": _record(
             model_version="0.2.0",
             status="exploratory_illustrative",
