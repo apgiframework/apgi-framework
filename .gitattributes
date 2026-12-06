@@ -1,0 +1,10 @@
+# The specification bundle (bundle/SHA256SUMS), the protocol lock and the evidence
+# hashes are verified byte for byte, so text files keep LF line endings on every
+# platform. Without this, a Windows checkout with core.autocrlf=true converts them to
+# CRLF and scripts/build_spec_bundle.py --check reports checksum mismatches.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.h5 binary
+*.npz binary
+*.zip binary
