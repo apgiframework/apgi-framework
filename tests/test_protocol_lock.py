@@ -76,7 +76,7 @@ def test_missing_extra_or_wrong_release_refused(protocol_copy, mutation):
 
 def test_schema_change_is_covered_by_lock(protocol_copy):
     schema = protocol_copy / "schemas" / "protocol.schema.json"
-    schema.write_text(schema.read_text(encoding="utf-8") + " ")
+    schema.write_text(schema.read_text(encoding="utf-8") + " ", encoding="utf-8")
     with pytest.raises(ProtocolLockError):
         load_protocols(protocol_copy)
 

@@ -42,7 +42,7 @@ def test_consumer_rejects_altered_bundle(tmp_path):
     reg.write_text(reg.read_text(encoding="utf-8").replace("default: 0.60", "default: 0.61", 1), encoding="utf-8")
     with pytest.raises(BundleVerificationError, match="checksum mismatch"):
         verify_bundle(tmp_path)
-    reg.write_text((ROOT / "specifications/model/parameter-registry.yaml").read_text(encoding="utf-8"))
+    reg.write_text((ROOT / "specifications/model/parameter-registry.yaml").read_text(encoding="utf-8"), encoding="utf-8")
     (tmp_path / "gates" / "rogue.yaml").write_text("x: 1\n", encoding="utf-8")
     with pytest.raises(BundleVerificationError, match="unlisted"):
         verify_bundle(tmp_path)
