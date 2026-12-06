@@ -84,11 +84,17 @@ def test_manifest_records_content_fingerprints(manifest):
 
 @pytest.fixture(scope="module")
 def generate_seeds():
-    import importlib
+    """Load data/generate_seeds.py by path: an installed package named `data` (present in some
+    Python installations) would otherwise shadow the repository's data/ directory."""
+    import importlib.util
     import sys
 
     sys.path.insert(0, str(ROOT))
-    return importlib.import_module("data.generate_seeds")
+    spec = importlib.util.spec_from_file_location("apgi_data_generate_seeds", ROOT / "data" / "generate_seeds.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
 
 
 def _write(path, **arrays):
