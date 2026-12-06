@@ -147,26 +147,26 @@ def test_clinical_group_totals():
 )
 def test_invalid_json_is_reported(tmp_path, text, capsys):
     schema = tmp_path / "schema.json"
-    schema.write_text('{"type":"object"}')
+    schema.write_text('{"type":"object"}', encoding="utf-8")
     instance = tmp_path / "protocol_test.json"
-    instance.write_text(text)
+    instance.write_text(text, encoding="utf-8")
     assert validator.validate_protocols(schema, [instance]) == 1
     assert "FAIL" in capsys.readouterr().err
 
 
 def test_empty_and_missing_inputs_fail(tmp_path):
     schema = tmp_path / "schema.json"
-    schema.write_text('{"type":"object"}')
+    schema.write_text('{"type":"object"}', encoding="utf-8")
     assert validator.validate_protocols(schema, []) == 1
     assert validator.validate_protocols(schema, [tmp_path / "missing.json"]) == 1
     assert validator.validate_protocols(tmp_path / "missing-schema.json", []) == 1
-    schema.write_text('{"type": "bogus"}')
+    schema.write_text('{"type": "bogus"}', encoding="utf-8")
     assert validator.validate_protocols(schema, []) == 1
 
 
 def test_discovery_is_dynamic_and_excludes_metadata(release):
     assert validator.validate_protocols(release / "schemas/protocol.schema.json") == 0
-    (release / "protocol_broken.json").write_text("{}")
+    (release / "protocol_broken.json").write_text("{}", encoding="utf-8")
     assert validator.validate_protocols(release / "schemas/protocol.schema.json") == 1
 
 
@@ -183,7 +183,7 @@ def test_release_membership(release, action):
 
 
 def test_manifest_detects_tampering(release):
-    (release / "CHANGELOG.md").write_text("Changed without refreshing checksum")
+    (release / "CHANGELOG.md").write_text("Changed without refreshing checksum", encoding="utf-8")
     assert validator.validate_release(release) == 1
     assert validator.validate_release(release, refresh_metadata=True) == 0
     assert validator.validate_release(release) == 0

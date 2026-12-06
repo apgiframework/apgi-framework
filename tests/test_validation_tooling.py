@@ -39,11 +39,11 @@ def test_consumer_rejects_altered_bundle(tmp_path):
         shutil.copytree(ROOT / top, tmp_path / top, ignore=shutil.ignore_patterns("__pycache__"))
     verify_bundle(tmp_path)
     reg = tmp_path / "specifications/model/parameter-registry.yaml"
-    reg.write_text(reg.read_text(encoding="utf-8").replace("default: 0.60", "default: 0.61", 1))
+    reg.write_text(reg.read_text(encoding="utf-8").replace("default: 0.60", "default: 0.61", 1), encoding="utf-8")
     with pytest.raises(BundleVerificationError, match="checksum mismatch"):
         verify_bundle(tmp_path)
     reg.write_text((ROOT / "specifications/model/parameter-registry.yaml").read_text(encoding="utf-8"))
-    (tmp_path / "gates" / "rogue.yaml").write_text("x: 1\n")
+    (tmp_path / "gates" / "rogue.yaml").write_text("x: 1\n", encoding="utf-8")
     with pytest.raises(BundleVerificationError, match="unlisted"):
         verify_bundle(tmp_path)
 
@@ -98,7 +98,7 @@ def test_terminology_scan_detects_forbidden_expansion(tmp_path):
     import scan_terminology
 
     bad = tmp_path / "bad.md"
-    bad.write_text("APGI (Adaptive Predictive Global Integration) is wrong.")
+    bad.write_text("APGI (Adaptive Predictive Global Integration) is wrong.", encoding="utf-8")
     original = scan_terminology.ROOT
     scan_terminology.ROOT = tmp_path
     try:

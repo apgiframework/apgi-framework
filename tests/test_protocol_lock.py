@@ -35,7 +35,7 @@ def _rehash(folder: pathlib.Path) -> None:
     manifest = json.loads((folder / "MANIFEST.json").read_text(encoding="utf-8"))
     for entry in manifest["files"]:
         entry["sha256"] = hashlib.sha256((folder / entry["path"]).read_bytes()).hexdigest()
-    (folder / "MANIFEST.json").write_text(json.dumps(manifest, indent=2))
+    (folder / "MANIFEST.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
 def test_untouched_set_verifies_and_loads():
@@ -53,7 +53,7 @@ def test_single_altered_file_refuses_and_produces_no_output(protocol_copy, tmp_p
     def pipeline():
         protocols = load_protocols(protocol_copy)  # must raise before any output
         out_dir.mkdir()
-        (out_dir / "result.json").write_text(json.dumps(list(protocols)))
+        (out_dir / "result.json").write_text(json.dumps(list(protocols)), encoding="utf-8")
 
     with pytest.raises(ProtocolLockError, match="sha256 mismatch: protocol_3"):
         pipeline()
@@ -69,7 +69,7 @@ def test_missing_extra_or_wrong_release_refused(protocol_copy, mutation):
     else:
         manifest = json.loads((protocol_copy / "MANIFEST.json").read_text(encoding="utf-8"))
         manifest["release"] = "9.9.9"
-        (protocol_copy / "MANIFEST.json").write_text(json.dumps(manifest))
+        (protocol_copy / "MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ProtocolLockError):
         load_protocols(protocol_copy)
 
@@ -100,7 +100,7 @@ def test_incompatible_version_rejected(protocol_copy):
     path = protocol_copy / "protocol_2_somatic_agent_sim.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     data["version"] = "1.1.0"
-    path.write_text(json.dumps(data))
+    path.write_text(json.dumps(data), encoding="utf-8")
     _rehash(protocol_copy)
     with pytest.raises(ProtocolValidationError):
         load_protocols(protocol_copy)
@@ -129,7 +129,7 @@ def test_decision_rule_hash_matches_registry():
 def test_audit_events_emitted(protocol_copy, caplog):
     with caplog.at_level(logging.INFO, logger="apgi.protocols"):
         load_protocols(ROOT / "protocols")
-        (protocol_copy / "VALIDATION.json").write_text("{}")
+        (protocol_copy / "VALIDATION.json").write_text("{}", encoding="utf-8")
         with pytest.raises(ProtocolLockError):
             verify_lock(protocol_copy)
     events = [json.loads(r.message)["event"] for r in caplog.records]
