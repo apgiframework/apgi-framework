@@ -75,8 +75,8 @@ jobs:
           name: validation-evidence-py${{ matrix.python-version }}
           path: evidence-ci/
 
-      - name: Validate v1.1 figure series
-        run: python figures/v1_1/validate.py
+      - name: Validate v1.2 figure release
+        run: python figures/v1_2/validate.py
 
       # All 31 frozen v1.0 scripts rebuild in a temporary mirror (nothing is
       # overwritten) and must give identical bytes on two runs.
@@ -100,7 +100,7 @@ jobs:
             notebooks/protocol7_doc_biomarker.ipynb \
             --tb=short -q
 
-  # Every v1.1 figure must rebuild byte for byte from the committed code. Byte
+  # Every v1.2 figure must rebuild byte for byte from the committed code. Byte
   # identity needs the pinned figure environment, not the unpinned dev install.
   figures-reproducible:
     runs-on: ubuntu-latest
@@ -117,8 +117,8 @@ jobs:
           pip install -r figures/requirements-figures.lock
           pip install --no-deps -e .
 
-      - name: "Gate: v1.1 figure series rebuilds byte for byte"
-        run: python figures/reproduce.py --series v1_1
+      - name: "Gate: v1.2 figure release rebuilds byte for byte"
+        run: python figures/reproduce.py --series v1_2
 
   # An installed wheel must carry the protocol lock and specification bundle
   # (setup.py copies them into apgi/_bundle); tested outside the checkout.

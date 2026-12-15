@@ -2,8 +2,8 @@
 
 This module freezes the core equations exactly as released in apgi-framework
 1.1.0 (Paper 1 §4.1, Table 2). It exists only so that results published under
-v1.0/v1.1 (figures/v1_0, figures/v1_1, the tracked seed datasets in
-data/seeds, the v1.1 fixtures) stay reproducible byte for byte, as SSOT v1.2
+v1.0 figures, the tracked v1.1 seed datasets in data/seeds, and the v1.1
+fixtures stay reproducible byte for byte, as SSOT v1.2
 §3.1 requires ("historical publications keep their original definitions").
 
 Do NOT use it for new work. SSOT v1.2 §10.1 prohibits each of these forms in a

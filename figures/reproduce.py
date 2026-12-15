@@ -3,7 +3,7 @@
 Each series is rebuilt in a temporary mirror of the repository, so the committed
 outputs are never overwritten.
 
-* ``v1_1`` (current series): ``figures/v1_1/generate.py`` must reproduce every
+* ``v1_2`` (current release): ``figures/v1_2/generate.py`` must reproduce every
   committed output and generated file byte for byte (``MANIFEST.json``,
   ``CAPTIONS.md``, ``index.html``, 32 figures × PNG/PDF/SVG). Byte identity holds
   in the environment pinned by ``figures/requirements-figures.lock``; the check
@@ -17,7 +17,7 @@ outputs are never overwritten.
 Usage::
 
     python figures/reproduce.py                 # both series
-    python figures/reproduce.py --series v1_1   # the CI gate
+    python figures/reproduce.py --series v1_2   # the CI gate
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ import tempfile
 REPO = pathlib.Path(__file__).resolve().parents[1]
 FIGURES = REPO / "figures"
 LOCK = FIGURES / "requirements-figures.lock"
-V11_GENERATED = ("MANIFEST.json", "CAPTIONS.md", "index.html")
+V12_GENERATED = ("MANIFEST.json", "CAPTIONS.md", "index.html")
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -79,33 +79,35 @@ def mirror(dest: pathlib.Path) -> pathlib.Path:
 
 def run(cmd: list[str], cwd: pathlib.Path) -> None:
     env = {k: v for k, v in os.environ.items() if k != "APGI_DATA_DIR"}  # read the mirror's seeds
+    src = str(REPO / "src")
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (src, env.get("PYTHONPATH", ""))))
     result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=env)
     if result.returncode != 0:
         tail = "\n".join((result.stdout + result.stderr).strip().splitlines()[-8:])
         raise RuntimeError(f"{' '.join(cmd[1:])} failed in {cwd}:\n{tail}")
 
 
-def check_v1_1() -> list[str]:
+def check_v1_2() -> list[str]:
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
         root = mirror(pathlib.Path(tmp))
-        built = root / "figures" / "v1_1"
+        built = root / "figures" / "v1_2"
         shutil.rmtree(built / "output")
-        for name in V11_GENERATED:
+        for name in V12_GENERATED:
             (built / name).unlink()
         run([sys.executable, "generate.py"], built)
-        committed = FIGURES / "v1_1"
+        committed = FIGURES / "v1_2"
         names = sorted(p.name for p in (committed / "output").iterdir() if p.is_file())
         rebuilt = sorted(p.name for p in (built / "output").iterdir() if p.is_file())
         if names != rebuilt:
-            errors.append(f"v1_1: output set differs: {sorted(set(names) ^ set(rebuilt))}")
+            errors.append(f"v1_2: output set differs: {sorted(set(names) ^ set(rebuilt))}")
         for name in sorted(set(names) & set(rebuilt)):
             if sha256(committed / "output" / name) != sha256(built / "output" / name):
-                errors.append(f"v1_1: output/{name} differs from the committed file")
-        for name in V11_GENERATED:
+                errors.append(f"v1_2: output/{name} differs from the committed file")
+        for name in V12_GENERATED:
             if sha256(committed / name) != sha256(built / name):
-                errors.append(f"v1_1: {name} differs from the committed file")
-    print(f"v1_1: {len(names)} outputs and {len(V11_GENERATED)} generated files compared")
+                errors.append(f"v1_2: {name} differs from the committed file")
+    print(f"v1_2: {len(names)} outputs and {len(V12_GENERATED)} generated files compared")
     return errors
 
 
@@ -166,15 +168,15 @@ def check_v1_0() -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--series", choices=["v1_1", "v1_0", "all"], default="all")
+    parser.add_argument("--series", choices=["v1_2", "v1_0", "all"], default="all")
     args = parser.parse_args()
     env = environment_report()
     if env:
-        print("Environment differs from figures/requirements-figures.lock; v1_1 byte identity is "
+        print("Environment differs from figures/requirements-figures.lock; v1_2 byte identity is "
               "guaranteed only in the locked environment:\n  " + "\n  ".join(env))
     errors = []
-    if args.series in ("v1_1", "all"):
-        errors += check_v1_1()
+    if args.series in ("v1_2", "all"):
+        errors += check_v1_2()
     if args.series in ("v1_0", "all"):
         errors += check_v1_0()
     for error in errors:

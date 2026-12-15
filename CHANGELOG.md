@@ -8,6 +8,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Figures
+- The current figure release is APGI v1.2, aligned with protocol specification 1.2.0.
+  The former `figures/v1_1/` directory is now `figures/v1_2/`; generation, validation,
+  CI and documentation use the v1.2 release label.
+
 ### SSOT v1.2 §12 and §17 in this repository (DEV-0010, DEV-0011)
 
 #### Added
@@ -105,7 +110,8 @@ Model variant `MV-CORE-SSOT-1` (model_version 1.2.0) replaces `MV-CORE-DISCRETE-
   the scalar functions, `OnlinePrecisionChannel`, `APGINormalizer`, the clinical
   thresholds, `generate_synthetic_data`, `LiquidNeuralNetwork` and `HierarchicalLevel`
   reject non-finite values too. `tests/test_nonfinite_config.py` covers all 600 cases.
-- **Figure series stale against protocol 1.2.0.** `figures/v1_1/validate.py` failed on
+- **Figure release stale against protocol 1.2.0.** The former `figures/v1_1/validate.py`
+  failed on
   the protocol input hashes. The panels also stated v1.1 rules: PRF1 now shows the
   noradrenergic Pred 0.B decision arm, PRF5 and P1F5 the Pred 4.A criterion shift, PRF2
   and P1F5 Pred 1.E at Severity B with Pred 1.G, every protocol panel specification
@@ -113,7 +119,7 @@ Model variant `MV-CORE-SSOT-1` (model_version 1.2.0) replaces `MV-CORE-DISCRETE-
 - **Figures not reproducible from the committed code.** The exports dated from
   2026-10-15, before the 2026-10-23 editorial pass and the 2026-11-05 generator change,
   and the environment that made them (matplotlib 3.10.8) was recorded nowhere.
-  `figures/reproduce.py` rebuilds both series in a temporary mirror: the v1.1 series must
+  `figures/reproduce.py` rebuilds both series in a temporary mirror: the v1.2 series must
   match byte for byte in the environment pinned by `figures/requirements-figures.lock`;
   all 31 frozen v1.0 scripts must be deterministic (the shared helper no longer stamps a
   PDF creation date). The published v1.0 images are unchanged.
@@ -123,7 +129,7 @@ Model variant `MV-CORE-SSOT-1` (model_version 1.2.0) replaces `MV-CORE-DISCRETE-
   `default_protocols_dir()` and `default_root()` fall back to the packaged copy.
 - **`make figure-1` … `figure-8` called missing scripts.** They now run the v1.0
   protocol scripts (Figure N = Protocol N−1); `make figures` rebuilds and validates the
-  v1.1 series; `make figures-check` runs the reproducibility gate.
+  v1.2 release; `make figures-check` runs the reproducibility gate.
 
 #### Added
 - CI jobs `figures-reproducible` (pinned environment) and `wheel` (build, install

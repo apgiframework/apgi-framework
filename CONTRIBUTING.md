@@ -99,14 +99,14 @@ bash reproduce_all.sh --local   # use locally generated seeds instead of Zenodo
 
 ## Adding a figure
 
-New figures belong to the current series in `figures/v1_1/`; `figures/v1_0/` is frozen (see
+New figures belong to the current release in `figures/v1_2/`; `figures/v1_0/` is frozen (see
 `figures/README.md`).
 
-1. Add the figure to `figures/v1_1/generate.py` (or a helper module it runs), give it a caption in
+1. Add the figure to `figures/v1_2/generate.py` (or a helper module it runs), give it a caption in
    `captions.json`, and, if it replaces a 1.0 figure, map the old path in its `MAPPING`.
-2. Run `python3 figures/v1_1/generate.py`, then `python3 figures/v1_1/validate.py` (CI runs the
+2. Run `python3 figures/v1_2/generate.py`, then `python3 figures/v1_2/validate.py` (CI runs the
    validator).
-3. Commit the PNG/PDF/SVG exports in `figures/v1_1/output/` together with the refreshed
+3. Commit the PNG/PDF/SVG exports in `figures/v1_2/output/` together with the refreshed
    `MANIFEST.json`, `VALIDATION.json` and `index.html`, so reviewers can inspect figures without
    running the pipeline.
 

@@ -105,11 +105,11 @@ python3 -I fixtures/generate_fixtures.py --check
 # ------------------------------------------------------------------
 echo ""
 echo "--- Step 4: figures ---"
-# Validate the committed v1.1 series, then rebuild every figure (v1.1 and all
+# Validate the committed v1.2 release, then rebuild every figure (v1.2 and all
 # 31 frozen v1.0 scripts) in a temporary mirror: v1.1 must match byte for byte,
 # v1.0 must be deterministic. Committed figures are never overwritten. Byte
 # identity needs figures/requirements-figures.lock (Python 3.11).
-python3 figures/v1_1/validate.py > /dev/null && echo "  v1.1 figure series: valid"
+python3 figures/v1_2/validate.py > /dev/null && echo "  v1.2 figure release: valid"
 python3 figures/reproduce.py
 
 # ------------------------------------------------------------------

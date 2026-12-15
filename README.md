@@ -11,7 +11,7 @@ The reference Python implementation of **Allostatic Precision-Gated Ignition (AP
 
 [Paper](#citation) · [Specification](#validation-and-limitations) · [Quickstart](#quickstart) · [Documentation](docs/validation/README.md) · [Archive](https://doi.org/10.5281/zenodo.21632263)
 
-![APGI access schematic: precision-weighted prediction errors are centered, accumulated and compared with an allostatic threshold](figures/v1_1/output/GA.png)
+![APGI access schematic: precision-weighted prediction errors are centered, accumulated and compared with an allostatic threshold](figures/v1_2/output/GA.png)
 
 *APGI access schematic (graphical abstract, figure series 1.1). Independently referenced prediction errors are weighted by relative effective gains, centered as excess magnitudes and integrated over time; the access gate compares the accumulated state with the effective allostatic threshold. A model schematic, not empirical evidence.*
 
@@ -179,14 +179,14 @@ The suite covers the SSOT v1.2 core against the 50-digit apgi-lean golden vector
 
 ### Figures
 
-The **APGI 1.1 figure review series** is in [`figures/v1_1/`](figures/v1_1/README.md), with a [side-by-side comparison](figures/v1_1/index.html), revised captions, provenance and a complete mapping of all 31 legacy figures plus one new composite. Generate its 32 PNG/PDF/SVG sets with:
+The **APGI v1.2 figure release** is in [`figures/v1_2/`](figures/v1_2/README.md), with a [side-by-side comparison](figures/v1_2/index.html), revised captions, provenance and a complete mapping of all 31 legacy figures plus one new composite. Generate its 32 PNG/PDF/SVG sets with:
 
 ```bash
-python3 figures/v1_1/generate.py
-python3 figures/v1_1/validate.py
+python3 figures/v1_2/generate.py
+python3 figures/v1_2/validate.py
 ```
 
-The series follows protocol specification 1.2.0. `python3 figures/reproduce.py` (also `make figures-check` and the CI job `figures-reproducible`) rebuilds both series in a temporary mirror, requires every 1.1 export to match the committed bytes, and requires the 31 frozen 1.0 scripts to be deterministic. Byte-identical 1.1 rebuilds need the pinned figure environment:
+The release follows protocol specification 1.2.0. `python3 figures/reproduce.py` (also `make figures-check` and the CI job `figures-reproducible`) rebuilds both series in a temporary mirror, requires every v1.2 export to match the committed bytes, and requires the 31 frozen 1.0 scripts to be deterministic. Byte-identical v1.2 rebuilds need the pinned figure environment:
 
 ```bash
 python3.11 -m venv .venv-figures && . .venv-figures/bin/activate
@@ -194,9 +194,9 @@ pip install -r figures/requirements-figures.lock && pip install --no-deps -e .
 python3 figures/reproduce.py
 ```
 
-Two quantitative panels (parameter recovery and sensitivity/robustness) still await verified 1.1 analysis outputs; their current replacements describe the required analyses.
+Two quantitative panels (parameter recovery and sensitivity/robustness) still await verified v1.2 analysis outputs; their current replacements describe the required analyses.
 
-The following commands reproduce the frozen **1.0** protocol figures in `figures/v1_0/`, not the 1.1 review series. Run `validate.py` first: it checks the committed 1.0 images that these scripts overwrite.
+The following commands reproduce the frozen **1.0** protocol figures in `figures/v1_0/`, not the v1.2 release. Run `validate.py` first: it checks the committed 1.0 images that these scripts overwrite.
 
 ```bash
 python figures/v1_0/protocols/p0_hep_proxy.py            # Figure 1 — Protocol 0: HEP proxy validation (Pred 0.A–0.C)
@@ -267,7 +267,7 @@ apgi-framework/
 ├── figures/               # see figures/README.md
 │   ├── common/            # shared helpers (utils.py)
 │   ├── v1_0/              # frozen 1.0 figures: protocols/, paper1–4/, output/
-│   └── v1_1/              # current 1.1 review series (generate.py, validate.py, output/)
+│ └── v1_2/ # current 1.2 figure release (generate.py, validate.py, output/)
 ├── scripts/               # standalone CLI helpers
 ├── data/                  # local data cache + seed datasets
 │   ├── seeds/             # .npz + .csv + .h5 (sim3) seed files (generated, not committed)

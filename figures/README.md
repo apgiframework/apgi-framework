@@ -1,6 +1,6 @@
 # APGI figures
 
-Two figure series live here. **Version 1.1 (`v1_1/`) is the current series**; version 1.0
+Two figure series live here. **Version 1.2 (`v1_2/`) is the current release**; version 1.0
 (`v1_0/`) is frozen and kept so every published figure can still be traced and regenerated.
 
 ```text
@@ -11,10 +11,10 @@ figures/
 │   ├── protocols/   # protocol figures, one script per protocol: pK_<protocol>.py
 │   ├── output/      # their exports, published numbering: figureN.pdf / figureN.png
 │   └── paper1/ … paper4/   # per-paper figures: generate_fig*.py + output/
-└── v1_1/            # current 1.1 review series
+└── v1_2/            # current 1.2 release
     ├── generate.py, validate.py and helper modules
     ├── captions.json, CAPTIONS.md, MANIFEST.json, PROVENANCE.json, VALIDATION.json
-    ├── index.html   # side-by-side 1.0 / 1.1 comparison
+    ├── index.html   # side-by-side 1.0 / 1.2 comparison
     ├── output/      # 32 figure sets × PNG, PDF, SVG
     └── archive/     # supplied October 4 code, preserved unchanged for audit (not run)
 ```
@@ -25,16 +25,16 @@ figures/
 # Pinned figure environment (Python 3.11); needed for byte-identical rebuilds
 pip install -r figures/requirements-figures.lock && pip install --no-deps -e .
 
-python3 figures/v1_1/validate.py   # check the committed 1.1 series (and the 1.0 baseline images)
+python3 figures/v1_2/validate.py   # check the committed 1.2 release (and the 1.0 baseline images)
 python3 figures/reproduce.py       # rebuild everything in a temporary mirror; nothing is overwritten
-make figures                       # rebuild the 1.1 series in place, then validate it
+make figures                       # rebuild the 1.2 release in place, then validate it
 make figure-1                      # one 1.0 protocol figure (Figure N = Protocol N−1), in place
 ```
 
 `reproduce.py` is the reproducibility gate (CI job `figures-reproducible`, `make figures-check`,
 `bash reproduce_all.sh`):
 
-- **1.1 series:** every PNG, PDF and SVG, plus `MANIFEST.json`, `CAPTIONS.md` and `index.html`, must
+- **1.2 release:** every PNG, PDF and SVG, plus `MANIFEST.json`, `CAPTIONS.md` and `index.html`, must
   rebuild byte for byte in the pinned environment.
 - **1.0 series:** all 31 frozen scripts must run, regenerate every committed output and give identical
   bytes on two runs. The committed 1.0 images are the published record (macOS build, 2026-07-13) and
@@ -60,14 +60,14 @@ which matches the captions in the OSF preregistration.
 | `protocols/p6_ignition_ieeg.py` | 6 | `output/figure7.{pdf,png}` | Figure 7 — iEEG bimodality + AC1 slowing |
 | `protocols/p7_doc_biomarker.py` | 7 | `output/figure8.{pdf,png}` | Figure 8 — Joint PCI–HEP DoC model |
 
-## Mapping: 1.0 → 1.1
+## Mapping: 1.0 → 1.2
 
-All 31 version 1.0 figures map to a 1.1 counterpart, plus a new graphical abstract (`GA`).
-Generated from `v1_1/MANIFEST.json`; paths are relative to `v1_0/`. Some supplements
-intentionally share protocol artwork. For the reason behind each change, see `v1_1/README.md`;
-for the comparison, open `v1_1/index.html`.
+All 31 version 1.0 figures map to a 1.2 counterpart, plus a new graphical abstract (`GA`).
+Generated from `v1_2/MANIFEST.json`; paths are relative to `v1_0/`. Some supplements
+intentionally share protocol artwork. For the reason behind each change, see `v1_2/README.md`;
+for the comparison, open `v1_2/index.html`.
 
-| 1.1 ID | 1.0 figure | 1.1 status |
+| 1.2 ID | 1.0 figure | 1.2 status |
 | :--- | :--- | :--- |
 | `GA` | — (new) | Model schematic |
 | `P1F1` | `paper1/output/fig1_architecture_pipeline` | Model schematic |
@@ -104,8 +104,8 @@ for the comparison, open `v1_1/index.html`.
 
 ## Notes
 
-- `common/` holds only the 1.0 helpers. The 1.1 series keeps its own `v1_1/style.py`; merging the
-  two would change the 1.1 exports and their recorded checksums.
-- `v1_1/archive/` is checked by `validate.py` against `v1_1/PROVENANCE.json`; do not edit it.
-- 1.1 IDs: `P<n>F<k>` = Paper n main figure k, `P<n>S<k>` = supplement, `PRF<k>` = protocol figure k
+- `common/` holds only the 1.0 helpers. The v1.2 release keeps its own `v1_2/style.py`; merging the
+  two would change the v1.2 exports and their recorded checksums.
+- `v1_2/archive/` is checked by `validate.py` against `v1_2/PROVENANCE.json`; do not edit it.
+- 1.2 IDs: `P<n>F<k>` = Paper n main figure k, `P<n>S<k>` = supplement, `PRF<k>` = protocol figure k
   (Protocol k−1), `GA` = graphical abstract.

@@ -10,7 +10,7 @@
 #   make reproduce        — full pipeline via reproduce_all.sh (Zenodo data)
 #   make reproduce-local  — full pipeline using local seeds (no download)
 #   make reproduce-gen    — regenerate seeds then run full pipeline
-#   make figures          — rebuild the current v1.1 figure series, then validate it
+#   make figures          — rebuild the current v1.2 figure release, then validate it
 #   make figures-check    — check every figure reproduces (temporary mirror; nothing overwritten)
 #   make figure-1 … figure-8  — v1.0 protocol figures (Figure N = Protocol N−1); overwrites published images
 #   make analysis         — run bifurcation + somatic-marker analysis scripts
@@ -60,7 +60,7 @@ help:
 	@echo "  reproduce-local  Full pipeline using local seeds"
 	@echo "  reproduce-gen    Regenerate seeds then full pipeline"
 	@echo ""
-	@echo "  figures          Rebuild + validate the v1.1 figure series"
+	@echo "  figures          Rebuild + validate the v1.2 figure release"
 	@echo "  figures-check    Check all figures reproduce (needs figures/requirements-figures.lock)"
 	@echo "  figure-1 … figure-8  v1.0 protocol figures (overwrite published images)"
 	@echo "  analysis         Bifurcation + somatic-marker scripts"
@@ -97,11 +97,11 @@ reproduce-gen:
 	bash reproduce_all.sh --generate
 
 # ─── Figure generation ────────────────────────────────────────────────────────
-# The current series is figures/v1_1 (32 figures × PNG/PDF/SVG). Byte-identical
+# The current release is figures/v1_2 (32 figures × PNG/PDF/SVG). Byte-identical
 # rebuilds need the environment in figures/requirements-figures.lock.
 figures:
-	cd $(FIGURES_DIR)/v1_1 && $(PYTHON) generate.py
-	$(PYTHON) $(FIGURES_DIR)/v1_1/validate.py > /dev/null && echo "v1.1 figure series: valid"
+	cd $(FIGURES_DIR)/v1_2 && PYTHONPATH="$(CURDIR)/src:$(PYTHONPATH)" $(PYTHON) generate.py
+	$(PYTHON) $(FIGURES_DIR)/v1_2/validate.py > /dev/null && echo "v1.2 figure release: valid"
 
 figures-check:
 	$(PYTHON) $(FIGURES_DIR)/reproduce.py
