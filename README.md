@@ -35,7 +35,7 @@ It is the companion code release for the paper series:
 
 | Item | Current state |
 | :--- | :--- |
-| Library | **1.2.0** (released 4 December 2026): APGI v1.2, SSOT v1.2, model variant `MV-CORE-SSOT-1` |
+| Library | **1.2.0** (released 16 December 2026): APGI v1.2, SSOT v1.2, model variant `MV-CORE-SSOT-1` |
 | Protocol specifications | **1.2.0**, carrying OSF Amendment 2 |
 | OSF registration | [osf.io/yk29g](https://osf.io/yk29g): base registration 24 August 2026; Amendment 1, 22 October 2026; **Amendment 2 (framework version 1.2), filed 9 December 2026** before any data collection for the protocols it changes |
 | Validation status | **Not certified** (APGI-VAL-SPEC-1.2 component A03; no governance role appointed) |

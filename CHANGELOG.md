@@ -6,12 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [Unreleased]
+## [1.2.0] - 2026-12-16
 
 ### Figures
 - The current figure release is APGI v1.2, aligned with protocol specification 1.2.0.
   The former `figures/v1_1/` directory is now `figures/v1_2/`; generation, validation,
   CI and documentation use the v1.2 release label.
+- Every v1.2 export is built in the pinned figure environment (`figures/requirements-figures.lock`,
+  matplotlib 3.10.8, Python 3.11, Linux x86-64), so `figures/reproduce.py` matches it byte for byte.
+  The frozen v1.0 published images (`figures/v1_0/output/figure1`–`figure8`) are kept as published.
 
 ### SSOT v1.2 §12 and §17 in this repository (DEV-0010, DEV-0011)
 
@@ -39,8 +42,6 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 #### Governance
 - DEV-0010 and DEV-0011: `remediation_status: implemented_pending_approval`. They stay open until
   an approver is appointed (tests/test_governance.py forbids closing without one).
-
-## [1.2.0] - 2026-12-04
 
 ### APGI v1.2 — Single Source of Truth alignment
 

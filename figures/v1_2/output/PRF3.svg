@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="790.56pt" height="438.820547pt" viewBox="0 0 790.56 438.820547" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="790.56pt" height="438.594687pt" viewBox="0 0 790.56 438.594687" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -20,10 +20,10 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 438.820547 
-L 790.56 438.820547 
-L 790.56 0 
-L 0 0 
+   <path d="M 0 438.594687 
+L 790.56 438.594687 
+L 790.56 -0 
+L 0 -0 
 z
 " style="fill: #ffffff"/>
   </g>
@@ -39,7 +39,7 @@ Q 110.16 79.79328 110.16 82.38816
 L 110.16 138.61056 
 Q 110.16 141.20544 113.009362 141.20544 
 z
-" clip-path="url(#p16858ef6a7)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p957366ce8b)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 113.009362 210.40224 
@@ -52,7 +52,7 @@ Q 110.16 148.99008 110.16 151.58496
 L 110.16 207.80736 
 Q 110.16 210.40224 113.009362 210.40224 
 z
-" clip-path="url(#p16858ef6a7)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p957366ce8b)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 113.009362 279.59904 
@@ -65,28 +65,28 @@ Q 110.16 218.18688 110.16 220.78176
 L 110.16 277.00416 
 Q 110.16 279.59904 113.009362 279.59904 
 z
-" clip-path="url(#p16858ef6a7)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p957366ce8b)" style="fill: #f3f7fa; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="118.708085" y="97.771237" transform="rotate(-0 118.708085 97.771237)">1 · Independent calibration</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="118.708085" y="97.771238" transform="rotate(-0 118.708085 97.771238)">1 · Independent calibration</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 126.226913)">Published CP-3a data: N≥60</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 138.855037)">Freeze parameter and observation manifest</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 122.960194)">Published CP-3a data: N≥60</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 135.089803)">Freeze parameter and observation manifest</text>
    </g>
    <g id="text_3">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="118.708085" y="166.968037" transform="rotate(-0 118.708085 166.968037)">2 · Simulation</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 194.551837)">7 architectures × 1,000 seeds per condition</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 208.464572)">500 trials/environment; seed-level inference</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 192.156994)">7 architectures × 1,000 seeds per condition</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 204.286603)">500 trials/environment; seed-level inference</text>
    </g>
    <g id="text_5">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="118.708085" y="236.164837" transform="rotate(-0 118.708085 236.164837)">3 · Human model comparison</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 263.748637)">Independent IGT test cohort: N=80</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 277.248637)">ΔBIC≥10 against each alternative; CV evidence</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 261.353794)">Independent IGT test cohort: N=80</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(118.708085 273.483403)">ΔBIC≥10 against each alternative; CV evidence</text>
    </g>
   </g>
   <g id="axes_2">
@@ -111,7 +111,7 @@ L 715.001779 212.502857
 L 715.001779 286.642286 
 L 766.808356 286.642286 
 L 766.808356 323.712 
-" clip-path="url(#p8c7631f99b)" style="fill: #0072b2; opacity: 0.4"/>
+" clip-path="url(#pc481a4306b)" style="fill: #0072b2; opacity: 0.4"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -126,7 +126,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="507.775474" y="337.549891" transform="rotate(-0 507.775474 337.549891)">0</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="507.775474" y="337.550594" transform="rotate(-0 507.775474 337.550594)">0</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -136,7 +136,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="559.58205" y="337.549891" transform="rotate(-0 559.58205 337.549891)">100</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="559.58205" y="337.550594" transform="rotate(-0 559.58205 337.550594)">100</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -146,7 +146,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="611.388627" y="337.549891" transform="rotate(-0 611.388627 337.549891)">200</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="611.388627" y="337.550594" transform="rotate(-0 611.388627 337.550594)">200</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -156,7 +156,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="663.195203" y="337.549891" transform="rotate(-0 663.195203 337.549891)">300</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="663.195203" y="337.550594" transform="rotate(-0 663.195203 337.550594)">300</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -166,7 +166,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="715.001779" y="337.549891" transform="rotate(-0 715.001779 337.549891)">400</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="715.001779" y="337.550594" transform="rotate(-0 715.001779 337.550594)">400</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -176,11 +176,11 @@ L 0 3.5
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="766.808356" y="337.549891" transform="rotate(-0 766.808356 337.549891)">500</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="766.808356" y="337.550594" transform="rotate(-0 766.808356 337.550594)">500</text>
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="637.291915" y="350.550594" transform="rotate(-0 637.291915 350.550594)">Trial within seed / environment</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="637.291915" y="350.260906" transform="rotate(-0 637.291915 350.260906)">Trial within seed / environment</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -196,7 +196,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_14">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="327.130945" transform="rotate(-0 487.82383 327.130945)">0.0</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="327.131297" transform="rotate(-0 487.82383 327.131297)">0.0</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -206,7 +206,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_15">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="290.061231" transform="rotate(-0 487.82383 290.061231)">0.1</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="290.061583" transform="rotate(-0 487.82383 290.061583)">0.1</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -216,7 +216,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_16">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="252.991517" transform="rotate(-0 487.82383 252.991517)">0.2</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="252.991868" transform="rotate(-0 487.82383 252.991868)">0.2</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -226,7 +226,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_17">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="215.921802" transform="rotate(-0 487.82383 215.921802)">0.3</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="215.922154" transform="rotate(-0 487.82383 215.922154)">0.3</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -236,7 +236,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_18">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="178.852088" transform="rotate(-0 487.82383 178.852088)">0.4</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="178.85244" transform="rotate(-0 487.82383 178.85244)">0.4</text>
      </g>
     </g>
     <g id="ytick_6">
@@ -246,7 +246,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_19">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="141.782374" transform="rotate(-0 487.82383 141.782374)">0.5</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="141.782725" transform="rotate(-0 487.82383 141.782725)">0.5</text>
      </g>
     </g>
     <g id="ytick_7">
@@ -256,7 +256,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_20">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="104.71266" transform="rotate(-0 487.82383 104.71266)">0.6</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="104.713011" transform="rotate(-0 487.82383 104.713011)">0.6</text>
      </g>
     </g>
     <g id="ytick_8">
@@ -266,11 +266,11 @@ L -3.5 0
       </g>
      </g>
      <g id="text_21">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="67.642945" transform="rotate(-0 487.82383 67.642945)">0.7</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="487.82383" y="67.643297" transform="rotate(-0 487.82383 67.643297)">0.7</text>
      </g>
     </g>
     <g id="text_22">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="467.348908" y="193.968" transform="rotate(-90 467.348908 193.968)">Volatility</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="467.639299" y="193.968" transform="rotate(-90 467.639299 193.968)">Volatility</text>
     </g>
    </g>
    <g id="patch_7">
@@ -287,7 +287,7 @@ L 779.76 323.712
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="515.54646" y="90.1728" transform="rotate(-0 515.54646 90.1728)">Lead–lag window: ±5 trials</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(515.54646 131.267939)">Median within-seed Kendall τ</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(515.54646 131.992369)">Median within-seed Kendall τ</text>
     <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(515.54646 142.0704)">with seed-level bootstrap interval</text>
    </g>
    <g id="text_25">
@@ -305,10 +305,10 @@ L 779.76 323.712
   </g>
  </g>
  <defs>
-  <clipPath id="p16858ef6a7">
+  <clipPath id="p957366ce8b">
    <rect x="110.16" y="64.224" width="284.93617" height="259.488"/>
   </clipPath>
-  <clipPath id="p8c7631f99b">
+  <clipPath id="pc481a4306b">
    <rect x="494.82383" y="64.224" width="284.93617" height="259.488"/>
   </clipPath>
  </defs>

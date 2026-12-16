@@ -9,7 +9,7 @@ versioning_rules:
 contracts:
   - id: CTR-PROTOCOL-SCHEMA
     artifact: protocols/schemas/protocol.schema.json
-    current: "schema_version 1.1.0 (protocol bundle release 1.1.0)"
+    current: "schema_version 1.2.0 (protocol bundle release 1.2.0)"
     consumers_must_accept: ">=1.1.0,<2.0.0"
     breaking_change_rule: "MAJOR bump of the protocol bundle; requires a new protocol lock and OSF amendment"
   - id: CTR-FIXTURES

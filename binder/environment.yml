@@ -1,4 +1,4 @@
-# Binder environment for APGI release 1.1.0.
+# Binder environment for APGI release 1.2.0.
 # Versions match the reference stack recorded in data/seeds/seed_manifest.json;
 # binder/postBuild regenerates data/seeds/ and checks it against
 # data/checksums.sha256.
