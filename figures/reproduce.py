@@ -101,6 +101,23 @@ def png_same(committed: pathlib.Path, rebuilt: pathlib.Path) -> bool:
         return (a.mode, a.size, a.info) == (b.mode, b.size, b.info) and a.tobytes() == b.tobytes()
 
 
+def png_diff(committed: pathlib.Path, rebuilt: pathlib.Path) -> str:
+    """Describe how two PNGs differ: metadata keys, canvas, or pixel share and size."""
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(committed) as a, Image.open(rebuilt) as b:
+        parts = [f"{k}: {a.info.get(k)!r} -> {b.info.get(k)!r}"
+                 for k in sorted(set(a.info) | set(b.info)) if a.info.get(k) != b.info.get(k)]
+        if (a.mode, a.size) != (b.mode, b.size):
+            parts.append(f"{a.mode} {a.size} -> {b.mode} {b.size}")
+        else:
+            d = np.abs(np.asarray(a, int) - np.asarray(b, int))
+            d = d.max(axis=2) if d.ndim == 3 else d
+            parts.append(f"{100 * (d > 0).mean():.3f}% pixels differ, max {d.max()}")
+    return "; ".join(parts)
+
+
 def manifest_same(committed: pathlib.Path, rebuilt: pathlib.Path) -> bool:
     """Equal MANIFEST.json apart from PNG digests (compared by png_same instead)."""
     import json
@@ -134,7 +151,8 @@ def check_v1_2() -> list[str]:
             a, b = committed / "output" / name, built / "output" / name
             same = png_same(a, b) if name.endswith(".png") else sha256(a) == sha256(b)
             if not same:
-                errors.append(f"v1_2: output/{name} differs from the committed file")
+                detail = f" ({png_diff(a, b)})" if name.endswith(".png") else ""
+                errors.append(f"v1_2: output/{name} differs from the committed file{detail}")
         for name in V12_GENERATED:
             a, b = committed / name, built / name
             same = manifest_same(a, b) if name == "MANIFEST.json" else sha256(a) == sha256(b)
