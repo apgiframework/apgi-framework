@@ -102,9 +102,11 @@ jobs:
 
   # Every v1.2 figure must rebuild from the committed code: PDF and SVG byte for
   # byte, PNG pixel for pixel (zlib-ng compression varies with the CPU). This
-  # needs the pinned figure environment, not the unpinned dev install.
+  # needs the pinned figure environment, not the unpinned dev install, on the
+  # pinned platform: PNG anti-aliasing follows the system C library (glibc), so
+  # the runner image is fixed to the one the committed figures were built on.
   figures-reproducible:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
