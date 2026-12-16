@@ -5,7 +5,8 @@ outputs are never overwritten.
 
 * ``v1_2`` (current release): ``figures/v1_2/generate.py`` must reproduce every
   committed output and generated file byte for byte (``MANIFEST.json``,
-  ``CAPTIONS.md``, ``index.html``, 32 figures × PNG/PDF/SVG). Byte identity holds
+  ``CAPTIONS.md``, ``index.html``, 32 figures × PNG/PDF/SVG; PNGs by decoded pixels and
+  metadata, see ``png_same``). Byte identity holds
   in the environment pinned by ``figures/requirements-figures.lock``; the check
   reports any difference between that lock and the running environment.
 * ``v1_0`` (frozen published series): every script must run, regenerate each
@@ -87,6 +88,34 @@ def run(cmd: list[str], cwd: pathlib.Path) -> None:
         raise RuntimeError(f"{' '.join(cmd[1:])} failed in {cwd}:\n{tail}")
 
 
+def png_same(committed: pathlib.Path, rebuilt: pathlib.Path) -> bool:
+    """Equal decoded PNGs: mode, size, every pixel and every metadata chunk.
+
+    PNG bytes are not compared. The pinned Pillow compresses through zlib-ng, whose
+    output depends on the CPU's vector instructions, so identical images can differ
+    in their compressed bytes between machines. PDF and SVG stay byte for byte.
+    """
+    from PIL import Image
+
+    with Image.open(committed) as a, Image.open(rebuilt) as b:
+        return (a.mode, a.size, a.info) == (b.mode, b.size, b.info) and a.tobytes() == b.tobytes()
+
+
+def manifest_same(committed: pathlib.Path, rebuilt: pathlib.Path) -> bool:
+    """Equal MANIFEST.json apart from PNG digests (compared by png_same instead)."""
+    import json
+
+    def masked(path: pathlib.Path) -> dict:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        for record in doc.get("figures", []):
+            for name in record.get("outputs", {}):
+                if name.endswith(".png"):
+                    record["outputs"][name] = "png"
+        return doc
+
+    return masked(committed) == masked(rebuilt)
+
+
 def check_v1_2() -> list[str]:
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -102,10 +131,14 @@ def check_v1_2() -> list[str]:
         if names != rebuilt:
             errors.append(f"v1_2: output set differs: {sorted(set(names) ^ set(rebuilt))}")
         for name in sorted(set(names) & set(rebuilt)):
-            if sha256(committed / "output" / name) != sha256(built / "output" / name):
+            a, b = committed / "output" / name, built / "output" / name
+            same = png_same(a, b) if name.endswith(".png") else sha256(a) == sha256(b)
+            if not same:
                 errors.append(f"v1_2: output/{name} differs from the committed file")
         for name in V12_GENERATED:
-            if sha256(committed / name) != sha256(built / name):
+            a, b = committed / name, built / name
+            same = manifest_same(a, b) if name == "MANIFEST.json" else sha256(a) == sha256(b)
+            if not same:
                 errors.append(f"v1_2: {name} differs from the committed file")
     print(f"v1_2: {len(names)} outputs and {len(V12_GENERATED)} generated files compared")
     return errors

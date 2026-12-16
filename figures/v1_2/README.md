@@ -61,7 +61,8 @@ is labeled specification 1.2.0. The rebuild also carries the 2026-10-23 editoria
 ## Reproducibility
 
 `python3 figures/reproduce.py --series v1_2` rebuilds the release in a temporary mirror and requires
-every export and generated file to match the committed bytes. Byte identity holds in the environment
+every PDF, SVG and generated file to match the committed bytes and every PNG its decoded pixels and
+metadata (PNG compression through zlib-ng varies with the CPU). This holds in the environment
 pinned by `figures/requirements-figures.lock` (Python 3.11, matplotlib 3.10.8, numpy 1.26.4,
 Pillow 13.0.0); CI job `figures-reproducible` runs the check there. Do not re-baseline the protocol
 input hashes in `MANIFEST.json` by hand: regenerate with `generate.py`, so the exports and the hashes
