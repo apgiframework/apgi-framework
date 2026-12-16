@@ -30,7 +30,7 @@
       },
       "n_registered": 59,
       "n_reference": 59,
-      "power_at_reference_n": 0.8065702397831682,
+      "power_at_reference_n": 0.8065702397831683,
       "note": "Registered design is sequential; the fixed-n reference checks only the nominal n_required.",
       "n_match": true,
       "status": "match"
@@ -46,7 +46,7 @@
       },
       "power": {
         "registered": 0.7,
-        "reference": 0.6971131946803879,
+        "reference": 0.6971131946803878,
         "match_1e-6_relative": false,
         "match_at_registered_precision": true
       },
@@ -93,7 +93,7 @@
       },
       "n_registered": 44,
       "n_reference": 44,
-      "power_at_reference_n": 0.9000305933314601,
+      "power_at_reference_n": 0.9000305933314602,
       "n_match": true,
       "status": "match"
     },
@@ -108,7 +108,7 @@
       },
       "power": {
         "registered": 0.83,
-        "reference": 0.8306656074128482,
+        "reference": 0.8306656074128481,
         "match_1e-6_relative": false,
         "match_at_registered_precision": true
       },

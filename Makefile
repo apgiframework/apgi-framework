@@ -7,7 +7,7 @@
 # ───────────────
 #   make install          — install package (runtime deps only)
 #   make install-dev      — install package + all dev/lint/notebook deps
-#   make reproduce        — full pipeline via reproduce_all.sh (Zenodo data)
+#   make reproduce        — full pipeline via reproduce_all.sh (regenerates local seeds)
 #   make reproduce-local  — full pipeline using local seeds (no download)
 #   make reproduce-gen    — regenerate seeds then run full pipeline
 #   make figures          — rebuild the current v1.2 figure release, then validate it
@@ -56,7 +56,7 @@ help:
 	@echo "  install          Install runtime package"
 	@echo "  install-dev      Install package + dev/lint/notebook deps"
 	@echo ""
-	@echo "  reproduce        Full pipeline (Zenodo seed download)"
+	@echo "  reproduce        Full pipeline (regenerates local seeds)"
 	@echo "  reproduce-local  Full pipeline using local seeds"
 	@echo "  reproduce-gen    Regenerate seeds then full pipeline"
 	@echo ""
@@ -67,6 +67,8 @@ help:
 	@echo "  seeds            Regenerate seed datasets"
 	@echo "  validate         Validate protocol JSON files"
 	@echo "  notebooks        Execute + validate Jupyter notebooks"
+	@echo "  specs            Regenerate fixtures, registries, traceability, bundle"
+	@echo "  validate-all     Run every APGI-VAL-SPEC-1.2 CI gate"
 	@echo ""
 	@echo "  test             Full pytest suite with coverage"
 	@echo "  test-fast        pytest without coverage"
@@ -125,7 +127,7 @@ analysis: $(SCRIPT_OUT)
 	@echo "Running bifurcation analysis…"
 	$(PYTHON) $(SCRIPTS_DIR)/APGI_LNN_Bifurcation_Analysis.py --no-show
 	@echo "Running somatic-marker identifiability…"
-	$(PYTHON) $(SCRIPTS_DIR)/APGI_Somatic_Marker_Identifiability.py --no-show
+	$(PYTHON) $(SCRIPTS_DIR)/APGI_Somatic_Marker_Identifiability.py --quiet
 
 # ─── Seed data ────────────────────────────────────────────────────────────────
 seeds:

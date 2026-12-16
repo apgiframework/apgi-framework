@@ -40,7 +40,6 @@ DEFAULT_DIR_NAMES = {
     "dist",
     "backups",
     ".coverage",
-    "site-packages",
     "cache",
 }
 DEFAULT_DIR_PATTERNS = ["*.egg-info", "pip-wheel-metadata"]
@@ -223,6 +222,19 @@ def matches_any(name: str, patterns: Iterable[str]) -> bool:
     return False
 
 
+def _should_skip_traversal(
+    dirname: str,
+    exclude_dir_patterns: Iterable[str],
+    remove_venvs: bool,
+    venv_names: Iterable[str],
+) -> bool:
+    return (
+        dirname in DEFAULT_SKIP_TRAVERSE_DIRS
+        or matches_any(dirname, exclude_dir_patterns)
+        or (not remove_venvs and dirname in venv_names)
+    )
+
+
 def _should_remove_directory(
     dirname: str,
     default_dir_names: set,
@@ -351,7 +363,9 @@ def _process_directories(
 ) -> None:
     """Process directories in current path."""
     for d in list(dirnames):
-        if d in DEFAULT_SKIP_TRAVERSE_DIRS or matches_any(d, exclude_dir_patterns):
+        if _should_skip_traversal(
+            d, exclude_dir_patterns, remove_venvs, venv_names
+        ):
             dirnames.remove(d)
             continue
         should_remove = _should_remove_directory(
@@ -439,6 +453,7 @@ def preview_deletions(
         "total_size_bytes": 0,
         "errors": 0,
     }
+    venv_names = set(venv_names)
     default_dir_names = set(DEFAULT_DIR_NAMES) | set(DEFAULT_EXTRA_DIR_NAMES)
     default_dir_patterns = list(DEFAULT_DIR_PATTERNS)
     default_file_patterns = list(DEFAULT_FILE_PATTERNS) + list(
@@ -452,7 +467,9 @@ def preview_deletions(
             continue
         # Process directories for preview
         for d in list(dirnames):
-            if d in DEFAULT_SKIP_TRAVERSE_DIRS or matches_any(d, exclude_dir_patterns):
+            if _should_skip_traversal(
+                d, exclude_dir_patterns, remove_venvs, venv_names
+            ):
                 continue
             if _should_remove_directory(
                 d,
@@ -579,6 +596,7 @@ def delete_temporary_items(
     Returns statistics about what was removed.
     """
     stats: dict[str, Any] = {"dirs_removed": 0, "files_removed": 0, "errors": 0}
+    venv_names = set(venv_names)
     default_dir_names = set(DEFAULT_DIR_NAMES) | set(DEFAULT_EXTRA_DIR_NAMES)
     default_dir_patterns = list(DEFAULT_DIR_PATTERNS)
     default_file_patterns = list(DEFAULT_FILE_PATTERNS) + list(
