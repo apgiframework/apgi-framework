@@ -5,8 +5,7 @@ outputs are never overwritten.
 
 * ``v1_2`` (current release): ``figures/v1_2/generate.py`` must reproduce every
   committed output and generated file byte for byte (``MANIFEST.json``,
-  ``CAPTIONS.md``, ``index.html``, 32 figures × PNG/PDF/SVG; PNGs by decoded pixels and
-  metadata, see ``png_same``). Byte identity holds
+  ``CAPTIONS.md``, ``index.html``, 32 figures × PNG/PDF/SVG). Byte identity holds
   in the environment pinned by ``figures/requirements-figures.lock``; the check
   reports any difference between that lock and the running environment.
 * ``v1_0`` (frozen published series): every script must run, regenerate each
@@ -79,7 +78,10 @@ def mirror(dest: pathlib.Path) -> pathlib.Path:
 
 
 def run(cmd: list[str], cwd: pathlib.Path) -> None:
-    env = {k: v for k, v in os.environ.items() if k != "APGI_DATA_DIR"}  # read the mirror's seeds
+    # Read the mirror's seeds, and ignore any outside matplotlib configuration: a
+    # matplotlibrc (for example text.hinting) changes every rendered PNG.
+    env = {k: v for k, v in os.environ.items()
+           if k not in {"APGI_DATA_DIR", "MATPLOTLIBRC", "MPLCONFIGDIR", "MPLBACKEND"}}
     src = str(REPO / "src")
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (src, env.get("PYTHONPATH", ""))))
     result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=env)
@@ -88,21 +90,8 @@ def run(cmd: list[str], cwd: pathlib.Path) -> None:
         raise RuntimeError(f"{' '.join(cmd[1:])} failed in {cwd}:\n{tail}")
 
 
-def png_same(committed: pathlib.Path, rebuilt: pathlib.Path) -> bool:
-    """Equal decoded PNGs: mode, size, every pixel and every metadata chunk.
-
-    PNG bytes are not compared. The pinned Pillow compresses through zlib-ng, whose
-    output depends on the CPU's vector instructions, so identical images can differ
-    in their compressed bytes between machines. PDF and SVG stay byte for byte.
-    """
-    from PIL import Image
-
-    with Image.open(committed) as a, Image.open(rebuilt) as b:
-        return (a.mode, a.size, a.info) == (b.mode, b.size, b.info) and a.tobytes() == b.tobytes()
-
-
 def png_diff(committed: pathlib.Path, rebuilt: pathlib.Path) -> str:
-    """Describe how two PNGs differ: metadata keys, canvas, or pixel share and size."""
+    """Describe how two PNGs differ: metadata, canvas, or pixel share and size."""
     import numpy as np
     from PIL import Image
 
@@ -115,22 +104,9 @@ def png_diff(committed: pathlib.Path, rebuilt: pathlib.Path) -> str:
             d = np.abs(np.asarray(a, int) - np.asarray(b, int))
             d = d.max(axis=2) if d.ndim == 3 else d
             parts.append(f"{100 * (d > 0).mean():.3f}% pixels differ, max {d.max()}")
+            if not d.any():
+                parts.append("same pixels, different encoding")
     return "; ".join(parts)
-
-
-def manifest_same(committed: pathlib.Path, rebuilt: pathlib.Path) -> bool:
-    """Equal MANIFEST.json apart from PNG digests (compared by png_same instead)."""
-    import json
-
-    def masked(path: pathlib.Path) -> dict:
-        doc = json.loads(path.read_text(encoding="utf-8"))
-        for record in doc.get("figures", []):
-            for name in record.get("outputs", {}):
-                if name.endswith(".png"):
-                    record["outputs"][name] = "png"
-        return doc
-
-    return masked(committed) == masked(rebuilt)
 
 
 def check_v1_2() -> list[str]:
@@ -149,14 +125,11 @@ def check_v1_2() -> list[str]:
             errors.append(f"v1_2: output set differs: {sorted(set(names) ^ set(rebuilt))}")
         for name in sorted(set(names) & set(rebuilt)):
             a, b = committed / "output" / name, built / "output" / name
-            same = png_same(a, b) if name.endswith(".png") else sha256(a) == sha256(b)
-            if not same:
+            if sha256(a) != sha256(b):
                 detail = f" ({png_diff(a, b)})" if name.endswith(".png") else ""
                 errors.append(f"v1_2: output/{name} differs from the committed file{detail}")
         for name in V12_GENERATED:
-            a, b = committed / name, built / name
-            same = manifest_same(a, b) if name == "MANIFEST.json" else sha256(a) == sha256(b)
-            if not same:
+            if sha256(committed / name) != sha256(built / name):
                 errors.append(f"v1_2: {name} differs from the committed file")
     print(f"v1_2: {len(names)} outputs and {len(V12_GENERATED)} generated files compared")
     return errors

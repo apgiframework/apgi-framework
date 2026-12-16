@@ -15,6 +15,9 @@ OI = dict(black='#20262E', orange='#E69F00', sky='#56B4E9', green='#009E73', yel
 TIER = {3: OI['blue'], 2: OI['green'], 1: OI['verm']}
 TIER_LIGHT = {3: '#E6F1F7', 2: '#E5F4EE', 1: '#FBECE4'}
 INK = '#20262E'
+# Start from matplotlib's defaults so no matplotlibrc (text.hinting, font.family,
+# figure.dpi) on the building machine reaches the exports.
+plt.rcdefaults()
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.titlesize':10,
  'axes.labelsize':9,'legend.fontsize':8,'axes.spines.top':False,'axes.spines.right':False,
  'axes.linewidth':.7,'mathtext.fontset':'dejavusans','pdf.fonttype':42,'svg.fonttype':'none',

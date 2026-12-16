@@ -15,9 +15,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Every v1.2 export is built in the pinned figure environment (`figures/requirements-figures.lock`,
   matplotlib 3.10.8, Python 3.11, Linux x86-64), so `figures/reproduce.py` matches it byte for byte.
   The frozen v1.0 published images (`figures/v1_0/output/figure1`–`figure8`) are kept as published.
-- `figures/reproduce.py` compares v1.2 PNGs by decoded pixels and metadata, and `MANIFEST.json`
-  without its PNG digests: the pinned Pillow compresses through zlib-ng, whose bytes depend on the
-  CPU, so identical images differed between machines. PDF and SVG stay byte for byte.
+- `figures/v1_2/style.py` starts from `matplotlib.rcdefaults()` and `figures/reproduce.py` drops
+  `MATPLOTLIBRC`, `MPLCONFIGDIR` and `MPLBACKEND`, so no machine-level matplotlibrc (for example
+  `text.hinting`) reaches the exports; a failing PNG now reports how it differs.
 
 ### SSOT v1.2 §12 and §17 in this repository (DEV-0010, DEV-0011)
 

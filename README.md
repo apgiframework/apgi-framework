@@ -21,7 +21,7 @@ APGI proposes that a signal reaches conscious access when its precision-weighted
 
 - **Implements the model.** `apgi.core` implements the APGI v1.2 minimal core exactly as the APGI Single Source of Truth v1.2 (SSOT §5–§10; registry apgi-lean specification 0.7.0) specifies it, including the canonical 15-step pipeline. The full equation list is under [Model equations](#model-equations-ssot-v12).
 - **Carries the pre-registered protocols.** `protocols/` holds the eight machine-readable protocol specifications (41 predictions) registered on OSF, locked by SHA-256.
-- **Reproduces the figures.** `figures/` rebuilds every figure of the paper series from committed code: PDF and SVG byte for byte, PNG pixel for pixel.
+- **Reproduces the figures.** `figures/` rebuilds every figure of the paper series, byte for byte, from committed code.
 - **Generates the synthetic data.** `data/generate_seeds.py` regenerates the nine seed datasets deterministically.
 
 It is the companion code release for the paper series:
@@ -66,7 +66,7 @@ Amendment 2 is now part of the registration, so its wording governs every rule i
 - **Signed excess drive.** Surprise is centered on m₀ = √(2/π), so the stimulus-free drive has mean 0 and does not ignite by accumulation alone.
 - **Read-out-only threshold.** Neuromodulatory and urgency terms enter θ_eff but are never written back into the allostatic threshold θ.
 - **Locked protocols.** `apgi.protocols.load_protocols()` refuses altered definitions; every Amendment 2 edit keeps its 1.1.0 text and names its basis.
-- **Reproducible figures.** CI rebuilds both figure series and requires every v1.2 export to match the committed file: PDF and SVG byte for byte, PNG by decoded pixels and metadata.
+- **Byte-identical figures.** CI rebuilds both figure series and requires every 1.1 export to match the committed bytes.
 - **Explicit gaps.** Open deviations are recorded in [`specifications/governance/deviations.yaml`](specifications/governance/deviations.yaml), not hidden.
 
 ## Quickstart
@@ -186,7 +186,7 @@ python3 figures/v1_2/generate.py
 python3 figures/v1_2/validate.py
 ```
 
-The release follows protocol specification 1.2.0. `python3 figures/reproduce.py` (also `make figures-check` and the CI job `figures-reproducible`) rebuilds both series in a temporary mirror, requires every v1.2 PDF and SVG to match the committed bytes and every PNG its decoded pixels and metadata, and requires the 31 frozen 1.0 scripts to be deterministic. Byte-identical v1.2 rebuilds need the pinned figure environment:
+The release follows protocol specification 1.2.0. `python3 figures/reproduce.py` (also `make figures-check` and the CI job `figures-reproducible`) rebuilds both series in a temporary mirror, requires every v1.2 export to match the committed bytes, and requires the 31 frozen 1.0 scripts to be deterministic. Byte-identical v1.2 rebuilds need the pinned figure environment:
 
 ```bash
 python3.11 -m venv .venv-figures && . .venv-figures/bin/activate

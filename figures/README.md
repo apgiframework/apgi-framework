@@ -34,10 +34,8 @@ make figure-1                      # one 1.0 protocol figure (Figure N = Protoco
 `reproduce.py` is the reproducibility gate (CI job `figures-reproducible`, `make figures-check`,
 `bash reproduce_all.sh`):
 
-- **1.2 release:** every PDF and SVG, plus `MANIFEST.json`, `CAPTIONS.md` and `index.html`, must
-  rebuild byte for byte in the pinned environment; every PNG must rebuild with identical pixels and
-  metadata. PNG bytes are not compared: the pinned Pillow compresses through zlib-ng, whose output
-  depends on the CPU, so `MANIFEST.json` is compared without its PNG digests.
+- **1.2 release:** every PNG, PDF and SVG, plus `MANIFEST.json`, `CAPTIONS.md` and `index.html`, must
+  rebuild byte for byte in the pinned environment.
 - **1.0 series:** all 31 frozen scripts must run, regenerate every committed output and give identical
   bytes on two runs. The committed 1.0 images are the published record (macOS build, 2026-07-13) and
   stay unchanged; their typography predates the current shared helper, so they are compared by content

@@ -9,7 +9,7 @@
       "note": "Mathematical Specification §§2–4, 13; normalization follows clamping. Default untransformed error channels shown.",
       "caption": "APGI access schematic. Independently referenced prediction errors are weighted by relative effective gains, centered as excess magnitudes, and integrated over time. The access gate compares the accumulated state with the effective allostatic threshold; cost and expected information value influence threshold dynamics. This is a model schematic, not empirical evidence.",
       "outputs": {
-        "GA.png": "ce6071b782032bf2503ca98104fa6859c48db839105536e7461f86153e0b3112",
+        "GA.png": "175d488a0e38a48c973adf83d2b6c3292070740dc01444dea9e3e93401bc2157",
         "GA.pdf": "5acaab69d1d2094d68ba9c33ddda62290983b59f968bfa2fb8014ee645a3deab",
         "GA.svg": "76b79c296ed55a2b863989c6f30aa34f2e8b24a693e80f55d6c5d8c87f980973"
       }
@@ -21,7 +21,7 @@
       "note": "Mathematical Specification §§2–4, 13; normalization follows clamping. Default untransformed error channels shown.",
       "caption": "The canonical processing sequence separates causal reference standardization, effective-gain clamping and normalization, excess-surprise drive, leaky accumulation, and ignition. The somatic marker amplifies the interoceptive gain; it does not multiply the exteroceptive channel. The displayed excess-magnitude formula is the default untransformed case; the optional Ψ transform requires its own baseline centering.",
       "outputs": {
-        "P1F1.png": "4c6de153398684a62d7cd0fb137f9d0d2e36d9bb135cb9a11cc284860a280c62",
+        "P1F1.png": "7c42350f1003a23cc03e7d80324d41464167fc8b162eb56a8af73f139f0d31a6",
         "P1F1.pdf": "b16b7f953a1a08008e553d123e1e4fd2996ee0c45f08dc2d2c5cc8cc69c2ae55",
         "P1F1.svg": "af9a49fb86908aee23aa296b19dce48739d5ccacf4d4096e880bd7f17545af6e"
       },
@@ -34,7 +34,7 @@
       "note": "Paper 1 Fig 2 / Paper 2 Fig 2; arrows specify proposed functional interactions.",
       "caption": "Proposed vmPFC–VIP⁺–SST⁺ disinhibition pathway. Marker retrieval excites VIP⁺ interneurons, suppressing SST⁺ inhibition and thereby disinhibiting pyramidal dendrites. This proposed physiological implementation requires causal circuit dissociation; it is not established by the schematic.",
       "outputs": {
-        "P1F2.png": "d2017b9fe96b4088f05b2e4c141f6c3228d11e0ffa797f5f8a317902d1e73dbf",
+        "P1F2.png": "a42f21a0dd0f84d8e85cffcb138ff21cb799b09f34e9e34ab11b383e2be1e8b5",
         "P1F2.pdf": "d44a91686f304e941278ab0c2e651b3af9b37e856d4beed8f9c8f32feda9e1c2",
         "P1F2.svg": "963025802f3f7eaafcbea2513c5b1a623e2e6368ddf81bf2bbd0e5638b7aa001"
       },
@@ -47,7 +47,7 @@
       "note": "Paper 1 §4.6; Paper 4 Fig 1. Standard-state ATP conversion; κ and whole-event erasure ratio are distinct.",
       "caption": "Independent event-energy accounting gives approximately 2.4×10¹⁸ ATP, or 0.12 J under the standard-state ATP conversion. The uncalibrated κ bridge measures ATP per bit of ignition-event information. Full-reset and partial-reset erased-state counts belong to a separate Landauer consistency calculation and must not replace the κ denominator.",
       "outputs": {
-        "P1F3.png": "4b0f116707e941e215658429736d4781c25fd2acbcd1360cd67c68a10309074c",
+        "P1F3.png": "9cf0021c7a30ab5d0371867c564b4ef4df1c2fd2e3fc60337d39240b5d3d9b2d",
         "P1F3.pdf": "9197528dbf7982885c0d7031c27ec1440b6a70bc529ce165fbe0c9246b87ca34",
         "P1F3.svg": "505075d28e27cae6c4ad018f119437590b3351f8c7842bb53f1a073bb72c5c78"
       },
@@ -60,7 +60,7 @@
       "note": "Phase boundaries and substrate assignments are hypotheses; latencies depend on stimulus and state.",
       "caption": "Hypothesized onset sequence from sensory error generation to global broadcast. Phase boundaries, cortical assignments and EEG/MEG timings are approximate and stimulus-dependent. Temporal phases are not the five functional pipeline stages one-to-one.",
       "outputs": {
-        "P1F4.png": "1ea49fea321ee9c26f53f2c79d35cd75f14ac7f00f6fa2f43ca456141f108e55",
+        "P1F4.png": "5150b70ca043c169c2f318145a306cc3ea95aae6c63d1ae8bf933718863ce2b6",
         "P1F4.pdf": "1fa0880c91c193b4d770066adc90c838ab0402b3cefdbcd7f0d61ca501b2f95d",
         "P1F4.svg": "21ea962491330ccf8c62b2af2e24cfc96889918fe03bb18c9c1715b066924943"
       },
@@ -73,7 +73,7 @@
       "note": "Protocol 0 gates HEP-dependent claims. Full interval rules and unresolved locks remain in protocols/*.json.",
       "caption": "Epistemic tiers mapped to operational tests and decision context. EEG and behavioral outcomes are operational proxies, not direct measurements of an information-theoretic currency. Protocol 0 gates HEP-dependent inferences; detailed prediction-specific evidence, equivalence and admissibility rules govern over abbreviated null statements.",
       "outputs": {
-        "P1F5.png": "caa03649c23f06a8d99982b88f3462d69f99b99e109e31d8a9c5e7447c652a66",
+        "P1F5.png": "5c9b0a6706a83a53e96d2df26dd4a0abb94d61329d298c76849c7cfda0423fb5",
         "P1F5.pdf": "62f15132996b512297592efc584d9c0e426381a1f90d6ffbf386751e7a086f42",
         "P1F5.svg": "d44031f37b0f4dcb6ac5408a677418d4b5c12c269ef811a18c3c950942cfb620"
       },
@@ -86,7 +86,7 @@
       "note": "Quantitative panels pending verified recovery/sweep outputs from the canonical 1.1 implementation.",
       "caption": "Parameter-recovery verification workflow replacing an unreproduced numerical panel. Independent calibration, synthetic refitting and scaled identifiability diagnostics must be completed against the frozen 1.1 observation model. No recovery correlations, confidence coverage or patient-model fit results are asserted by this replacement.",
       "outputs": {
-        "P1S1.png": "66d4a2fd545112bcd9796f1eb9ac834e7e16f85a6a797efd07caa0877bdd63d1",
+        "P1S1.png": "d2d8d11e255165031ea906bd086b0eb46acc0b5f017628fe96d82108fec80496",
         "P1S1.pdf": "5b706e175c92742fe2a7c97932aab00101878682e9ecf4b6feb783d5cf005265",
         "P1S1.svg": "23c4353deda31445e12793fe34d73dc09c48fe04a3f08ea2258e2cb587289fee"
       },
@@ -99,7 +99,7 @@
       "note": "Quantitative panels pending verified recovery/sweep outputs from the canonical 1.1 implementation.",
       "caption": "Sensitivity and robustness verification workflow replacing hard-coded effect sizes and pass percentages. A canonical 1.1 sweep requires frozen ranges, independent seeds and archived per-run outputs. No new Monte Carlo robustness rates are claimed.",
       "outputs": {
-        "P1S2.png": "8b41adcce88483c57b727d6d40ddaec0ad1a338ac87d7a67be94ac12d97cf94a",
+        "P1S2.png": "ef8a7a599d52f6eb7a63f9774568ed062311de1d5b911a339dc7847c6c3d3932",
         "P1S2.pdf": "a5f32cdd4a2559a611f57a8bbb54811235166b0e022281012f4da15928928526",
         "P1S2.svg": "1c130d6557b224d9c7625906c93d6fd18cf9d145d86d68b4696f4dc978e10cc6"
       },
@@ -112,7 +112,7 @@
       "note": "Shared Protocol 1 artwork (PRF2); replaces legacy Paper 1 Figure S3.",
       "caption": "Cardiac-phase EEG timing and behavioral shape illustration, shared with Protocol Figure PRF2. Individual T-wave end determines the trigger windows; the ECG and example trial positions are schematic. Six fixed contrast levels and illustrative Weibull curves are shown; a curve alone does not satisfy Pred 1.E.",
       "outputs": {
-        "P1S3.png": "b888bd750bacc4340ca55ca2fe58a98706b33c1ee464e0821b52e85a66d8781e",
+        "P1S3.png": "f44b72f28279fbb37579fbceaa3872ba747cd3b2cd121bb133e2f5f2116a8aa9",
         "P1S3.pdf": "532635fc306e7d044cc5cf4d4bfe4f53df418815ca69213ad6c1849d93ddf684",
         "P1S3.svg": "2dd6c36efa578b66cb7ec8c87416cd4592baeece9ff7dcd0ea41f53733aa1deb"
       },
@@ -125,7 +125,7 @@
       "note": "Shared Protocol 3 artwork (PRF4); replaces legacy Paper 1 Figure S4.",
       "caption": "Anticipation-fMRI design, shared with Protocol Figure PRF4. Choice, variable anticipation, outcome and ITI are separated; the drawing uses one illustrative 3-s foreperiod and 8-s ITI. The vmPFC–aINS versus pIC comparison is Pred 3.B in the governing protocol record.",
       "outputs": {
-        "P1S4.png": "500be9c2e12738f0f9d55f2e7387bce5b8d13e07c67aaf8e49ee8842bc5ad9cb",
+        "P1S4.png": "a648b8c0389fd4408748ccf856b51c103020451c5d730a2e0c34c0b74e65df3d",
         "P1S4.pdf": "3daf33ff532a9c69a490154071f1ae23b54e2943cfbe3d95b5bf8fa2895f5709",
         "P1S4.svg": "734a358287ac3fd54e55fc32d9e266689cd65e1f6040750682abb2df3ea3074e"
       },
@@ -138,7 +138,7 @@
       "note": "Paper 2 §2.5 / Fig 1. Scores describe defining properties without additional machinery; not experimental benchmark results.",
       "caption": "Four biological constraints map to APGI computational requirements. Architecture scores count properties supported by defining equations without added machinery: LSM/LNN satisfies four, the attractor three, Transformer two and feedforward network two. This is the manuscript’s analytical audit, not an experimental performance benchmark.",
       "outputs": {
-        "P2F1.png": "6d337607b0f8799a49bbb4f37e6b7e2ab95ddca876a86c38fd22383892e9ee71",
+        "P2F1.png": "414312819eb32ca2c93fe8252cefb706766881ce37d95debaf598d58294b5f47",
         "P2F1.pdf": "34a5fca63798cbeb7db7fceb414f4a48d14353b1954e26ac5bf8f5c804ea3ff0",
         "P2F1.svg": "87bae85e882847354553f89f17b810a7204fccc787c5a1d5b4b686d93bdfd8bb"
       },
@@ -151,7 +151,7 @@
       "note": "Paper 1 Fig 2 / Paper 2 Fig 2; arrows specify proposed functional interactions.",
       "caption": "Proposed cortical implementation of precision gain. The vmPFC–VIP⁺–SST⁺ pathway is situated alongside laminar input/output routes. Apical–basal plateau and burst physiology does not by itself demonstrate the hypothesized prediction-error computation.",
       "outputs": {
-        "P2F2.png": "b68355d03d826a18850bd5f27844f2aba81503383f45e63a6abbdacbcc75e9d6",
+        "P2F2.png": "97aafe7b86cf1498620da594c39310895b387358e80db9cb3ab81bb85d682b83",
         "P2F2.pdf": "9a5911345df159cb6bcdeee6bf659453316efd16b3111a9622d342114b98afb1",
         "P2F2.svg": "15cecaadadd01df857239e517e875be3dcebc3602e56f29c2b504e8f7a4f2d5c"
       },
@@ -164,7 +164,7 @@
       "note": "Π ≤ 10; γsig is not behavioral Weibull shape k. This hysteresis is not a result from the full reservoir model.",
       "caption": "Reduced sigmoid fixed-point model and precision-dependent ignition. The first plotted fold is set to 0.95 by coordinate rescaling; the second lies near 1.02. Curves on the right hold intrinsic γsig=4 and vary Π within its canonical ceiling of 10; their error-referred slopes are not behavioral Weibull αpsy. The reduced-model hysteresis is not a full-reservoir validation result.",
       "outputs": {
-        "P2F3.png": "0e787382c7507b708464b87a6e793af2681ed9e766ae3f2cf322e11c7f968646",
+        "P2F3.png": "03b6d71b71424e639168e2950358edb526f4ce19c003e3d88ea725044372a631",
         "P2F3.pdf": "d7f6b9a65d840f3e2144f8b51666ab8cfac825db43c56db1275629fc793d124f",
         "P2F3.svg": "00b8eecbfad7c1988b5d3062e997cdb90064c30bceb98bff1eb7be545c97465e"
       },
@@ -177,7 +177,7 @@
       "note": "Illustrative masking model with fixed reference gain; critical ISIs require empirical calibration.",
       "caption": "Masking trajectories and parameter sensitivity recomputed from the supplied homogeneous reduced model. The fixed reference gain places the critical ISI near 89.75 ms; increasing target precision shortens it, whereas threshold and spectral-radius changes can lengthen it. No crossing within the search range remains missing. Quantitative ISIs require empirical calibration.",
       "outputs": {
-        "P2F4.png": "8109fe27c994dbfbb9d971b93c2d9820570e264da50cf8aae788dd8ddaa7d855",
+        "P2F4.png": "d70cb7ab3f892b88e630e8f2abf5581556de489337c572a6b940fe59c6e41527",
         "P2F4.pdf": "e15e8dc7a9a00ec190d42b4fc272d0b9b8b00ee09a9c36e00300959779d78ddc",
         "P2F4.svg": "8cc00eedd19f1d31c19fc8114e2707db1581bc7d844ea685d745c9037a87526a"
       },
@@ -190,7 +190,7 @@
       "note": "Protocol JSON overrides the older manuscript/bundle 60 ms target and 250 ms response schematic.",
       "caption": "Distinct non-invasive stimulation and intracranial recording designs. Protocol 5 uses modality-matched controls, target engagement and separate resting PCI probes. Protocol 6 uses clinically indicated electrodes and the governing 33-ms target / 1-s delay schedule; the older companion timing diagram is superseded.",
       "outputs": {
-        "P2S1.png": "c60724fd6bee87c33f21ad19ed1ebc39c5edeb1e7263e787f41760bf28e733ab",
+        "P2S1.png": "4d2f29ca6de1256b7505ed11ff82d36fdee6d769d7eda9c526d5cc7ece896006",
         "P2S1.pdf": "092e0993b69a05c0495d8ea349f3b7bf6b8f3af090ab7639aef9fd3e3d7bb57c",
         "P2S1.svg": "d56e2c15139696f4fe2ba7de3ef603916aa84d9e17a0ae3549e0284975ae408a"
       },
@@ -203,7 +203,7 @@
       "note": "Paper 3 §2.1: nesting is computational, not literal anatomy; operational windows are not the OU spectral poles.",
       "caption": "Five nested functional levels, with L0 as a reflexive sub-APGI substrate and L1–L4 as progressively slower functional strata. Operational windows are separate from the conditional geometric OU poles. Slow endocrine priors set cortical thresholds rather than acting as spiking ignition reservoirs.",
       "outputs": {
-        "P3F1.png": "cd8c0b67b5c3edb0a0f0b38a4bdde68796c367981d62c62c576295acb226a1f0",
+        "P3F1.png": "fccd851233323f25e6335417fe1610241a9d40a56399c632f1c6b3f402bdaa81",
         "P3F1.pdf": "1ddcaa828aed2ebde643f56f388d7179fe329750798dad67a16a8ca42805157a",
         "P3F1.svg": "09fcb430624aa6cde61573318ad6edfcc385952cd0ca00bdb3eb6b02e7b49087"
       },
@@ -216,7 +216,7 @@
       "note": "Equal stationary variance; geometric poles are conditional model assumptions, not measured neural timescales.",
       "caption": "Analytical spectrum from five equal-stationary-variance OU components with τ₀=50 ms and ratio 133. The five-level sum and the L0–L2 partial sum are shown; fitted slopes are approximately −1.01 and −1.00 on their labeled bands, with roughly 5.1 dB ripple for the full sum. Shading denotes the 0.005–100-Hz DC-coupled acquisition band. Poles are conditional model assumptions, not observed timescales.",
       "outputs": {
-        "P3F2.png": "c675b349a216f30729198daf2f639bc8633b911ffd271e7ad65c5ac6bc8a9bd0",
+        "P3F2.png": "fd0272f46eebf9aee3b8042d4e82420dfcbb68e52bffd11b89868747c581468f",
         "P3F2.pdf": "51c4c9d4192b4ab2d9c9db52858e352e5bcb0acd15eeb3513500f1de335cf5a2",
         "P3F2.svg": "98fd41c667dcc57a22c5f964293bfada8a3caffe8f4e25e02c40fe793faf10be"
       },
@@ -229,7 +229,7 @@
       "note": "Paper 3 §3 / Fig 3. Subscripted coupling κ differs from the ATP/bit bridge κ.",
       "caption": "Proposed fast ACC–LC and slow PVN–HPA influences on lower-level processing. LC is a relay rather than a hierarchical stratum; rapid membrane-MR and sustained GR effects are distinguished. Effective α31 and α41 influences are products of nearest-neighbor κ couplings and are unrelated to the ATP/bit κ bridge.",
       "outputs": {
-        "P3F3.png": "9d0e7bf85bc7530ea2c7bb5098c24809d6dd8a5d91378ef45125048f47ad1f03",
+        "P3F3.png": "731a1bbd26725f13771bd1a2754b59b75c59831972daf4969daa44837c669e92",
         "P3F3.pdf": "c26df70e77d3f65fb0e509f8a3bf2600438c05afb2785f20e80dee75033b3e36",
         "P3F3.svg": "6724eb594b6a91096617eb16468926c4e8ca02ca7351da4ba65ab7b3bd7688b8"
       },
@@ -242,7 +242,7 @@
       "note": "Paper 3: AUC ≥0.75, within-site label permutations, ΔAUC ≥0.05 beyond generic EEG features with BCa CI excluding zero.",
       "caption": "Hypothesized psychiatric and clinical profiles with explicit specificity requirements. Major-depression interoceptive precision changes are located at L1; schizophrenia L2 precision is genotype-dependent. Clinical profiling requires the registered permutation and generic-EEG controls; the DoC prognostic study is not evidence for a validated diagnostic classifier.",
       "outputs": {
-        "P3F4.png": "34d0bd9e5006f2e3d4bb2de75c4a0023181f47417019076a4af4f4cf93c1b372",
+        "P3F4.png": "9763a57ac56386142de757173f707250e352f7b75091d78fd5a51fb0f7506227",
         "P3F4.pdf": "196b03f39f758a5ca90a8a149fb4a2d08c763a0b6acc69a66820c02b7be5f472",
         "P3F4.svg": "bdcad87c9ac9a12aecfaa6dff7733035654522f2e2e4de5e4f7ef040013fd9fd"
       },
@@ -255,7 +255,7 @@
       "note": "Protocol 7, specification 1.2.0 (OSF Amendment 2). No observed outcomes. ≥300 clean heartbeats; absolute mean Cz HEP, 250–400 ms. No synthetic clinical separation is shown.",
       "caption": "Protocol 7 baseline cohort and longitudinal patient outcomes. Eighty patients and 30 baseline-only controls enter the cohort; PCI eligibility defines a separate measurement subset. Patients have CRS-R follow-up at 3 and 6 months and secondary GOS-E at 6 months. Primary Pred 7.G is the baseline-HEP prediction of 3-month CRS-R; the joint HEP+PCI model is estimation-first.",
       "outputs": {
-        "P3F5.png": "f172908c52895c471ba77b253cae6e98f8e3a9785c42c09dffeb4d5e34d2617c",
+        "P3F5.png": "19684548fdfb0f7fe3e7382cf2f9a4c74bb22d0b90127ea647124e0d2be40c2f",
         "P3F5.pdf": "8ddf24c2afd49187f96e113a7d7d0f572b6f19b8f5fca1f51259147327704888",
         "P3F5.svg": "bc66ed28f1a6938927b33bc5df11a6228c5a59c969e2fe3454c4141e64cd23ca"
       },
@@ -268,7 +268,7 @@
       "note": "Step heights and ages are illustrative; the testable ordering is L2 → L3 → L4. Not the EEG aperiodic exponent.",
       "caption": "Illustrative developmental trajectory of detection-series DFA α, not the EEG aperiodic exponent or an amplitude-envelope measurement. The solid segment begins at age four; the dashed infant segment requires a suitable proxy. Step heights and exact ages are illustrative; the falsifiable maturation claim is the order L2→L3→L4.",
       "outputs": {
-        "P3F6.png": "9c4595d3cb6b408027b9d53e85c129a5db7e7c91f2d14a4ce043a0312b50a7e6",
+        "P3F6.png": "f83348cfece0b8d7d4c4c3ea8110c5ffac71f761f3330fb4d7f9af43390db9e1",
         "P3F6.pdf": "a922851b574382835bd65388c21c43fba97a0bf588f5e1a5ac521f09cc6ed98d",
         "P3F6.svg": "6f4a3f0e1bc7b16bd8e5f210906f6ed591937f51f06effa2d31e743063d2918e"
       },
@@ -281,7 +281,7 @@
       "note": "Paper 4 Fig 1: ignition information and erased information have different denominators; upward bridges remain unspecified.",
       "caption": "Three epistemic currencies and the downward double-bridge chain. A computational access account requires an unvalidated mapping to ignition-event information and the uncalibrated κ mapping to event energy. Landauer erasure consistency has a different denominator; upward bridges remain unspecified.",
       "outputs": {
-        "P4F1.png": "825307d3941aada9548aa9f2242a7cf8d50b1d327ecaf316d85591b5fe607290",
+        "P4F1.png": "4fb982ecb255179be0a68c4e9f7fd00727a35b29206237c8bbbf736e6e274136",
         "P4F1.pdf": "dfb8a7a8edfd6b056050c05191ecf19e644cabcfc607f3848690268559937550",
         "P4F1.svg": "15179530aaedcd2a041281dd17548b80bc42f7a90bed4d8a298d60e29b15d07f"
       },
@@ -294,7 +294,7 @@
       "note": "No independent scoring performed. Dashed 1.1 line is the 55/100 canonical threshold; coarse acceptance ≥8/14 (≥7/12 for IIT).",
       "caption": "Current Paper 4 Table 8 coarse audit scores. APGI C3 and C4 are means of tier scores 2,1,1 and their bars mark the tier range, not a confidence interval. IIT C6 is not applicable and is excluded from its denominator. Aggregate scores and the canonical 55/100 reference are displayed, but foundational gates also govern the author’s rubric. All scores are single-author provisional judgments, not independently validated rankings.",
       "outputs": {
-        "P4F2.png": "90e5b6a5ae87130b5a610ddc40db36abc9c05db78f2bad22fd38c84d140ea48c",
+        "P4F2.png": "d34e9b84987059022694e2adc28ff0cb128dacc0fff5adcc63cd0ed90322406a",
         "P4F2.pdf": "420ce25ab30a8d5202a1f1d57be118116955f9fd239bfb597e858b29cf5d3083",
         "P4F2.svg": "1b5130d674f4be03eca1d1d39e3d12d725eeb2464cbc3cc722ef038c38aa45ee"
       },
@@ -307,7 +307,7 @@
       "note": "Paper 4 exposition IDs differ from Protocol Pred IDs. Pending registration and calibration are retained.",
       "caption": "The twelve Paper 4 Table S4 prediction records, with target magnitudes, evidence against, feasibility horizons and current validation status. Text is drawn from the manuscript table rather than the older supplied plotting constants. P-number exposition labels differ from protocol Pred IDs; many extensions await registration or calibration.",
       "outputs": {
-        "P4F3.png": "00331972fe809382e2d6d53797661464b55010c01b7ebbc51dc04a0e51dfc05c",
+        "P4F3.png": "f7bfa5660d4806c57efea5af47158e9d8713a8bce0cc0b4301ad705823d3e032",
         "P4F3.pdf": "a215f756c5f9cf6cfa83b1bf28ecec205c8bf32a0fe996fb6fd6f9e35c567e98",
         "P4F3.svg": "efcaf2995b8d0de5a3502bb08d4bbac939637ce33b1005282c1ffb9e553df1bd"
       },
@@ -320,7 +320,7 @@
       "note": "Protocol 0, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Colored regions are decision boundaries, not measurements.",
       "caption": "Protocol 0 HEP proxy validation. Colored regions show registered behavioral, pharmacological and anatomical thresholds, not data. Under OSF Amendment 2 the pharmacological decision arm is noradrenergic (atomoxetine versus oral placebo, gated by a resting pupil increase); the physostigmine arm, with its central EEG engagement check, is reported without decision weight. Independent replication and a responsive anatomical localizer are required; equivalence uses the ±√0.02 bounds and the registered 90% interval rule.",
       "outputs": {
-        "PRF1.png": "2795de4dc782eeb94cbe506d516d1d0f78cfb0e243f3894e8bc7d8741e1814e3",
+        "PRF1.png": "bdc11d2916feb1aeeee0f7fcc90e750474d8570d59e36a2362c8c9451210fd47",
         "PRF1.pdf": "d83000488961602c94f678a87a968d8d380b7b50743da5d0dd3506543ebfeb7d",
         "PRF1.svg": "ab73b6c157f91708fc6647161c944e94104f166f34bc0c735736c7cd8b8bc586"
       },
@@ -333,7 +333,7 @@
       "note": "Protocol 1, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Curves illustrate shape only; Pred 1.E (Severity B) also requires interval and comparator evidence. Severity-A test: Pred 1.G. QUEST count unresolved.",
       "caption": "Protocol 1 personalized cardiac timing and psychometric design. The schematic assumes a 1,000-ms RR interval and T-wave end at 400 ms solely to illustrate the individualized windows. Six contrast levels are fixed; Weibull curves use illustrative baseline/lapse values and are not fitted participant results. Pred 1.E (Severity B under OSF Amendment 2) requires both interval and comparator evidence; the Severity-A test is the no-report bimodality test, Pred 1.G. The unresolved QUEST top-up count is not selected here.",
       "outputs": {
-        "PRF2.png": "b888bd750bacc4340ca55ca2fe58a98706b33c1ee464e0821b52e85a66d8781e",
+        "PRF2.png": "f44b72f28279fbb37579fbceaa3872ba747cd3b2cd121bb133e2f5f2116a8aa9",
         "PRF2.pdf": "532635fc306e7d044cc5cf4d4bfe4f53df418815ca69213ad6c1849d93ddf684",
         "PRF2.svg": "2dd6c36efa578b66cb7ec8c87416cd4592baeece9ff7dcd0ea41f53733aa1deb"
       },
@@ -346,7 +346,7 @@
       "note": "Protocol 2, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Exploratory 2.F / 2.G carry no independent empirical confirmation.",
       "caption": "Protocol 2 independent calibration, simulation and human model-comparison stages. Seven architectures are evaluated across 1,000 seeds per condition with 500 trials per environment; the volatility schedule is the specified five-block schedule. Lead–lag uncertainty is aggregated at seed level, and human IGT comparison uses a disjoint N=80 cohort.",
       "outputs": {
-        "PRF3.png": "1e6711a02ec0da88dcdfa5c4d7e962fbfc07a29c29cfc0a68f2197d83861c84a",
+        "PRF3.png": "7cb9fdfe5de0142f237b35f09f7b32d5c7675b15c99447bb2642f0fdea9ab3dc",
         "PRF3.pdf": "e1a0df04b3237baed331adec919d6deff7a5a7b7a15e4dd56614494b21c2455a",
         "PRF3.svg": "d734689682efc66d407b140ed9e8bd40851bb7b27661c53d7465fa27c4481251"
       },
@@ -359,7 +359,7 @@
       "note": "Protocol 3, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Timeline illustrates a 3 s foreperiod and 8 s ITI; post-shock ITI ≥8 s.",
       "caption": "Protocol 3 anticipation-versus-outcome design. The depicted foreperiod and ITI are examples within registered ranges, not fixed acquisition settings. Pred 3.B tests the vmPFC–aINS pathway against the sensory-control pathway; sample size, expected-value control and contrast control are preserved.",
       "outputs": {
-        "PRF4.png": "500be9c2e12738f0f9d55f2e7387bce5b8d13e07c67aaf8e49ee8842bc5ad9cb",
+        "PRF4.png": "a648b8c0389fd4408748ccf856b51c103020451c5d730a2e0c34c0b74e65df3d",
         "PRF4.pdf": "3daf33ff532a9c69a490154071f1ae23b54e2943cfbe3d95b5bf8fa2895f5709",
         "PRF4.svg": "734a358287ac3fd54e55fc32d9e266689cd65e1f6040750682abb2df3ea3074e"
       },
@@ -372,7 +372,7 @@
       "note": "Protocol 4, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Enroll 64 / target 55 / minimum 48; two labs. Pred 4.A sequential to 90 analyzable (ceiling 105).",
       "caption": "Protocol 4 within-participant state-by-load comparison. Cells identify planned measurements, not outcome values. Under OSF Amendment 2, Pred 4.A is a uniform conservative criterion shift (Δc > 0, BF₁₀ ≥ 100) in sessions that pass the glucose and β-hydroxybutyrate manipulation gate, with a sequential sampling plan; P3b and arousal-adjusted analyses keep their own registered conditions. Covariate adjustment does not establish metabolic-cost mediation.",
       "outputs": {
-        "PRF5.png": "188aee7e97b03c14098eb0b4938e4ffc2f3ad50f700ed3f8b9b9ba2fe9c4e524",
+        "PRF5.png": "85b35288a0c65ffbcf40a5d7f8ff35b3401bed3cbb75bcf257505a623beca7e0",
         "PRF5.pdf": "1f6bd756fc2fb2df4fbc24d4e1fa227e5a4ddbbcc17a4d96bf681ff64428f7ba",
         "PRF5.svg": "75fd5f0d69b3bb3c1e53d3c965fcec0c1d1a9808e57d90ac1f3e8afadf874417"
       },
@@ -385,7 +385,7 @@
       "note": "Protocol 5, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Enroll 52 / analyzable target 44; 5.C / 5.D moderation requires multiplicity lock.",
       "caption": "Protocol 5 target-specific interventions and HEP equivalence criterion. Modality-matched references and independent engagement gates govern aINS inference; resting PCI probes are separate from task trials. Pred 5.E requires the entire 95% HDI inside d=[−0.15,+0.15] and BF01≥6; no posterior is fabricated.",
       "outputs": {
-        "PRF6.png": "c36dbb150318478bb66b6715c99d58bbdfeca66f82511af0e39ac40c437e4f54",
+        "PRF6.png": "86e24f61f9924a55bd8ed19c2d7620fa8ffce4db6135d723e5531b705dadf1f9",
         "PRF6.pdf": "429a7b45a8c082ee1ff189f99377e6573cddb0c17eca5542b8e1177afbd94812",
         "PRF6.svg": "f8ef9faeaa75ffbb1a004270de217a95bfbb53a2e49ca631ab7855de69ff27ff"
       },
@@ -398,7 +398,7 @@
       "note": "Protocol 6, specification 1.2.0 (OSF Amendment 2). No observed outcomes. Target N=20 / minimum 12; confirmatory–exploratory. 500 ms fixation → 33 ms target → 1 s delay.",
       "caption": "Protocol 6 planned allocation of 600 trials over the absolute Michelson contrast grid. Mixture tests are conducted at fixed contrast with direct regional comparisons and positive control-model evidence. AC1 remains deferred pending estimator recovery/power validation; timescale claims are coverage-specific and require surrogate controls and replication.",
       "outputs": {
-        "PRF7.png": "6ec81e015474d28d991d877c2c1b6ed534641f1f315d2a14c6f887af59b34a9f",
+        "PRF7.png": "3bd24222327e10200058c143a2c8cecde5960156f6031905c7932354f3f87047",
         "PRF7.pdf": "e683e48fe3ed98ff6a5273bcecb0d21b043b43d70421a6b6c3689b37df31125d",
         "PRF7.svg": "c62d175ca1c023767c750c56e960a6f4f252b8ce054e2444b91c8a292fe03b2e"
       },
@@ -411,7 +411,7 @@
       "note": "Protocol 7, specification 1.2.0 (OSF Amendment 2). No observed outcomes. ≥300 clean heartbeats; absolute mean Cz HEP, 250–400 ms. No synthetic clinical separation is shown.",
       "caption": "Protocol 7 cohort and follow-up diagram, shared with Paper 3 Figure 5. Controls are baseline-only; recovery endpoints belong to the patient sample. Primary 7.G, estimation-first 7.A and secondary 7.D remain distinct, with HEP quality and PCI eligibility requirements preserved.",
       "outputs": {
-        "PRF8.png": "c1d7522641cdc3811555464cb4dfea475708a403394033e2f242ec70554390a8",
+        "PRF8.png": "b6507bfa8989f1d1822e9d098f442af46c39ba9aa9687cf8f92aea3f5b772fdd",
         "PRF8.pdf": "4f9f59413bcde0ab7bba6b29a7ab6b1823a1792d06b2c6e6fbe525731e14777e",
         "PRF8.svg": "574402396bf55b2f7e48373a97d4ce42188f92b5f6c6ae87877982bea0c513fc"
       },

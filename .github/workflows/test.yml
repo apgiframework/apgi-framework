@@ -100,13 +100,10 @@ jobs:
             notebooks/protocol7_doc_biomarker.ipynb \
             --tb=short -q
 
-  # Every v1.2 figure must rebuild from the committed code: PDF and SVG byte for
-  # byte, PNG pixel for pixel (zlib-ng compression varies with the CPU). This
-  # needs the pinned figure environment, not the unpinned dev install, on the
-  # pinned platform: PNG anti-aliasing follows the system C library (glibc), so
-  # the runner image is fixed to the one the committed figures were built on.
+  # Every v1.2 figure must rebuild byte for byte from the committed code. Byte
+  # identity needs the pinned figure environment, not the unpinned dev install.
   figures-reproducible:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -120,7 +117,7 @@ jobs:
           pip install -r figures/requirements-figures.lock
           pip install --no-deps -e .
 
-      - name: "Gate: v1.2 figure release rebuilds (PDF/SVG bytes, PNG pixels)"
+      - name: "Gate: v1.2 figure release rebuilds byte for byte"
         run: python figures/reproduce.py --series v1_2
 
   # An installed wheel must carry the protocol lock and specification bundle
