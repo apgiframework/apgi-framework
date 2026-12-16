@@ -27,7 +27,7 @@
 #   make clean-outputs    — remove generated analysis-script PDFs and PNGs
 #   make clean-all        — clean + clean-outputs
 
-PYTHON       ?= python3
+PYTHON       ?= $(if $(wildcard $(CURDIR)/.venv/bin/python),$(CURDIR)/.venv/bin/python,python3)
 FIGURES_DIR   = figures
 SCRIPTS_DIR   = scripts
 DATA_DIR      = data
@@ -83,10 +83,10 @@ help:
 
 # ─── Installation ─────────────────────────────────────────────────────────────
 install:
-	pip install -e .
+	$(PYTHON) -m pip install -e .
 
 install-dev:
-	pip install -e ".[dev]"
+	$(PYTHON) -m pip install -e ".[dev]"
 
 # ─── Full reproducibility pipeline ────────────────────────────────────────────
 reproduce:
@@ -178,7 +178,7 @@ specs:
 	$(PYTHON) scripts/build_spec_bundle.py
 
 validate-all:
-	$(PYTHON) -c "from apgi.protocols import load_protocols; load_protocols(); print('protocol lock verified')"
+	PYTHONPATH="$(CURDIR)/src:$(PYTHONPATH)" $(PYTHON) -c "from apgi.protocols import load_protocols; load_protocols(); print('protocol lock verified')"
 	$(PYTHON) -I fixtures/generate_fixtures.py --check
 	$(PYTHON) scripts/build_specifications.py --check
 	$(PYTHON) scripts/build_spec_bundle.py --check

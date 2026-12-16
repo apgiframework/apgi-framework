@@ -13,7 +13,7 @@ The reference Python implementation of **Allostatic Precision-Gated Ignition (AP
 
 ![APGI access schematic: precision-weighted prediction errors are centered, accumulated and compared with an allostatic threshold](figures/v1_2/output/GA.png)
 
-*APGI access schematic (graphical abstract, figure series 1.1). Independently referenced prediction errors are weighted by relative effective gains, centered as excess magnitudes and integrated over time; the access gate compares the accumulated state with the effective allostatic threshold. A model schematic, not empirical evidence.*
+*APGI access schematic. Independently referenced prediction errors are weighted by relative effective gains, centered as excess magnitudes and integrated over time; the access gate compares the accumulated state with the effective allostatic threshold. A model schematic, not empirical evidence.*
 
 ## What this repository does
 
@@ -308,10 +308,9 @@ An external release folder can be supplied as the first argument. Add `--source-
 | :--- | :--- | :--- |
 | [apgi-lean](https://github.com/apgiframework/apgi-lean) | Specification authority: SSOT registry (specification 0.7.0), reference implementation `apgi_ref.py`, Lean proofs | Upstream. The golden vectors, multiscale vectors and recovery design here are vendored from it at commit `dd662cc`; `core_step` must match its reference bit for bit |
 | **apgi-framework** (this repository) | Reference Python implementation, protocol specifications, figures, seed data | Validation component A03 (scientific definitions and fixtures) |
-| [apgi-api](https://github.com/apgiframework/apgi-api) | Contract schemas v1 (trial-event, acquisition, model-result, validation-verdict, provenance) | Downstream consumer; contract ranges not yet confirmed (AUD-SPEC-CONFIRM-08) |
+| [apgi-api](https://github.com/apgiframework/apgi-api) | Contract schemas (trial-event, acquisition, model-result, validation-verdict, provenance) | Downstream consumer; contract ranges not yet confirmed (AUD-SPEC-CONFIRM-08) |
 | [apgi-validation](https://github.com/apgiframework/apgi-validation) | Other APGI-VAL-SPEC-1.2 component | Compatibility not yet inspected (INT-002 blocked) |
 | [apgi-implementation](https://github.com/apgiframework/apgi-implementation) | Other APGI-VAL-SPEC-1.2 component | Compatibility not yet inspected (INT-002 blocked) |
-| [apgi-system](https://github.com/apgiframework/apgi-system), [apgi-research](https://github.com/apgiframework/apgi-research) | Related APGI codebases with their own parameter classes | Reconciliation of their `APGIParameters` classes with this registry is pending |
 
 Consumers should verify the specification bundle before use:
 

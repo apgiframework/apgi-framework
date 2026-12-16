@@ -42,7 +42,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.2.0] - 2026-12-04
 
-### APGI v1.2 — Single Source of Truth alignment (breaking)
+### APGI v1.2 — Single Source of Truth alignment
 
 `apgi.core` now implements the APGI v1.2 minimal core exactly as the APGI Single
 Source of Truth v1.2 (SSOT) §5–§10 specifies it (registry apgi-lean specification
