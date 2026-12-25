@@ -148,9 +148,10 @@ Model variant `MV-CORE-SSOT-1` (model_version 1.2.0) replaces `MV-CORE-DISCRETE-
 
 `protocols/` now holds protocol specification release 1.2.0, byte-identical to the
 APGI-Protocols-JSON 1.2.0 build (MANIFEST.json release 1.2.0, prepared 2026-12-03).
-It carries OSF Amendment 2 (prepared 2026-11-30; filing on osf.io/yk29g planned for
-2026-12-04). Every file records `filing_status: pending` and `doi: null`; until the
-filing, the registered Amendment 1 wording governs every changed rule.
+It carries OSF Amendment 2 (prepared 2026-11-30; filed on osf.io/yk29g on 2026-12-09,
+DOI 10.17605/OSF.IO/YK29G). Every file records `filing_status: filed`; Amendment 2
+governs the changed rules from the filing date. The filed files are those deposited in
+Zenodo record 10.5281/zenodo.25024109.
 
 #### Changed
 - 41 predictions: OSF Table 19's 40 plus **Pred 1.G** (Severity A, no-report neural

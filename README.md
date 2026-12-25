@@ -42,7 +42,7 @@ It is the companion code release for the paper series:
 | Data | Synthetic only; no participant data have been collected |
 | Manuscript | Submitted for publication |
 
-Amendment 2 is now part of the registration, so its wording governs every rule it changes; the base registration and Amendment 1 stay locked. One repository step remains: the protocol JSON files still record `filing_status: pending` and `doi: null`. Record the filing with `python scripts/set_amendment_doi.py protocols --doi <DOI> --filed 2026-12-09`, then rerun `make specs`.
+Amendment 2 is now part of the registration, so its wording governs every rule it changes; the base registration and Amendment 1 stay locked. The protocol files record the filing (9 December 2026, DOI [10.17605/OSF.IO/YK29G](https://doi.org/10.17605/OSF.IO/YK29G)).
 
 **In scope:** the v1.2 core, its conformance against the apgi-lean golden vectors, the protocol specifications, figure and seed reproduction. **Out of scope:** empirical evidence for APGI. A passing test or a matching golden vector is a statement about the code, never evidence for the theory (SSOT §2.3). The v1.0/v1.1 equations survive only in `apgi.legacy_v11`, to reproduce published v1.0/v1.1 results.
 
@@ -54,6 +54,7 @@ Amendment 2 is now part of the registration, so its wording governs every rule i
 | OSF project (pre-registrations, Amendment 2 document) | <https://osf.io/t5hcq> |
 | OSF registration | [osf.io/yk29g](https://osf.io/yk29g) · DOI [10.17605/OSF.IO/YK29G](https://doi.org/10.17605/OSF.IO/YK29G) |
 | Zenodo, manuscripts and protocols, **all versions** (resolves to the latest) | [10.5281/zenodo.21632263](https://doi.org/10.5281/zenodo.21632263) |
+| Zenodo, manuscripts and protocols, release v1.2 | [10.5281/zenodo.25024109](https://doi.org/10.5281/zenodo.25024109) |
 | Zenodo, manuscripts and protocols, release v1.1 | [10.5281/zenodo.23551315](https://doi.org/10.5281/zenodo.23551315) |
 | Zenodo, manuscripts and protocol battery, release v1.0 | [10.5281/zenodo.21632264](https://doi.org/10.5281/zenodo.21632264) |
 | Zenodo, code archive, all versions | [10.5281/zenodo.22085074](https://doi.org/10.5281/zenodo.22085074) |
@@ -361,7 +362,7 @@ Time is in seconds and one step is dt = 10 ms.
 | θ floor | θ_floor = 0 is enforced: `core_params`, `core_step`, `APGICoreIntegration` and `threshold_step` refuse a positive floor (SSOT §8.2, §10.1) |
 | Multiscale (§12) | `apgi.extensions.multiscale`, `MV-MULTISCALE-EXT-1` (exploratory); 113 apgi-lean vectors in `fixtures/ssot-v1.2/multiscale-vectors.json`; `tests/test_multiscale.py` |
 | Recovery gate (§17, TC-08) | `apgi.recovery_gate`, `scripts/run_recovery_gate.py` → `evidence/runs/AUD-EXEC-01-recovery-gate.json`; dispositions in `specifications/recovery/`; `tests/test_recovery_gate.py` |
-| Open gaps | DEV-0008 (registered reduced form not implemented; Amendment 2 DOI not yet recorded in the protocol files); DEV-0010 and DEV-0011 remediated in code, awaiting an appointed approver |
+| Open gaps | DEV-0008 (registered reduced form not implemented); DEV-0010 and DEV-0011 remediated in code, awaiting an appointed approver |
 
 ### Known limitations
 

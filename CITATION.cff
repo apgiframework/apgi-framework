@@ -17,11 +17,14 @@ identifiers:
     value: "10.5281/zenodo.23551315"
     description: "Zenodo archive of the APGI manuscripts, protocols and companion documents (v1.1)"
   - type: doi
+    value: "10.5281/zenodo.25024109"
+    description: "Zenodo archive of the APGI manuscripts, protocols and companion documents (v1.2)"
+  - type: doi
     value: "10.5281/zenodo.21632263"
     description: "Zenodo concept DOI of the APGI series (all versions)"
   - type: doi
     value: "10.17605/OSF.IO/YK29G"
-    description: "OSF registration osf.io/yk29g (base registration and Amendment 1)"
+    description: "OSF registration osf.io/yk29g (base registration, Amendment 1 and Amendment 2)"
   - type: url
     value: "https://osf.io/t5hcq"
     description: "OSF project — pre-registered protocols for the APGI paper series"

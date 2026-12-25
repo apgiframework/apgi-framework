@@ -419,13 +419,13 @@
     }
   ],
   "protocol_inputs": {
-    "protocol_0_hep_proxy_validation.json": "9d2a45f26c190bca925c1a20f5440680c1f4e6dd1efedcb20eb1de16a3def2fa",
-    "protocol_1_cardiac_eeg.json": "ea4c3b34366e418b9b71945a9c2a1c10fd22b733556a4bbb13c522328e32847a",
-    "protocol_2_somatic_agent_sim.json": "6838e238f33b8dbe9b6b6f58b4231f317524bcc5198ecc127ad4346e3f595544",
-    "protocol_3_anticipation_fmri.json": "f0fdfe1cc817a8bc5a58d1f2e978c3fb2f36640763071c4ac3d1b3a24060c707",
-    "protocol_4_metabolic_crossover.json": "1acaf174755c0bc93462d584c83dd222854b671a60c02af529b2c130d6f39abd",
-    "protocol_5_causal_tms.json": "229a59dc9405b9d7714ba491d5e50207d3ea6e94747fc09ba62a283ae9a7d15a",
-    "protocol_6_ignition_ieeg.json": "fe57200a56a16c7cb3331e5964ac0350ff6e2f058a73f7fa96e725c7539d4c3b",
-    "protocol_7_doc_biomarker.json": "4265bfc164a41462500a46c35d160f6ad516e8c768b19d59045e9b85a756c97c"
+    "protocol_0_hep_proxy_validation.json": "5b27c75890af0d34c9221a9a7db3e1674c4f7ac917d848d746a3b4681a7b9f0f",
+    "protocol_1_cardiac_eeg.json": "205a59bab91a797e14d5aaf70cb495f8ab44db2a0c99c31a4df6380bac97a592",
+    "protocol_2_somatic_agent_sim.json": "1f4ce691cf82f740d384ce330ef4433f25b2bd380e72bb8d17f16453d8cd0b99",
+    "protocol_3_anticipation_fmri.json": "a77f7fbef96ead64023f0057e69e33db8621a74f9fddefa44dc61d77b20e04a4",
+    "protocol_4_metabolic_crossover.json": "db8593b5478f817b32c51ab8e5863d6fac3be7f421da1a41150a9a62f3789c8b",
+    "protocol_5_causal_tms.json": "ca31ca120d9ab88490fd1519aa64020452792c686ae63025c15f630507096279",
+    "protocol_6_ignition_ieeg.json": "b9fc29a58ac19df923c760bf38d41d974d5d141f997cfa5339c52542258ed692",
+    "protocol_7_doc_biomarker.json": "dd9c8b79518e69f5db1f693a82128a341f4f6021ef693a823b23319dcec6db92"
   }
 }

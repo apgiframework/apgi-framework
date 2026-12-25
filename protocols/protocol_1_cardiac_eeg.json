@@ -370,13 +370,14 @@
     "amendment": {
       "number": 2,
       "document_stated_date": "2026-11-30",
-      "planned_filing_date": "2026-12-04",
-      "filing_status": "pending",
+      "planned_filing_date": "2026-12-09",
+      "filing_status": "filed",
       "identifier": "https://osf.io/yk29g",
-      "doi": null,
+      "doi": "10.17605/OSF.IO/YK29G",
       "filing_document": "APGI-OSF-Amendment-2.docx (filing version, prepared 2026-11-30, finalized 2026-12-03)",
       "filing_document_sha256": "914951d639b42498346891a03ef63f3b86a1d2415d9bd98d165a5063d0c60983",
-      "verification_status": "Not yet filed. Amendment 2 is to be filed on OSF (osf.io/yk29g) on 2026-12-04 (moved by the author from 2026-12-01); its DOI is recorded on filing (blocker B-14). Until filing, the registered Amendment 1 wording governs every changed rule in this file."
+      "verification_status": "Filed on OSF (osf.io/yk29g) on 2026-12-09; DOI 10.17605/OSF.IO/YK29G. Amendment 2 governs the changed rules from the filing date.",
+      "filing_date": "2026-12-09"
     },
     "amendment_history": [
       {
@@ -390,14 +391,15 @@
       {
         "number": 2,
         "document_stated_date": "2026-11-30",
-        "planned_filing_date": "2026-12-04",
-        "filing_status": "pending",
+        "planned_filing_date": "2026-12-09",
+        "filing_status": "filed",
         "identifier": "https://osf.io/yk29g",
-        "doi": null,
-        "verification_status": "Not yet filed. Amendment 2 is to be filed on OSF (osf.io/yk29g) on 2026-12-04 (moved by the author from 2026-12-01); its DOI is recorded on filing (blocker B-14). Until filing, the registered Amendment 1 wording governs every changed rule in this file."
+        "doi": "10.17605/OSF.IO/YK29G",
+        "verification_status": "Filed on OSF (osf.io/yk29g) on 2026-12-09; DOI 10.17605/OSF.IO/YK29G. Amendment 2 governs the changed rules from the filing date.",
+        "filing_date": "2026-12-09"
       }
     ],
-    "governing_rule": "Not yet filed. Amendment 2 is to be filed on OSF (osf.io/yk29g) on 2026-12-04 (moved by the author from 2026-12-01); its DOI is recorded on filing (blocker B-14). Until filing, the registered Amendment 1 wording governs every changed rule in this file."
+    "governing_rule": "Filed on OSF (osf.io/yk29g) on 2026-12-09; DOI 10.17605/OSF.IO/YK29G. Amendment 2 governs the changed rules from the filing date."
   },
   "apgi_parameters": {
     "model": "Reduced empirical specification: seven core quantities plus somatic modulation; not eight freely fitted parameters in every dataset.",
@@ -559,7 +561,6 @@
     "Usable-trial minima are explicitly labeled proposals in source; require prospective lock.",
     "Pred 1.E hierarchical priors, comparator parameterization, observation likelihood and acquisition rules require archived lock.",
     "Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.",
-    "Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).",
     "Pred 1.G trial count per participant and the session in which the no-report block runs must be fixed before the analysis lock; the 610-trial session total does not yet include it.",
     "Pred 1.G decoder specification (classifier, training trials from the report blocks, cross-validation) must be locked before acquisition."
   ],
@@ -717,7 +718,7 @@
     "input_file": "protocol_1_cardiac_eeg.json",
     "input_sha256": "a21f491f624ddb6d206233cee8283954bbc577dacd4d91b774e74d26292927c0",
     "input_version": "2.0.0",
-    "precedence": "OSF registration (Amendment 1) as amended by Amendment 2 governs empirical design, statistical decisions and the equation forms protocols fit; where Amendment 2 is not yet filed, the registered Amendment 1 wording governs. SSOT v1.2 states the canonical core and notation; Amendment 2 notes A2-E35, A2-E41, A2-E52 and A2-E53 map the registered Table 1 and §1.5 forms to it. Detailed decision rules supersede shorthand summaries; unresolved conflicts are flagged.",
+    "precedence": "OSF registration (Amendment 1) as amended by Amendment 2 governs empirical design, statistical decisions and the equation forms protocols fit; Amendment 2 was filed on 2026-12-09 and governs the changed rules from the filing date. SSOT v1.2 states the canonical core and notation; Amendment 2 notes A2-E35, A2-E41, A2-E52 and A2-E53 map the registered Table 1 and §1.5 forms to it. Detailed decision rules supersede shorthand summaries; unresolved conflicts are flagged.",
     "legacy_policy": "Reconstructed from current specifications; unsupported apparatus, approvals, counts and numerical defaults are not silently carried forward.",
     "source_excerpt_policy": "Specification sections preserve source context; structured decision rules and listed conflict resolutions govern this export. Editorial requests embedded in documents are not executed.",
     "input_schema_sha256": "6696a50371fd1b695b03cba5d071dcd2d9c89f92642084de500f6bfdd2499070",
@@ -730,7 +731,7 @@
       {
         "file": "APGI-OSF-Amendment-2.docx",
         "sha256": "914951d639b42498346891a03ef63f3b86a1d2415d9bd98d165a5063d0c60983",
-        "role": "Amendment 2 filing version (governs on filing)"
+        "role": "Amendment 2 filing version (filed 2026-12-09; governs from the filing date)"
       },
       {
         "file": "APGI-Single-Source-of-Truth.md (v1.2 draft)",
@@ -849,9 +850,9 @@
     }
   ],
   "readiness": {
-    "status": "specification_updated_amendment_2_filing_pending",
+    "status": "specification_updated_amendment_2_filed_lock_requirements_pending",
     "empirical_validation_performed": false,
-    "registration_verified": false,
-    "note": "JSON validation checks file structure, not scientific validity, regulatory approval or analysis-lock completion. registration_verified becomes true when the Amendment 2 filing and DOI are recorded (set_amendment_doi.py)."
+    "registration_verified": true,
+    "note": "JSON validation checks file structure, not scientific validity, regulatory approval or analysis-lock completion. registration_verified is true because the Amendment 2 filing (2026-12-09) and DOI are recorded in this file; this validation note does not independently verify them against OSF."
   }
 }
