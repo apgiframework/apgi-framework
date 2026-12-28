@@ -1,6 +1,6 @@
 # APGI Framework
 
-The reference Python implementation of **Allostatic Precision-Gated Ignition (APGI) v1.2**, a computational model of when a signal crosses into conscious access, together with the pre-registered protocols, figures and seed data that accompany the APGI paper series.
+The companion Python implementation of the **Allostatic Precision-Gated Ignition (APGI) v1.2** computational model, with the pre-registered protocols, figures and seed data.
 
 [![CI](https://github.com/apgiframework/apgi-framework/actions/workflows/test.yml/badge.svg)](https://github.com/apgiframework/apgi-framework/actions/workflows/test.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21632263.svg)](https://doi.org/10.5281/zenodo.21632263)
@@ -9,7 +9,34 @@ The reference Python implementation of **Allostatic Precision-Gated Ignition (AP
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/apgiframework/apgi-framework/HEAD?labpath=notebooks%2Fquick_start.ipynb)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/apgiframework/apgi-framework/blob/main/notebooks/quick_start.ipynb)
 
-[Paper](#citation) · [Specification](#validation-and-limitations) · [Quickstart](#quickstart) · [Documentation](docs/validation/README.md) · [Archive](https://doi.org/10.5281/zenodo.21632263)
+[Paper](#citation) · [Specification](#apgi-ssot-v12) · [Quickstart](#quickstart) · [Documentation](docs/validation/README.md) · [Archive](https://doi.org/10.5281/zenodo.21632263)
+
+### Releases and records
+
+| Resource | Location |
+| :--- | :--- |
+| Code repository | <https://github.com/apgiframework/apgi-framework> |
+| OSF project (pre-registrations, Amendment 2 document) | <https://osf.io/t5hcq> |
+| OSF registration | [osf.io/yk29g](https://osf.io/yk29g) · DOI [10.17605/OSF.IO/YK29G](https://doi.org/10.17605/OSF.IO/YK29G) |
+| Zenodo, manuscripts and protocols, **all versions** (resolves to the latest) | [10.5281/zenodo.21632263](https://doi.org/10.5281/zenodo.21632263) |
+| Zenodo, manuscripts and protocols, release v1.2 | [10.5281/zenodo.25024109](https://doi.org/10.5281/zenodo.25024109) |
+| Zenodo, manuscripts and protocols, release v1.1 | [10.5281/zenodo.23551315](https://doi.org/10.5281/zenodo.23551315) |
+| Zenodo, manuscripts and protocols, release v1.0 | [10.5281/zenodo.21632264](https://doi.org/10.5281/zenodo.21632264) |
+| Zenodo, code archive, all versions | [10.5281/zenodo.22085074](https://doi.org/10.5281/zenodo.22085074) |
+| Author ORCID | <https://orcid.org/0009-0005-0328-2896> |
+
+## How this repo relates to the other APGI repositories
+
+- **[apgi-implementation](https://github.com/apgiframework/apgi-implementation):** the reference implementation of the APGI v1.2 core, with the computation engine and the identifiability and recovery gates.
+- **[apgi-lean](https://github.com/apgiframework/apgi-lean):** the registry, the Lean proofs and the verification routines.
+- **[apgi-validation](https://github.com/apgiframework/apgi-validation):** the application layer: the registered protocol bundle, the validation and falsification protocols and the K-gate pipeline.
+- **[apgi-api](https://github.com/apgiframework/apgi-api):** the hosted REST API at `api.apgiframework.com` for the research pilot: consent, battery ingestion, scoring and norms.
+- **[apgi-system](https://github.com/apgiframework/apgi-system):** the testing, simulation and analysis platform, with a desktop GUI, a REST API server and a Python API.
+- **[apgi-research](https://github.com/apgiframework/apgi-research):** the desktop platform for paradigm simulations and human-supervised parameter tuning.
+- **[apgi-hardware](https://github.com/apgiframework/apgi-hardware):** the v1.2 core on an Arduino UNO Q, with hardware-in-the-loop apps and a verification bench.
+- **[APGI-Appendix](https://github.com/apgiframework/APGI-Appendix):** an iOS and macOS reference and learning app with a glossary, a bibliography and an illustrative simulator.
+- **[APGI-Explorer](https://github.com/apgiframework/APGI-Explorer):** an iOS and macOS self-report questionnaire app.
+- **apgi-framework (this repository):** the companion code for the four APGI papers, including their figure and simulation scripts.
 
 ![APGI access schematic: precision-weighted prediction errors are centered, accumulated and compared with an allostatic threshold](figures/v1_2/output/GA.png)
 
@@ -30,46 +57,6 @@ It is the companion code release for the paper series:
 - **Paper 2**: Liquid Neural Network extension (`apgi.extensions.liquid_network`)
 - **Paper 3**: five-level hierarchical architecture (`apgi.extensions.hierarchical`)
 - **Paper 4**: three-tier epistemic architecture (no code; scoring tables are in the release)
-
-## Status and scope
-
-| Item | Current state |
-| :--- | :--- |
-| Library | **1.2.0** (released 16 December 2026): APGI v1.2, SSOT v1.2, model variant `MV-CORE-SSOT-1` |
-| Protocol specifications | **1.2.0**, carrying OSF Amendment 2 |
-| OSF registration | [osf.io/yk29g](https://osf.io/yk29g): base registration 24 August 2026; Amendment 1, 22 October 2026; **Amendment 2 (framework version 1.2), filed 9 December 2026** before any data collection for the protocols it changes |
-| Validation status | **Not certified** (APGI-VAL-SPEC-1.2 component A03; no governance role appointed) |
-| Data | Synthetic only; no participant data have been collected |
-| Manuscript | Submitted for publication |
-
-Amendment 2 is now part of the registration, so its wording governs every rule it changes; the base registration and Amendment 1 stay locked. One repository step remains: the protocol JSON files still record `filing_status: pending` and `doi: null`. Record the filing with `python scripts/set_amendment_doi.py protocols --doi <DOI> --filed 2026-12-09`, then rerun `make specs`.
-
-**In scope:** the v1.2 core, its conformance against the apgi-lean golden vectors, the protocol specifications, figure and seed reproduction. **Out of scope:** empirical evidence for APGI. A passing test or a matching golden vector is a statement about the code, never evidence for the theory (SSOT §2.3). The v1.0/v1.1 equations survive only in `apgi.legacy_v11`, to reproduce published v1.0/v1.1 results.
-
-### Releases and records
-
-| Resource | Location |
-| :--- | :--- |
-| Code repository | <https://github.com/apgiframework/apgi-framework> |
-| OSF project (pre-registrations, Amendment 2 document) | <https://osf.io/t5hcq> |
-| OSF registration | [osf.io/yk29g](https://osf.io/yk29g) · DOI [10.17605/OSF.IO/YK29G](https://doi.org/10.17605/OSF.IO/YK29G) |
-| Zenodo, manuscripts and protocols, **all versions** (resolves to the latest) | [10.5281/zenodo.21632263](https://doi.org/10.5281/zenodo.21632263) |
-| Zenodo, manuscripts and protocols, release v1.1 | [10.5281/zenodo.23551315](https://doi.org/10.5281/zenodo.23551315) |
-| Zenodo, manuscripts and protocol battery, release v1.0 | [10.5281/zenodo.21632264](https://doi.org/10.5281/zenodo.21632264) |
-| Zenodo, code archive, all versions | [10.5281/zenodo.22085074](https://doi.org/10.5281/zenodo.22085074) |
-| Author ORCID | <https://orcid.org/0009-0005-0328-2896> |
-
-## Highlights
-
-- **Bit-exact against the specification.** `apgi.core.core_step` matches the apgi-lean reference implementation bit for bit, and is checked against 50-digit golden vectors.
-- **dt-invariant ignition.** Events are drawn from a hazard, 1 − exp(−r_max·Bₜ·dt), so results do not depend on the step size.
-- **Signed excess drive.** Surprise is centered on m₀ = √(2/π), so the stimulus-free drive has mean 0 and does not ignite by accumulation alone.
-- **Read-out-only threshold.** Neuromodulatory and urgency terms enter θ_eff but are never written back into the allostatic threshold θ.
-- **Locked protocols.** `apgi.protocols.load_protocols()` refuses altered definitions; every Amendment 2 edit keeps its 1.1.0 text and names its basis.
-- **Byte-identical figures.** CI rebuilds both figure series and requires every 1.1 export to match the committed bytes.
-- **Explicit gaps.** Open deviations are recorded in [`specifications/governance/deviations.yaml`](specifications/governance/deviations.yaml), not hidden.
-
-## Quickstart
 
 ### Install
 
@@ -159,6 +146,81 @@ Amendment 2 keeps the registered §1.5 forms for fitting and maps them to the SS
 | `protocol6_ignition_ieeg.ipynb` | Protocol 6 — Ignition-iEEG: fixed-contrast bimodality, dwell, AC1 estimator check (Pred 6.A–6.E) |
 | `protocol7_doc_biomarker.ipynb` | Protocol 7 — DoC biomarkers: primary Pred 7.G HEP→CRS-R LRT, joint HEP+PCI (Pred 7.A–7.G) |
 
+## Repository map
+
+```text
+apgi-framework/
+├── src/apgi/              # pip-installable library
+│   ├── core.py            # SSOT v1.2 minimal core and 15-step pipeline
+│   ├── legacy_v11/        # frozen v1.1 equations (reproduction of published results only)
+│   ├── normalizer.py      # APGINormalizer
+│   ├── integration.py     # APGICoreIntegration (stateful session)
+│   ├── clinical.py        # EnhancedClinicalInterpreter
+│   ├── parameter_recovery.py
+│   └── extensions/        # optional
+│       ├── liquid_network.py
+│       └── hierarchical.py
+├── protocols/             # pre-registered experimental protocols (SHA-256 lock: MANIFEST.json)
+│   ├── schemas/           # JSON Schema validation
+│   └── *.json
+├── specifications/        # registries, model variants, notation, claims, profile, governance
+├── fixtures/              # independent golden fixtures (decimal reference) + generator
+├── traceability/          # prediction ↔ equation ↔ code ↔ protocol ↔ evidence
+├── gates/                 # gate table + generated exposable-field allow-list
+├── releases/              # release-manifest schema, compatibility matrix
+├── bundle/SHA256SUMS      # checksums of the specification bundle
+├── docs/validation/       # APGI-VAL-SPEC-1.2 plan, release procedure, change records, task status
+├── tests/                 # pytest suite
+├── notebooks/             # worked examples
+├── figures/               # see figures/README.md
+│   ├── common/            # shared helpers (utils.py)
+│   ├── v1_0/              # frozen 1.0 figures: protocols/, paper1–4/, output/
+│   └── v1_2/              # current 1.2 figure release (generate.py, validate.py, output/)
+├── scripts/               # standalone CLI helpers
+├── data/                  # local data cache + seed datasets
+│   ├── seeds/             # .npz + .csv + .h5 (sim3) seed files (generated, not committed)
+│   │   └── seed_manifest.json  # tracked v1.1.0 release record of the seed files
+│   ├── generate_seeds.py  # deterministic seed generator (fixed MASTER_SEED)
+│   └── checksums.sha256
+├── DATA_DICTIONARY.md     # full variable codebook for all seed datasets
+└── POWER_ANALYSIS.md      # sample-size and power justifications
+```
+
+### Experimental protocols
+
+The eight protocol specifications are protocol release `1.2.0`, built from release 1.1.0 by OSF Amendment 2 (filed 9 December 2026). They contain 41 prediction records: OSF Table 19's 40 plus Pred 1.G. Every changed field keeps its 1.1.0 text under `v1_1_text` and names its basis under `amended_by`; [`protocols/AMENDMENT-2-TRACE.json`](protocols/AMENDMENT-2-TRACE.json) lists each edit. Source conflicts and pending analysis locks are documented in [`protocols/CHANGELOG.md`](protocols/CHANGELOG.md).
+
+| File | Paradigm | Predictions |
+| :--- | :--- | :--- |
+| `protocol_0_hep_proxy_validation.json` | HEP proxy validation | 0.A–C |
+| `protocol_1_cardiac_eeg.json` | Cardiac EEG | 1.A–G |
+| `protocol_2_somatic_agent_sim.json` | Somatic agent simulation | 2.A–G |
+| `protocol_3_anticipation_fmri.json` | Anticipation fMRI | 3.A–D |
+| `protocol_4_metabolic_crossover.json` | Metabolic crossover | 4.A–C |
+| `protocol_5_causal_tms.json` | Causal stimulation | 5.A–E |
+| `protocol_6_ignition_ieeg.json` | Ignition iEEG | 6.A–E |
+| `protocol_7_doc_biomarker.json` | DoC biomarkers | 7.A–G |
+
+CI validates the schema, date/URI formats, release membership, cross-field consistency, report and SHA-256 manifest:
+
+```bash
+python3 scripts/validate_protocols.py
+python3 -m pytest tests/test_validate_protocols.py
+```
+
+An external release folder can be supplied as the first argument to `scripts/validate_protocols.py`. Add `--source-dir /path/to/FINAL` to verify the source-document hashes. After intentional edits, `--refresh-metadata` regenerates `VALIDATION.json` and `MANIFEST.json` only after the protocol checks pass. Normal validation never rewrites files. JSON validation does not establish empirical validation or study readiness.
+
+Verify the specification bundle before use:
+
+```python
+from apgi.protocols import load_protocols      # refuses altered definitions (REP-001)
+from apgi.spec_bundle import verify_bundle     # consumers verify checksums before use
+protocols = load_protocols()
+verify_bundle()
+```
+
+The compatibility matrix is in [`releases/compatibility-matrix.yaml`](releases/compatibility-matrix.yaml).
+
 ## Reproducibility
 
 ### Everything in one command
@@ -209,7 +271,7 @@ python figures/v1_0/protocols/p6_ignition_ieeg.py        # Figure 7 — Protocol
 python figures/v1_0/protocols/p7_doc_biomarker.py        # Figure 8 — Protocol 7: joint PCI–HEP model (N=110)
 ```
 
-Scripts are named by protocol (`pK_…`); their outputs keep the published numbering, Figure N ↔ Protocol (N−1), matching the captions in the OSF preregistration, and land in `figures/v1_0/output/figureN.{pdf,png}`. The per-paper 1.0 figures are in `figures/v1_0/paper1/`–`paper4/`. See [`figures/README.md`](figures/README.md) for the layout and the 1.0 → 1.1 mapping.
+Scripts are named by protocol (`pK_…`); their outputs keep the published numbering, Figure N ↔ Protocol (N−1), matching the captions in the OSF preregistration, and land in `figures/v1_0/output/figureN.{pdf,png}`. The per-paper 1.0 figures are in `figures/v1_0/paper1/`–`paper4/`. See [`figures/README.md`](figures/README.md) for the layout and the 1.0 → 1.2 mapping.
 
 ### Seed data
 
@@ -238,92 +300,7 @@ states = read(fid["data/states"])
 close(fid)
 ```
 
-## Repository map
-
-```text
-apgi-framework/
-├── src/apgi/              # pip-installable library
-│   ├── core.py            # SSOT v1.2 minimal core and 15-step pipeline
-│   ├── legacy_v11/        # frozen v1.1 equations (reproduction of published results only)
-│   ├── normalizer.py      # APGINormalizer
-│   ├── integration.py     # APGICoreIntegration (stateful session)
-│   ├── clinical.py        # EnhancedClinicalInterpreter
-│   ├── parameter_recovery.py
-│   └── extensions/        # optional
-│       ├── liquid_network.py
-│       └── hierarchical.py
-├── protocols/             # pre-registered experimental protocols (SHA-256 lock: MANIFEST.json)
-│   ├── schemas/           # JSON Schema validation
-│   └── *.json
-├── specifications/        # registries, model variants, notation, claims, profile, governance
-├── fixtures/              # independent golden fixtures (decimal reference) + generator
-├── traceability/          # prediction ↔ equation ↔ code ↔ protocol ↔ evidence
-├── gates/                 # gate table + generated exposable-field allow-list
-├── releases/              # release-manifest schema, compatibility matrix
-├── bundle/SHA256SUMS      # checksums of the specification bundle
-├── docs/validation/       # APGI-VAL-SPEC-1.2 plan, release procedure, change records, task status
-├── tests/                 # pytest suite
-├── notebooks/             # worked examples
-├── figures/               # see figures/README.md
-│   ├── common/            # shared helpers (utils.py)
-│   ├── v1_0/              # frozen 1.0 figures: protocols/, paper1–4/, output/
-│ └── v1_2/ # current 1.2 figure release (generate.py, validate.py, output/)
-├── scripts/               # standalone CLI helpers
-├── data/                  # local data cache + seed datasets
-│   ├── seeds/             # .npz + .csv + .h5 (sim3) seed files (generated, not committed)
-│   │   └── seed_manifest.json  # tracked v1.1.0 release record of the seed files
-│   ├── generate_seeds.py  # deterministic seed generator (fixed MASTER_SEED)
-│   └── checksums.sha256
-├── DATA_DICTIONARY.md     # full variable codebook for all seed datasets
-└── POWER_ANALYSIS.md      # sample-size and power justifications
-```
-
-### Experimental protocols
-
-The eight protocol specifications are protocol release `1.2.0`, built from release 1.1.0 by OSF Amendment 2 (filed 9 December 2026). They contain 41 prediction records: OSF Table 19's 40 plus Pred 1.G. Every changed field keeps its 1.1.0 text under `v1_1_text` and names its basis under `amended_by`; [`protocols/AMENDMENT-2-TRACE.json`](protocols/AMENDMENT-2-TRACE.json) lists each edit. Source conflicts and pending analysis locks are documented in [`protocols/CHANGELOG.md`](protocols/CHANGELOG.md).
-
-| File | Paradigm | Predictions |
-| :--- | :--- | :--- |
-| `protocol_0_hep_proxy_validation.json` | HEP proxy validation | 0.A–C |
-| `protocol_1_cardiac_eeg.json` | Cardiac EEG | 1.A–G |
-| `protocol_2_somatic_agent_sim.json` | Somatic agent simulation | 2.A–G |
-| `protocol_3_anticipation_fmri.json` | Anticipation fMRI | 3.A–D |
-| `protocol_4_metabolic_crossover.json` | Metabolic crossover | 4.A–C |
-| `protocol_5_causal_tms.json` | Causal stimulation | 5.A–E |
-| `protocol_6_ignition_ieeg.json` | Ignition iEEG | 6.A–E |
-| `protocol_7_doc_biomarker.json` | DoC biomarkers | 7.A–G |
-
-CI validates the schema, date/URI formats, release membership, cross-field consistency, report and SHA-256 manifest:
-
-```bash
-python3 scripts/validate_protocols.py
-python3 -m pytest tests/test_validate_protocols.py
-```
-
-An external release folder can be supplied as the first argument. Add `--source-dir /path/to/FINAL` to verify the source-document hashes. After intentional edits, `--refresh-metadata` regenerates `VALIDATION.json` and `MANIFEST.json` only after the protocol checks pass. Normal validation never rewrites files. JSON validation does not establish empirical validation or study readiness.
-
-## How this relates to the other APGI repositories
-
-| Repository | Role | Relation to this repository |
-| :--- | :--- | :--- |
-| [apgi-lean](https://github.com/apgiframework/apgi-lean) | Specification authority: SSOT registry (specification 0.7.0), reference implementation `apgi_ref.py`, Lean proofs | Upstream. The golden vectors, multiscale vectors and recovery design here are vendored from it at commit `dd662cc`; `core_step` must match its reference bit for bit |
-| **apgi-framework** (this repository) | Reference Python implementation, protocol specifications, figures, seed data | Validation component A03 (scientific definitions and fixtures) |
-| [apgi-api](https://github.com/apgiframework/apgi-api) | Contract schemas (trial-event, acquisition, model-result, validation-verdict, provenance) | Downstream consumer; contract ranges not yet confirmed (AUD-SPEC-CONFIRM-08) |
-| [apgi-validation](https://github.com/apgiframework/apgi-validation) | Other APGI-VAL-SPEC-1.2 component | Compatibility not yet inspected (INT-002 blocked) |
-| [apgi-implementation](https://github.com/apgiframework/apgi-implementation) | Other APGI-VAL-SPEC-1.2 component | Compatibility not yet inspected (INT-002 blocked) |
-
-Consumers should verify the specification bundle before use:
-
-```python
-from apgi.protocols import load_protocols      # refuses altered definitions (REP-001)
-from apgi.spec_bundle import verify_bundle     # consumers verify checksums before use
-protocols = load_protocols()
-verify_bundle()
-```
-
-The compatibility matrix is in [`releases/compatibility-matrix.yaml`](releases/compatibility-matrix.yaml).
-
-## Validation and limitations
+## Validation
 
 This repository is component **A03** of the APGI validation specification APGI-VAL-SPEC-1.2. Its status is **not certified**: no governance role has been appointed, and the fixtures and registries are provisional drafts awaiting scientific approval. See [`docs/validation/README.md`](docs/validation/README.md) for the full map.
 
@@ -331,6 +308,25 @@ This repository is component **A03** of the APGI validation specification APGI-V
 make validate-all   # every gate CI runs
 make specs          # regenerate fixtures, registries, traceability and bundle checksums
 ```
+
+## Status and scope
+
+| Item | Current state |
+| :--- | :--- |
+| Library | **1.2.0** (released 16 December 2026): APGI v1.2, SSOT v1.2, model variant `MV-CORE-SSOT-1` |
+| Protocol specifications | **1.2.0**, carrying OSF Amendment 2 |
+| OSF registration | [osf.io/yk29g](https://osf.io/yk29g): base registration 24 August 2026; Amendment 1, 22 October 2026; **Amendment 2 (framework version 1.2), filed 9 December 2026** before any data collection for the protocols it changes |
+| Validation status | **Not certified** (APGI-VAL-SPEC-1.2 component A03; no governance role appointed) |
+| Data | Synthetic only; no participant data have been collected |
+| Manuscript | Submitted for publication |
+
+Amendment 2 is now part of the registration, so its wording governs every rule it changes; the base registration and Amendment 1 stay locked. One repository step remains: the protocol JSON files still record `filing_status: pending` and `doi: null`. Record the filing with `python scripts/set_amendment_doi.py protocols --doi <DOI> --filed 2026-12-09`, then rerun `make specs`.
+
+**In scope:** the v1.2 core, its conformance against the apgi-lean golden vectors, the protocol specifications, figure and seed reproduction. **Out of scope:** empirical evidence for APGI. A passing test or a matching golden vector is a statement about the code, never evidence for the theory (SSOT §2.3). The v1.0/v1.1 equations survive only in `apgi.legacy_v11`, to reproduce published v1.0/v1.1 results.
+
+## APGI SSOT v1.2
+
+This repository implements the canonical equations of the APGI Single Source of Truth (SSOT) v1.2, published in the [APGI v1.2 archive](https://doi.org/10.5281/zenodo.25024109). The equations come first, then where each part of the specification is implemented and tested. Limits are under [Known limitations](#known-limitations).
 
 ### Model equations (SSOT v1.2)
 
@@ -343,7 +339,7 @@ Time is in seconds and one step is dt = 10 ms.
 | EQ-LEAK-1 | S ← (1 − λ)·S + λ·S_inst, λ = 1 − exp(−dt/τ_S) | Accumulated excess surprise (τ_S = 0.3 s) |
 | EQ-THEFF-1 | θ_eff = θ·(1 + γ_NE·g_NE) + r(t) + β_5HT − u(t) | Comparison threshold: a read-out, never written back to θ |
 | EQ-IGN-2, EQ-HAZARD-1 | Bₜ = σ(γ_sig·[Sₜ − θ_eff]); P(B = 1) = 1 − exp(−r_max·Bₜ·dt) | Propensity and dt-invariant hazard sampling |
-| EQ-ALLO-1 | θ ← max(θ_floor, θ₀ + (θ + η_θ[C − V] + δ_reset·B − θ₀)·e^(−dt/τ_θ)) | Allostatic threshold with exact decay (θ₀ = 0.35 AU, τ_θ = 20 s) |
+| EQ-ALLO-1 | θ ← max(θ_floor, θ₀ + (θ + η_θ[C − V] + δ_reset·B − θ₀)·e^(−dt/τ_θ)) | Allostatic threshold with exact decay (series default θ₀ = 0.35 AU; `OP_V12` uses 0.62 AU; τ_θ = 20 s) |
 
 `core_step` runs the canonical 15-step pipeline of SSOT §10.
 
@@ -368,7 +364,7 @@ Time is in seconds and one step is dt = 10 ms.
 - **No empirical evidence.** A passing test or a matching golden vector is a statement about the code, never empirical evidence for APGI (SSOT §2.3). All data in this repository are synthetic.
 - **Not certified.** Every result here is self-attested until a governance approver is appointed; open defects and deviations are listed in [`specifications/governance/deviations.yaml`](specifications/governance/deviations.yaml).
 - **Seeds predate v1.2.** The seed datasets are built with `apgi.legacy_v11`; results computed from them need a versioned v1.2 rerun before they are cited as model predictions.
-- **Pending figure panels.** Parameter-recovery and sensitivity/robustness panels in the 1.1 figure series are analysis-design placeholders, not results.
+- **Pending figure panels.** Parameter-recovery and sensitivity/robustness panels in the 1.2 figure series are analysis-design placeholders, not results.
 - **Sample-session inputs.** The built-in sample session keeps v1.1 input ranges; under the v1.2 excess drive it produces few events by design.
 - **Multiscale extension is exploratory.** Its L2–L4 timescales are unmeasured (SSOT §12.1).
 
