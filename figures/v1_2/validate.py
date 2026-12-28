@@ -1,9 +1,10 @@
 """Validate release completeness, provenance, vector exports and readable files."""
-from pathlib import Path
 import hashlib
 import json
 import platform
 import xml.etree.ElementTree as ET
+from pathlib import Path
+
 from PIL import Image
 from pypdf import PdfReader
 

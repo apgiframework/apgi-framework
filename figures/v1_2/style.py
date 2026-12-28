@@ -1,13 +1,17 @@
 """APGI v1.2 plotting utilities, adapted from the supplied October bundle."""
 from pathlib import Path
+
 import matplotlib
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+
 for font_file in (Path(matplotlib.get_data_path()) / 'fonts' / 'ttf').glob('*.ttf'):
  font_manager.fontManager.addfont(str(font_file))
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle, Ellipse, Circle, Polygon
 import numpy as np
+from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'output'
 OI = dict(black='#20262E', orange='#E69F00', sky='#56B4E9', green='#009E73', yellow='#F0E442',

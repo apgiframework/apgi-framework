@@ -1,4 +1,5 @@
 import numpy as np
+
 P = dict(tau0=15.0, rho=0.9, Pi=1.0, theta=1.0, G=1.0, M=3.0, Ms=0.2, A=1.5, k=30.0, tauS=300.0, T=600.0, dt=0.25,
          tgt=50.0, msk=50.0)
 

@@ -1,6 +1,7 @@
 """Scientific schematics preserving the spatial structure of the legacy figures."""
 from style import *
 
+
 def build():
  fig=plt.figure(figsize=(12,6));left=fig.add_axes([.02,.12,.47,.76]);right=fig.add_axes([.53,.17,.45,.68])
  fig.suptitle('Nested functional levels; distinct operational and spectral timescales',x=.03,ha='left',fontsize=15,weight='bold')

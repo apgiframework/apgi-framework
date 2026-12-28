@@ -1,5 +1,5 @@
-from style import *
 import mask_model as m
+from style import *
 
 m.P['G'] = 0.9671630859375
 crit = m.crit_isi()

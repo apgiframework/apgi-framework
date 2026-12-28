@@ -38,7 +38,7 @@ The companion Python implementation of the **Allostatic Precision-Gated Ignition
 - **[APGI-Explorer](https://github.com/apgiframework/APGI-Explorer):** an iOS and macOS self-report questionnaire app.
 - **apgi-framework (this repository):** the companion code for the four APGI papers, including their figure and simulation scripts.
 
-![APGI access schematic: precision-weighted prediction errors are centered, accumulated and compared with an allostatic threshold](figures/v1_2/output/GA.png)
+![APGI access schematic: precision-weighted prediction errors are centered, accumulated and compared with an allostatic threshold](https://raw.githubusercontent.com/apgiframework/apgi-framework/main/figures/v1_2/output/GA.png)
 
 *APGI access schematic. Independently referenced prediction errors are weighted by relative effective gains, centered as excess magnitudes and integrated over time; the access gate compares the accumulated state with the effective allostatic threshold. A model schematic, not empirical evidence.*
 
@@ -57,6 +57,8 @@ It is the companion code release for the paper series:
 - **Paper 2**: Liquid Neural Network extension (`apgi.extensions.liquid_network`)
 - **Paper 3**: five-level hierarchical architecture (`apgi.extensions.hierarchical`)
 - **Paper 4**: three-tier epistemic architecture (no code; scoring tables are in the release)
+
+## Quickstart
 
 ### Install
 
@@ -313,7 +315,7 @@ make specs          # regenerate fixtures, registries, traceability and bundle c
 
 | Item | Current state |
 | :--- | :--- |
-| Library | **1.2.0** (released 16 December 2026): APGI v1.2, SSOT v1.2, model variant `MV-CORE-SSOT-1` |
+| Library | **1.2.0** (released 28 December 2026): APGI v1.2, SSOT v1.2, model variant `MV-CORE-SSOT-1` |
 | Protocol specifications | **1.2.0**, carrying OSF Amendment 2 |
 | OSF registration | [osf.io/yk29g](https://osf.io/yk29g): base registration 24 August 2026; Amendment 1, 22 October 2026; **Amendment 2 (framework version 1.2), filed 9 December 2026** before any data collection for the protocols it changes |
 | Validation status | **Not certified** (APGI-VAL-SPEC-1.2 component A03; no governance role appointed) |

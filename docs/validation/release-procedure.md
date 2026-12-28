@@ -73,7 +73,7 @@ done; see `docs/validation/task-status.yaml`, APGI-REL-002).
 | 9 | Release package and rollback | this document | Rollback tabletop not yet run |
 | 10 | Change impact and regression | `docs/validation/change-records/` | CR-0001 recorded |
 | 11 | Approvals | `specifications/governance/roles.yaml` | **Not appointed** — independence level: Self-attested |
-| 12 | Archival gate | §5 below | Enforced by procedure; no deposit made |
+| 12 | Archival gate | §5 below | Not met: v1.1.0 was deposited without a certificate (10.5281/zenodo.23585498); DEV-0012 open |
 
 Outcome today: **Not certified.**
 
@@ -82,7 +82,9 @@ Outcome today: **Not certified.**
 No Zenodo/OSF deposit may be made for a release until its certificate exists.
 The deposit must contain exactly the files listed in that release's
 `release-manifest.json`, and their digests must be compared before the deposit
-is published. `apgi-fetch` stays disabled (`DEPOSIT_STATUS = "not_deposited"`)
+is published. Zenodo archived the v1.1.0 GitHub release within minutes, before any
+certificate existed, and will do the same for later releases while its GitHub
+integration is on (DEV-0012). `apgi-fetch` stays disabled (`DEPOSIT_STATUS = "not_deposited"`)
 until a certified deposit holds the seed datasets.
 
 ## 6. Known limitations and monitoring

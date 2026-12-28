@@ -4,7 +4,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "publication_date": "2026-12-16",
+  "publication_date": "2026-12-28",
   "version": "1.2.0",
   "language": "eng",
   "creators": [
@@ -63,7 +63,7 @@
       "resource_type": "other"
     },
     {
-      "identifier": "10.5281/zenodo.23551315",
+      "identifier": "10.5281/zenodo.25024109",
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "dataset"

@@ -2,11 +2,17 @@
 Run from any directory with Python, numpy, matplotlib and Pillow installed.
 The legacy library is not treated as a validated implementation of the 1.1 model.
 """
+import hashlib
+import html
+import json
+import runpy
+import textwrap
+
 from style import *
-import json, runpy, textwrap, hashlib, html
 
 REPO=ROOT.parents[1]
 from apgi.protocols import verify_lock  # noqa: E402  REP-001
+
 verify_lock(REPO/'protocols')
 PROTOCOLS={n:json.loads(next((REPO/'protocols').glob(f'protocol_{n}_*.json')).read_text()) for n in range(8)}
 MANUSCRIPT=json.loads((ROOT/'manuscript_data.json').read_text())
@@ -155,8 +161,10 @@ card(ax,52,0,48,93,'Protocol 6 / implanted electrodes','500 ms fixation → 33 m
 save(fig,'P2S1','Prospective design schematic','Protocol JSON overrides the older manuscript/bundle 60 ms target and 250 ms response schematic.')
 
 from protocol_panels import build as build_protocol_panels
+
 build_protocol_panels(PROTOCOLS)
 from concept_panels import build as build_concept_panels
+
 build_concept_panels()
 
 MAPPING={

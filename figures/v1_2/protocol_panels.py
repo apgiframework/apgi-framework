@@ -1,6 +1,7 @@
 """Data-grounded protocol diagrams; no simulated patient outcomes."""
 from style import *
 
+
 def build(protocols):
  def finish(fig,name,n,note=''):
   fig.subplots_adjust(top=.84,bottom=.16,wspace=.35,hspace=.65)

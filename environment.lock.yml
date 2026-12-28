@@ -1,4 +1,4 @@
-# Locked conda environment for APGI Framework v0.2.0
+# Locked conda environment for APGI Framework v1.2.0
 #
 # Generated from environment.yml with exact package versions for bit-for-bit
 # reproducibility.  Regenerate after any dependency update:
@@ -8,8 +8,8 @@
 #   pip install conda-lock
 #   conda-lock -f environment.yml -p linux-64 -p osx-arm64
 #
-# This file was exported on macOS arm64 (Darwin 25.5.0).
-# For Linux x86-64 (e.g. HPC), regenerate with conda-lock as above.
+# First exported on macOS arm64 (Darwin 25.5.0). The pinned versions pass the 1.2.0
+# test suite on Linux x86-64 with Python 3.11 (installed from PyPI, 2026-12-28).
 
 name: apgi
 channels:

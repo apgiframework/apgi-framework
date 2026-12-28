@@ -6,7 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [1.2.0] - 2026-12-16
+## [1.2.0] - 2026-12-28
+
+### Release preparation
+- The protocol files, registries and status text record OSF Amendment 2 as filed (2026-12-09,
+  DOI 10.17605/OSF.IO/YK29G); `.zenodo.json`, `CITATION.cff` and the compatibility matrix cite
+  the v1.2 manuscripts record, 10.5281/zenodo.25024109.
+- DEV-0012 (automatic Zenodo deposit before certification) and DEV-0013 (1.2.0 changes equations
+  under a MINOR version) record two open departures from the repository's own release rules.
+- `environment.lock.yml` is relabelled for 1.2.0; its pins are unchanged and pass the test suite.
+- `ruff check` passes: import order is fixed in `figures/v1_2/`, whose compact layout and shared
+  star imports are exempted in `pyproject.toml`. The figure exports are unchanged.
 
 ### Figures
 - The current figure release is APGI v1.2, aligned with protocol specification 1.2.0.
