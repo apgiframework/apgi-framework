@@ -217,7 +217,7 @@ def validation_report(documents):
         "limitations": [
             "Structural and consistency checks are not empirical validation or power simulations.",
             "Source provenance is checked only when --source-dir is supplied; historical input hashes are retained as provenance, not revalidated by this report.",
-            "The Amendment 2 filing (planned 2026-12-01) and its DOI are not independently verified by this report.",
+            "The Amendment 2 filing status and DOI recorded in the protocol files are not independently verified by this report.",
             "Source conflicts and pending analysis locks remain listed in each protocol and CHANGELOG.md.",
         ],
     }

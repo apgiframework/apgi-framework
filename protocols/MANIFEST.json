@@ -4,47 +4,47 @@
   "files": [
     {
       "path": "AMENDMENT-2-TRACE.json",
-      "sha256": "f0af28272915bfdc8bba06b74938e77405a3e86d933daa3f3b0abe18511beb0e"
+      "sha256": "a2579d7dc825d4a290e4dc3b8efeab106d5ef0473659d546d41f490a5e737601"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "e6a039cd72bf0eb0efa86fc20f9882fdd7ddec6abb00a8a6061763a09d1c56ae"
+      "sha256": "cfcba8e7c11b770f7a299a1fca11448f18ba92565621ea5d51ce2bb2d1c57c19"
     },
     {
       "path": "VALIDATION.json",
-      "sha256": "79c9a64b10fc3fd1080547cc862ced575892dfcdcd8acc31d53b7af9af435459"
+      "sha256": "c89b7cadc5d108019dfe1d456f62c9ca521feddf55202cf8ba317c37ab817e16"
     },
     {
       "path": "protocol_0_hep_proxy_validation.json",
-      "sha256": "9d2a45f26c190bca925c1a20f5440680c1f4e6dd1efedcb20eb1de16a3def2fa"
+      "sha256": "5b27c75890af0d34c9221a9a7db3e1674c4f7ac917d848d746a3b4681a7b9f0f"
     },
     {
       "path": "protocol_1_cardiac_eeg.json",
-      "sha256": "ea4c3b34366e418b9b71945a9c2a1c10fd22b733556a4bbb13c522328e32847a"
+      "sha256": "205a59bab91a797e14d5aaf70cb495f8ab44db2a0c99c31a4df6380bac97a592"
     },
     {
       "path": "protocol_2_somatic_agent_sim.json",
-      "sha256": "6838e238f33b8dbe9b6b6f58b4231f317524bcc5198ecc127ad4346e3f595544"
+      "sha256": "1f4ce691cf82f740d384ce330ef4433f25b2bd380e72bb8d17f16453d8cd0b99"
     },
     {
       "path": "protocol_3_anticipation_fmri.json",
-      "sha256": "f0fdfe1cc817a8bc5a58d1f2e978c3fb2f36640763071c4ac3d1b3a24060c707"
+      "sha256": "a77f7fbef96ead64023f0057e69e33db8621a74f9fddefa44dc61d77b20e04a4"
     },
     {
       "path": "protocol_4_metabolic_crossover.json",
-      "sha256": "1acaf174755c0bc93462d584c83dd222854b671a60c02af529b2c130d6f39abd"
+      "sha256": "db8593b5478f817b32c51ab8e5863d6fac3be7f421da1a41150a9a62f3789c8b"
     },
     {
       "path": "protocol_5_causal_tms.json",
-      "sha256": "229a59dc9405b9d7714ba491d5e50207d3ea6e94747fc09ba62a283ae9a7d15a"
+      "sha256": "ca31ca120d9ab88490fd1519aa64020452792c686ae63025c15f630507096279"
     },
     {
       "path": "protocol_6_ignition_ieeg.json",
-      "sha256": "fe57200a56a16c7cb3331e5964ac0350ff6e2f058a73f7fa96e725c7539d4c3b"
+      "sha256": "b9fc29a58ac19df923c760bf38d41d974d5d141f997cfa5339c52542258ed692"
     },
     {
       "path": "protocol_7_doc_biomarker.json",
-      "sha256": "4265bfc164a41462500a46c35d160f6ad516e8c768b19d59045e9b85a756c97c"
+      "sha256": "dd9c8b79518e69f5db1f693a82128a341f4f6021ef693a823b23319dcec6db92"
     },
     {
       "path": "schemas/protocol.schema.json",

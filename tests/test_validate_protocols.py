@@ -539,7 +539,7 @@ def test_validate_release_stale_validation_json(release):
 
 def test_v12_pending_amendment_must_not_carry_doi(schema_validator):
     data = protocol(1)
-    assert data["pre_registration"]["amendment"]["filing_status"] == "pending"
+    data["pre_registration"]["amendment"]["filing_status"] = "pending"
     data["pre_registration"]["amendment"]["doi"] = "10.17605/OSF.IO/XXXXX"
     assert not schema_validator.is_valid(data)
 
@@ -553,7 +553,8 @@ def test_v12_filed_amendment_requires_doi(schema_validator):
 
 def test_v12_registration_verified_tracks_filing():
     data = protocol(3)
-    data["readiness"]["registration_verified"] = True  # amendment still pending
+    data["pre_registration"]["amendment"]["filing_status"] = "pending"
+    data["readiness"]["registration_verified"] = True
     assert validator.semantic_errors(data)
 
 

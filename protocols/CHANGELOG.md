@@ -1,10 +1,10 @@
 # APGI protocol specification release 1.2
 
-Prepared 2026-12-01 from the deposited release 1.1.0 (22 October 2026) and the OSF Amendment 2 filing version (prepared 30 November 2026; to be filed on osf.io/yk29g on 4 December 2026, moved from 1 December). Version strings use `1.2.0`. Every changed field keeps its 1.1.0 text under `v1_1_text` and names its basis under `amended_by`.
+Prepared 2026-12-01 from the deposited release 1.1.0 (22 October 2026) and the OSF Amendment 2 filing version (prepared 30 November 2026; filed on osf.io/yk29g on 9 December 2026, moved from 1 December and 4 December). Version strings use `1.2.0`. Every changed field keeps its 1.1.0 text under `v1_1_text` and names its basis under `amended_by`.
 
 ## Status
 
-Amendment 2 is not yet filed. Each file records it with `filing_status: pending` and `doi: null`, and `readiness.registration_verified` is false. Until the filing, the registered Amendment 1 wording governs every changed rule. After the filing, `set_amendment_doi.py` records the DOI and date, sets the registration to verified and regenerates MANIFEST.json and VALIDATION.json. This release remains a pre-collection specification, not authorization for recruitment or a claim of validation.
+Amendment 2 was filed on osf.io/yk29g on 9 December 2026 (DOI 10.17605/OSF.IO/YK29G). Each file records it with `filing_status: filed`, and `readiness.registration_verified` is true. Amendment 2 governs the changed rules from the filing date. The status text of this file was updated on 2026-12-25 to record the filing; the validator was not re-run after that edit. This release remains a pre-collection specification, not authorization for recruitment or a claim of validation.
 
 ## Authority
 
@@ -12,7 +12,7 @@ The OSF registration as amended by Amendment 2 governs empirical designs, statis
 
 ## Changes common to all protocols
 
-- Version 1.1.0 → 1.2.0; Amendment 2 recorded (number, prepared date, planned filing date, filing document SHA-256, DOI pending) with an amendment history.
+- Version 1.1.0 → 1.2.0; Amendment 2 recorded (number, prepared date, planned filing date, filing document SHA-256, DOI) with an amendment history.
 - The drive is written S_inst, with the A2-E41 mapping to the registration's u(t); u(t) is the SSOT v1.2 urgency read-out.
 - The reduced precision equation carries the A2-E35 note (exact relation to EQ-PREC-ODE-1).
 - The registered §1.5 threshold equation is kept, because every protocol fits it, and carries the A2-E52 note: the cost term maps to the per-event increment η_θ·c₂·B(t−1) and δ_reset·B(t) (not separately identifiable, RD-C2-RESET); Δ_info·V_info maps to η_θ·V(t); the additive NE rate and the v1.2 multiplicative NE read-out θ_eff = θ·(1 + γ_NE·g_NE) are not equal and agree only at stationarity (τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE).
@@ -35,7 +35,7 @@ Open source/lock requirements:
 - Replication conjunction power simulation pending.
 - Pred 0.A/0.C source alternates > and >= at retention boundary; strict > used provisionally from prediction table; exact-boundary results require source clarification.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 - Pred 0.B noradrenergic arm: Amendment 2 states no arm-specific falsifier; the generic Scenario E rule is used here. Confirm.
 - Pred 0.B noradrenergic arm: the visit order of the oral pair relative to the IV pair and the stopping criteria for the atomoxetine visits are not stated; fix with the study physician before Protocol 0 runs.
 - Proxy-gate wording for a failed Pred 0.B (registered 'not cholinergic precision') should be restated for the noradrenergic decision arm.
@@ -50,7 +50,7 @@ Open source/lock requirements:
 - Usable-trial minima are explicitly labeled proposals in source; require prospective lock.
 - Pred 1.E hierarchical priors, comparator parameterization, observation likelihood and acquisition rules require archived lock.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 - Pred 1.G trial count per participant and the session in which the no-report block runs must be fixed before the analysis lock; the 610-trial session total does not yet include it.
 - Pred 1.G decoder specification (classifier, training trials from the report blocks, cross-validation) must be locked before acquisition.
 
@@ -63,7 +63,7 @@ Open source/lock requirements:
 - CP-3a calibration, scaled information-matrix pre-check and parameter/observation manifest must pass before confirmatory simulation.
 - Pilot convergence archive unverified; pilot data cannot enter confirmatory tests.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 - Each confirmatory simulation sweep must record its operating point (OP-V12 or stated) in the released configuration before running.
 
 ## Protocol 3 — Anticipation-fMRI
@@ -75,7 +75,7 @@ Open source/lock requirements:
 - Framework integration section labels anticipatory PPI as Pred 3.A, whereas detailed prediction registry assigns it Pred 3.B; this export uses 3.B and flags cross-protocol labeling for amendment.
 - Composite-parameter fallback and identifiability evaluation grid require prospective lock.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 - Pred 3.A incremental R² > 0.02 (A2-E40): the base model over which R² is incremental must be fixed in the analysis manifest.
 
 ## Protocol 4 — Metabolic-State Crossover
@@ -87,7 +87,7 @@ Open source/lock requirements:
 - Level-2 mechanistic timescale model/recovery simulation not specified; ordering deferred, session trends descriptive.
 - Threshold-recovery analysis remains exploratory; no primary framework falsification vote.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 - Pred 4.A load factor: choose between removing cardiac-phase synchronization as the interoceptive-load factor and fully crossing it with load (A2.4 item 4 leaves both open).
 - Pred 4.A manipulation gate: the 'intended shift' criterion for capillary glucose and β-hydroxybutyrate (direction, size, time points) must be locked before Protocol 4 collects data.
 - Pred 4.A enrollment ceiling of 105 must be confirmed against site capacity at filing (Amendment 2 checklist).
@@ -102,7 +102,7 @@ Open source/lock requirements:
 - Companion Tier-2 engagement threshold differs from OSF full-specification gate; OSF gate used here; reconcile before site activation.
 - IA moderation family allocation is not fully resolved by the final three-contrast delta-PCI family; require locked analysis manifest rather than importing older p<0.05 prose.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 
 ## Protocol 6 — Ignition-iEEG
 
@@ -114,7 +114,7 @@ Open source/lock requirements:
 - Absolute contrast grid in OSF conflicts with threshold-relative companion grid; OSF grid governs.
 - CE upgrade requires prospective amendment and independent replication in >=12 additional patients.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 
 ## Protocol 7 — DoC-Biomarker
 
@@ -128,7 +128,7 @@ Open source/lock requirements:
 - Pred 7.G sensitivity-model prose refers to baseline CRS-R without explicitly giving the complete formula; manifest must specify baseline CRS-R plus days post-injury for the beyond-severity claim.
 - Pred 7.A binding futility boundary remains inactive until its calibration is archived.
 - Final site-specific eligibility, approvals, roles, observation model and executable analysis manifest must be prospectively locked; source specification is not a completed operational study authorization.
-- Amendment 2 filing (planned 2026-12-04) and its DOI must be recorded before this file is cited as registered (B-14).
+- Amendment 2 filing (2026-12-09) and its DOI (10.17605/OSF.IO/YK29G) are recorded in this file (B-14).
 
 ## Findings recorded for the registry
 
